@@ -1,0 +1,25 @@
+name: Public Portfolio Assurance Inventory
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'audit/audit_public_portfolio.py'
+      - '.github/workflows/public-portfolio-assurance.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Inventory and statically inspect exact public repository snapshots
+        run: python3 audit/audit_public_portfolio.py
+      - uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808
+        with:
+          name: public-portfolio-assurance
+          path: portfolio-assurance-report.json
+          if-no-files-found: error
