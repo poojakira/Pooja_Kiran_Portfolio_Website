@@ -244,7 +244,6 @@ function ProjectScene({ project, index }: { project: ProjectItem; index: number 
             {projectPosters[project.id] ? <img src={projectPosters[project.id]} alt={`${project.name} November 18, 2026 reviewed local candidate evidence poster`} /> : <div className="automotive-evidence-poster" role="img" aria-label="Diagram of the local synthetic investigation workflow"><strong>TELEMETRY → EVIDENCE</strong><span>IMPORT · INSPECT · CHALLENGE · RERUN</span><small>Reviewed local candidate · synthetic FHIR subset · PostgreSQL evidence · hosted CI unverified</small></div>}
           </div>
           <span className="poster-caption">November 18, 2026 reviewed candidate · PARTIAL · not default-branch CI</span>
-          {project.id !== "automotive" && <a href={asset(project.id === "mcp" ? "mcp-poster.png" : project.id === "iam" ? "iam-poster.png" : "provenance-poster.png")} target="_blank" rel="noopener noreferrer">Historical October 2026 poster (archived)</a>}
         </div>
 
         <div className="project-dual-proof">

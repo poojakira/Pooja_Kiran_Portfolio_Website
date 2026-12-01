@@ -23,7 +23,7 @@ if "â†’" in sources[1] or "â·" in sources[1]:
 portfolio = root / "src/components/Portfolio.tsx"
 ui = portfolio.read_text(encoding="utf-8-sig")
 for phrase in (
-    "Historical October 2026 poster",
+    "November 18, 2026 reviewed candidate",
     "834 passing tests",
     "272 passing tests",
     "317 passing tests",
