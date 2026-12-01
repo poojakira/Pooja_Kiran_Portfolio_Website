@@ -1,4 +1,5 @@
 """Verify current public resume PDFs against canonical source and evidence."""
+
 import json
 import re
 import subprocess
@@ -38,9 +39,7 @@ def main() -> None:
             "Aegis hosted CI unverified",
         ]
         for pin in pins["projects"]:
-            required.extend(
-                [str(pin["passed"]), f"{pin['coverage_percent']:.2f}%"]
-            )
+            required.extend([str(pin["passed"]), f"{pin['coverage_percent']:.2f}%"])
         for phrase in required:
             if phrase not in body:
                 raise SystemExit(f"Missing {phrase}: {name}")
