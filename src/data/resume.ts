@@ -34,17 +34,18 @@ export type ProjectItem = {
 
 export const resume = {
   name: "Pooja Kiran",
-  headline: "Technical Program Management | AI, Security & Research",
-  positioning: "I connect technical strategy with engineering execution: aligning cross-functional teams, managing dependencies, and translating complex software and AI security problems into measurable delivery outcomes.",
+  headline: "Technical Program Manager | AI Governance, Security & Engineering Delivery",
+  positioning: "I turn technical strategy into accountable delivery by connecting product priorities, engineering decisions and cross-functional execution.",
   about: {
-    title: "From technical decisions to accountable delivery.",
+    title: "Strategy, engineering judgment and disciplined execution.",
     paragraphs: [
       "I bring 5+ years of combined experience across software engineering, technical program management, AI security and applied research, including 3+ years of full-time professional experience and one year as a Technical Program Manager.",
-      "At Vanguard Sourcing, I led software, cloud and API programs across three cross-functional teams of 12+ engineering, QA and design professionals, coordinating roadmaps, sprints, dependencies and stakeholder priorities across the US and India.",
-      "I earned an M.S. in Information Technology from Arizona State University (3.87/4.00). My independent engineering work explores agent authorization, cloud identity, model-artifact inspection and reproducible security investigations. Each project distinguishes verified results from remaining limitations.",
-      "My professional interests include technical and engineering program management, security and AI programs, and research program delivery."
+      "At Vanguard Sourcing, I coordinated software, cloud and API delivery across 3 squads and 12+ engineering, QA and design professionals. My reported program outcomes were over 92% on-time milestone delivery and a 30% reduction in post-release defect escapes.",
+      "My independent work connects AI agent authorization, cloud identity, model artifact inspection and security investigation to reproducible engineering evidence. Four reviewed candidate versions account for 1,755 passing individual tests; each remains a partial release assessment rather than production approval.",
+      "I hold an M.S. in Information Technology from Arizona State University (3.87/4.00) and seek U.S.-based technical program management, engineering delivery, AI/security and research program opportunities."
     ]
   },
+
   location: "Tempe, AZ, USA",
   phone: "+1 480-776-7745",
   email: "poojakiranbhardwaj@gmail.com",
@@ -58,13 +59,14 @@ export const resume = {
   {
     "label": "Technical program management",
     "items": [
-      "Technical roadmaps",
-      "Agile delivery",
-      "Sprint planning",
+      "Technical strategy & roadmaps",
+      "Agile / Scrum delivery",
+      "Resource allocation",
       "Dependency management",
       "Stakeholder alignment",
-      "Risk and release governance",
-      "UAT",
+      "RAID / RACI governance",
+      "KPI and risk reporting",
+      "Release governance & UAT",
       "Cross-functional coordination"
     ]
   },
@@ -112,39 +114,15 @@ export const resume = {
 ],
   experience: [
   {
-    "role": "Technical Collaborator",
-    "dates": "Sep 29 – Oct 9, 2026",
-    "organization": "Cerberus",
-    "detail": "Security integration collaboration",
-    "location": "Remote",
-    "bullets": [
-      "**Integrated MCP gateway telemetry** with the Cerberus event schema, configuring test-event delivery and troubleshooting connectivity to complete successful transfers.",
-      "**Validated test-event delivery for 3 authenticated gateway identities**, confirming accurate attribution to their registered identities.",
-      "**Verified 3 persistent identity configurations** and duplicate-batch safety, confirming that replaying the same test batch created **no duplicate records**."
-    ]
-  },
-  {
-    "role": "Student Worker III – IT Grader",
-    "dates": "Jan 2025 – May 2026",
-    "organization": "Arizona State University",
-    "detail": "Part-time ASU employment · information technology and security coursework",
-    "location": "Mesa, AZ",
-    "bullets": [
-      "**Reviewed security-compliance submissions for 53 students** in IFT 483/543, documenting risk and evidence gaps through rubric-based feedback.",
-      "**Evaluated configuration-management coursework for 101 students** in IFT 380, identifying technical issues against instructor-defined criteria.",
-      "**Assessed web-programming assignments for 85 students** in IFT 301, reviewing code and project milestones and providing corrective feedback."
-    ]
-  },
-  {
     "role": "Technical Program Manager – Software & Security Delivery",
     "dates": "Aug 2023 – Jul 2024",
     "organization": "Vanguard Sourcing",
-    "detail": "Full-time professional experience",
+    "detail": "Full-time professional experience · delivery metrics are owner-reported",
     "location": "India (remote)",
     "bullets": [
-      "**Led software, cloud and API programs across 3 cross-functional teams (12+ engineering, QA and design professionals)**, coordinating roadmaps, sprint planning and resources.",
-      "Aligned US and India stakeholders on competing delivery priorities, milestones and dependencies through Agile planning and program governance.",
-      "Coordinated API security reviews, threat modeling and CI/CD release gates to integrate security controls into software delivery."
+      "**Maintained >92% on-time milestone delivery across 3 cross-functional squads (12+ professionals)** by translating software, cloud and API roadmaps into sprint commitments, resource plans and dependency checkpoints.",
+      "**Reduced post-release defect escape rates by 30%** by embedding API security reviews, threat modeling, CI/CD release gates and root-cause analysis into the delivery lifecycle.",
+      "Aligned US and India client stakeholders on phased releases through prioritized backlogs, technical specifications, RAID/RACI ownership and weekly reporting on velocity, capacity and risk."
     ]
   },
   {
@@ -154,8 +132,39 @@ export const resume = {
     "detail": "Full-time professional experience",
     "location": "India (remote)",
     "bullets": [
-      "Coordinated software releases through requirements gathering, sprint planning, UAT and release documentation; contributed to Python, SQL and REST API development.",
-      "Supported cross-team handoffs by tracking dependencies and QA issues and maintaining project trackers and API validation checklists."
+      "**Coordinated 31 months of client web and API delivery** by translating requirements into sprint tasks, UAT sign-offs and release documentation while contributing Python, SQL and REST API code.",
+      "Improved handoff traceability across development, testing and deployment by maintaining dependency trackers, triaging QA issues and standardizing API validation checklists."
+    ]
+  },
+  {
+    "role": "Independent Engineering & AI Security Research",
+    "dates": "Aug 2024 – Present",
+    "organization": "Independent research and engineering projects",
+    "detail": "Independent work; not additional full-time employment",
+    "location": "Tempe, AZ",
+    "bullets": [
+      "**Established 1,755 passing individual tests across four November 18 reviewed candidates** by developing and evaluating agent authorization, IAM analysis, model artifact inspection and synthetic investigation workflows.",
+      "Maintained source-pinned evidence, documented limitations and reproduced a separate hosted regression for Aegis HealthSec on December 1; all four candidate release decisions remain PARTIAL."
+    ]
+  },
+  {
+    "role": "Technical Collaborator",
+    "dates": "Sep 29 – Oct 9, 2026",
+    "organization": "Cerberus",
+    "detail": "Security integration collaboration",
+    "location": "Remote",
+    "bullets": [
+      "**Verified attribution across 3 authenticated gateway identities and zero duplicate records in identical test-batch replays** by integrating MCP telemetry and resolving event-schema and connectivity discrepancies."
+    ]
+  },
+  {
+    "role": "Student Worker III – IT Grader",
+    "dates": "Jan 2025 – May 2026",
+    "organization": "Arizona State University",
+    "detail": "Part-time ASU employment · information technology and security coursework",
+    "location": "Mesa, AZ",
+    "bullets": [
+      "**Delivered structured technical feedback across 3 course areas**: security compliance, configuration management and web programming, applying instructor-defined evaluation criteria to code, configuration and evidence."
     ]
   },
   {
@@ -180,17 +189,6 @@ export const resume = {
       "**Independently developed a mathematics-learning application and adaptive AI tutoring functionality** for satellite-supported education research.",
       "**Contributed educational software to KSCST-funded project 46S_BE_5506**, one of **1,494 funded proposals from 5,961** statewide submissions.",
       "**Integrated learning software and coordinated research documentation and milestones** within a **3-student team**; CubeSat hardware development was collaborative."
-    ]
-  },
-  {
-    "role": "Independent Engineering & AI Security Research",
-    "dates": "Aug 2024 – Present",
-    "organization": "Independent research and engineering projects",
-    "detail": "Independent work; not additional full-time employment",
-    "location": "Tempe, AZ",
-    "bullets": [
-      "Developed and evaluated source-scoped AI agent security, cloud identity, model artifact inspection and synthetic investigation projects.",
-      "Maintained reproducible test evidence and documented release limitations."
     ]
   }
 ] satisfies ExperienceItem[],
@@ -360,7 +358,7 @@ export const resume = {
               "PARTIAL · hosted regression passed Dec 1"
           ],
           "testing": "November 18, 2026 verification: 332 passed, 0 skipped, 0 failures/errors; 82.47183565275017% local line coverage at the unchanged 53% gate. Nine browser observations and seven installed-wheel/restart checks passed separately. The original hosted run was unverified; the separate December 1 hosted regression reproduced 332 passing tests (82.47% coverage).",
-          "limitations": "Synthetic inputs only. This is offline batch investigation, not continuous monitoring, complete FHIR conformance, proof of malicious access or HIPAA approval. Hard parser/detector process isolation, production privacy/recovery/load approval and current hosted acceptance remain incomplete.",
+          "limitations": "Synthetic inputs only. This is offline batch investigation, not continuous monitoring, complete FHIR conformance, proof of malicious access or HIPAA approval. The December 1 hosted regression establishes test reproduction only. Hard parser/detector process isolation, production privacy, recovery and load approval remain incomplete.",
           "repository": "https://github.com/poojakira/attack-detection-engine",
           "caseStudy": "https://github.com/poojakira/attack-detection-engine/blob/875299dd6a7ed061df792d1150371c688383fc05/release-evidence/RELEASE_ASSESSMENT.md",
           "review": "https://github.com/poojakira/attack-detection-engine/pull/58",
@@ -369,7 +367,7 @@ export const resume = {
           "sourceCommit": "aa45efd2f9f7e229a0ae7b7f8d77adac18d96e83",
           "verificationDate": "2026-11-18",
           "releaseStatus": "PARTIAL",
-          "history": "Original project period: Aug 2026 - Oct 2026. Verification snapshot: November 18, 2026, reviewed candidate aa45efd2f9f7; main is unchanged."
+          "history": "Original project period: Aug 2026 - Oct 2026. November 18 reviewed candidate aa45efd2f9f7; separate December 1 hosted regression reproduced 332 passing tests. This does not establish main or production approval."
       }
   ] satisfies ProjectItem[],
   education: [

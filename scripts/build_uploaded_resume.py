@@ -15,7 +15,7 @@ import fitz
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "resume" / "uploaded_resume_layout.b85"
-OUTPUT = ROOT / "public" / "Pooja_Kiran_Software_Engineer_Resume.pdf"
+OUTPUT = ROOT / "resume" / "archive" / "Pooja_Kiran_Software_Engineer_Resume.pdf"
 EXPECTED_SHA = "50cace76fa3563085ded2c6ef0d3bc408442e82b645190f0a906c12ccf7ee5d8"
 FONT_ROOT = Path("/usr/share/fonts/truetype/crosextra")
 

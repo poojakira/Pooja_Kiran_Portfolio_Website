@@ -1,5 +1,6 @@
 ﻿import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import "./leadership.css";
 import { resume } from "@/data/resume";
 
 const siteUrl = "https://poojakira.github.io/Pooja_Kiran_Portfolio_Website";
@@ -7,8 +8,8 @@ const socialImage = `${siteUrl}/pooja-portrait.webp`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${siteUrl}/`),
-  title: "Pooja Kiran | Technical Program Management | AI, Security & Research",
-  description: "Technical program management professional with 5+ years of combined software engineering, technical delivery and applied research experience, including 3+ years of full-time professional experience, and an M.S. in Information Technology.",
+  title: "Pooja Kiran | Technical Program Manager | AI, Security & Engineering Delivery",
+  description: "Technical program manager with 5+ years of combined engineering, program delivery and research experience. Explore leadership outcomes, AI security projects and four role-specific resumes.",
   alternates: { canonical: `${siteUrl}/` },
   robots: {
     index: true,
@@ -17,17 +18,17 @@ export const metadata: Metadata = {
   },
   manifest: `${siteUrl}/site.webmanifest`,
   openGraph: {
-    title: "Pooja Kiran | Technical Program Management | AI, Security & Research",
-    description: "Technical program management, cross-functional engineering delivery, AI security research and reproducible technical evidence.",
+    title: "Pooja Kiran | Technical Program Manager | AI, Security & Engineering Delivery",
+    description: "Cross-functional program execution, AI security, technical strategy and reproducible engineering evidence.",
     url: `${siteUrl}/`,
-    siteName: "Pooja Kiran | Technical Program Management | AI, Security & Research",
+    siteName: "Pooja Kiran | Technical Program Manager | AI, Security & Engineering Delivery",
     type: "website",
     images: [{ url: socialImage, alt: "Pooja Kiran" }]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pooja Kiran | Technical Program Management | AI, Security & Research",
-    description: "Technical program management · Engineering delivery · AI security research",
+    title: "Pooja Kiran | Technical Program Manager | AI, Security & Engineering Delivery",
+    description: "Technical program management · measurable delivery · AI security and research",
     images: [socialImage]
   },
   icons: { icon: `${siteUrl}/favicon.svg` }

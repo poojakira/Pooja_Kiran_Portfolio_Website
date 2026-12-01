@@ -2,6 +2,8 @@
 import hashlib
 import json
 import subprocess
+import os
+import time
 from pathlib import Path
 from urllib.parse import urljoin
 
@@ -21,6 +23,16 @@ def require(value, message):
         print("FAIL:", message)
 
 with sync_playwright() as pw:
+    request = pw.request.new_context(extra_http_headers={"Cache-Control": "no-cache"})
+    expected = os.environ.get("EXPECTED_SOURCE_COMMIT")
+    if expected:
+        for attempt in range(30):
+            version = request.get(urljoin(BASE, "build-provenance.json") + "?commit=" + expected, timeout=15000)
+            if version.ok and version.json().get("source_commit") == expected:
+                break
+            time.sleep(10)
+        else:
+            raise SystemExit("Live deployment does not match the expected commit")
     browser = pw.chromium.launch()
     for width, height in [(1440, 900), (768, 1024), (390, 844), (320, 568)]:
         context = browser.new_context(viewport={"width": width, "height": height},
@@ -33,7 +45,21 @@ with sync_playwright() as pw:
         require(response is not None and response.ok, f"{width}: homepage HTTP failed")
         page.locator("h1").wait_for()
         heading = page.locator("h1").inner_text()
-        require("Technical Program Management" in heading, f"{width}: stale headline")
+        require("Turning complex technology into measurable outcomes" in heading, f"{width}: stale headline")
+        require(page.get_by_role("heading", level=1).count()==1, f"{width}: duplicate H1")
+        require(page.locator(".hero-proof-strip").get_by_text(">92%", exact=True).count()==1, f"{width}: delivery outcome missing")
+        if width <= 1180:
+            menu = page.locator(".mobile-navigation summary")
+            require(menu.is_visible(), f"{width}: mobile menu missing")
+            menu.focus()
+            menu.press("Enter")
+            require(page.get_by_role("navigation", name="Mobile navigation").is_visible(), f"{width}: menu did not open")
+            page.keyboard.press("Escape")
+            require(not page.locator(".mobile-navigation").get_attribute("open"), f"{width}: Escape failed")
+            menu.click()
+            page.get_by_role("navigation", name="Mobile navigation").get_by_role("link", name="Experience", exact=True).click()
+            require(page.evaluate("location.hash")=="#experience", f"{width}: mobile nav link failed")
+            require(page.locator(".mobile-navigation").get_attribute("open") is None, f"{width}: menu did not close")
         require(page.locator("main").get_by_text("Vanguard Sourcing", exact=False).count()>0,
                 f"{width}: Vanguard missing")
         require(page.locator(".role-option-action").count()==len(roles), f"{width}: resume count")
@@ -42,7 +68,7 @@ with sync_playwright() as pw:
         )
         for target in set(anchors):
             require(page.locator(target).count()==1, f"{width}: missing or duplicate {target}")
-        page.locator('a.hero-secondary[href="#explore"]').click()
+        page.locator('a.hero-primary[href="#explore"]').click()
         page.locator("#explore").scroll_into_view_if_needed()
         require(page.locator("#explore").is_visible(), f"{width}: resume navigation failed")
         page.screenshot(path=str(OUT/f"resumes-{width}.png"), animations="disabled")
@@ -51,6 +77,12 @@ with sync_playwright() as pw:
             require(locator.count()==1, f"{width}: section missing {section}")
             if locator.count()==1:
                 locator.scroll_into_view_if_needed()
+        for disclosure in page.locator(".project-details summary").all():
+            disclosure.click()
+            require(disclosure.evaluate("(e) => e.parentElement.open"), f"{width}: project details failed to expand")
+            disclosure.click()
+        page.locator("main img").evaluate_all("(imgs) => imgs.forEach(i => i.loading = 'eager')")
+        page.wait_for_function("Array.from(document.querySelectorAll('main img')).every(i=>i.complete && i.naturalWidth>0)")
         page.evaluate("window.scrollTo(0,0)")
         page.screenshot(path=str(OUT/f"full-{width}.png"), full_page=True, animations="disabled")
         page.screenshot(path=str(OUT/f"hero-{width}.png"), animations="disabled")
@@ -72,6 +104,9 @@ with sync_playwright() as pw:
         (OUT/name).write_bytes(data)
         subprocess.run(["pdftoppm","-r","110","-png",str(OUT/name),str(OUT/name[:-4])],check=True)
         report["downloads"].append({"file":name,"status":response.status,"sha256":hashlib.sha256(data).hexdigest()})
+    for retired in ["Pooja_Kiran_Security_Engineer_Resume.pdf", "Pooja_Kiran_Software_Engineer_Resume.pdf"]:
+        response = request.get(urljoin(BASE, retired) + "?retired=20261201", timeout=30000)
+        require(not response.ok, f"Retired PDF still served: {retired}")
     for poster in posters:
         name=poster["file"]
         response=pw.request.new_context().get(urljoin(BASE,name),timeout=30000)
