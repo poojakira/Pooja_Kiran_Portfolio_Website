@@ -45,7 +45,10 @@ for phrase in (
     if phrase not in active:
         raise SystemExit("Missing current portfolio context: " + phrase)
 
-if "<ArchitectureExplorer project={project} />" not in ui or "projectPosters" in ui:
+if (
+    "<ArchitectureExplorer project={project} />" not in ui
+    or "projectPosters" in ui
+):
     raise SystemExit("Project presentation must use the architecture explorer")
 
 if len(projects) != 4 or len(evidence["projects"]) != 4:
