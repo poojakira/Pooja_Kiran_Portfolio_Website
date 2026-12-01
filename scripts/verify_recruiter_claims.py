@@ -162,7 +162,7 @@ for source in sources:
         if unsupported.lower() in exp.lower():
             raise SystemExit("Unsupported number in Experience: " + unsupported)
 
-# Current public resumes are generated from a separate canonical source.
+# Current public resumes are pinned to owner-approved original PDF bytes.
 public_resumes = json.loads((root / "resume/public-resumes.json").read_text())
 if len(public_resumes) != 4:
     raise SystemExit("Expected four public resume choices")
@@ -174,7 +174,7 @@ for item in public_resumes:
     if not (root / "public" / name).read_bytes().startswith(b"%PDF-"):
         raise SystemExit("Public resume is not a PDF: " + name)
     if re.search(r"Honeywell|AEROSEC", text, re.IGNORECASE):
-        raise SystemExit("Excluded experience is present in active resume: " + name)
+        raise SystemExit(f"Excluded experience in active resume: {name}")
     if "Information Technology (Security)" in text:
         raise SystemExit("Unsupported degree specialization: " + name)
 for marker in (

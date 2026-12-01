@@ -2,442 +2,57 @@
   {
     "filename": "Pooja_Kiran_TPM_Resume.pdf",
     "title": "TECHNICAL PROGRAM MANAGER | ENGINEERING & TECHNOLOGY",
-    "summary": "5+ years of combined software engineering, program delivery and research, including 3+ years of full-time experience and one year as a TPM. Led cross-functional software, cloud and API delivery.",
-    "skills": "Roadmaps, Agile, release planning, dependency management, stakeholder alignment, UAT, Python, SQL, REST APIs, FastAPI, Docker, AWS, CI/CD.",
-    "rows": [
-      [
-        "heading",
-        "PROFESSIONAL EXPERIENCE"
-      ],
-      [
-        "role",
-        "Technical Program Manager - Software & Security Delivery | Vanguard Sourcing"
-      ],
-      [
-        "meta",
-        "Aug 2023 - Jul 2024 | Full-time | India (remote)"
-      ],
-      [
-        "bullet",
-        "Led software, cloud and API programs across 3 cross-functional teams (12+ engineering, QA and design professionals); coordinated roadmaps, sprints and resources."
-      ],
-      [
-        "bullet",
-        "Aligned US and India stakeholders on milestones, dependencies and delivery priorities; coordinated API security reviews, threat modeling and CI/CD release gates."
-      ],
-      [
-        "role",
-        "Associate Technical Project Coordinator & Software Engineer | Vanguard Sourcing"
-      ],
-      [
-        "meta",
-        "Jan 2021 - Jul 2023 | Full-time | India (remote)"
-      ],
-      [
-        "bullet",
-        "Coordinated requirements, sprint planning, UAT and releases; contributed Python, SQL and REST API development and tracked dependencies and QA issues."
-      ],
-      [
-        "role",
-        "Student Worker III - IT Grader | Arizona State University"
-      ],
-      [
-        "meta",
-        "Jan 2025 - May 2026 | Part-time"
-      ],
-      [
-        "bullet",
-        "Provided rubric-based technical feedback on security compliance, configuration management and web programming coursework."
-      ],
-      [
-        "role",
-        "Technical Collaborator | Cerberus | Sep - Oct 2026"
-      ],
-      [
-        "bullet",
-        "Integrated MCP telemetry; verified attribution across 3 identities and observed no duplicate records in identical test-batch replays."
-      ],
-      [
-        "heading",
-        "SELECTED INDEPENDENT ENGINEERING"
-      ],
-      [
-        "project",
-        "MCP Agent Security Gateway: 834 passed / 81.80% coverage; routed tool-call policy and execution evidence.",
-        "https://github.com/poojakira/mcp-agent-security-gateway/blob/4f83f01a3ed8aca5639143fe2179afb0f864f46e/release-evidence/RELEASE_ASSESSMENT.md"
-      ],
-      [
-        "project",
-        "AWS Agent Identity Guard: 272 passed / 77.15% coverage; static IAM policy and trust review.",
-        "https://github.com/poojakira/aws-agent-identity-guard/blob/a396433a4070a0ddc68aa83f9b1093e87fc3224f/release-evidence/RELEASE_ASSESSMENT.md"
-      ],
-      [
-        "project",
-        "HF Model Provenance Scanner: 317 passed / 76.08% coverage; bounded non-executing artifact inspection.",
-        "https://github.com/poojakira/hf-model-provenance-scanner/blob/ed25d66b72e374f86e2975930b0ed83b9acf3c09/release-evidence/RELEASE_ASSESSMENT.md"
-      ],
-      [
-        "project",
-        "Aegis HealthSec: 332 passed / 82.47% coverage; synthetic FHIR batch investigation.",
-        "https://github.com/poojakira/attack-detection-engine/blob/875299dd6a7ed061df792d1150371c688383fc05/release-evidence/RELEASE_ASSESSMENT.md"
-      ],
-      [
-        "small",
-        "Nov 18, 2026 candidate evidence; all PARTIAL. IAM/HF: 3 skips each; HF: 6 separate subtests; HF independent closure blocked. Aegis hosted regression passed Dec 1. No production claim."
-      ],
-      [
-        "heading",
-        "EDUCATION & CREDENTIALS"
-      ],
-      [
-        "role",
-        "Arizona State University | M.S., Information Technology | May 2026 | GPA 3.87/4.00"
-      ],
-      [
-        "role",
-        "M. S. Ramaiah University of Applied Sciences | B.Tech., Computer Science & Engineering | 2023"
-      ],
-      [
-        "body",
-        "AWS Academy Graduate: Cloud Architecting (Apr 2025); Cloud Security Foundations (Nov 2025)."
-      ]
-    ]
+    "pages": 2,
+    "git_blob": "d306f06e05cf2831ddf9fd1a191f36f892327b76",
+    "sha256": "8185db84d433610140b889ccf148cd6929854864522892c123ad71343edf03ef",
+    "source": "Owner-selected leadership resume PDF, December 1, 2026",
+    "experience": "5+ years of combined experience; 3+ years full-time",
+    "employers": [
+      "Vanguard Sourcing",
+      "Arizona State University"
+    ],
+    "metrics_scope": "Employment outcome metrics are owner-reported; engineering verification is candidate-scoped."
   },
   {
     "filename": "Pooja_Kiran_Security_TPM_Resume.pdf",
     "title": "SECURITY TECHNICAL PROGRAM MANAGER | AI & CYBERSECURITY",
-    "summary": "5+ years of combined engineering, program delivery and AI security research, including 3+ years of full-time experience. Focused on API security, technical risk and release assurance.",
-    "skills": "Security program delivery, risk and release governance, API security, threat modeling, MCP, cloud IAM, audit evidence, CI/CD, Python, FastAPI, Docker.",
-    "rows": [
-      [
-        "heading",
-        "PROFESSIONAL EXPERIENCE"
-      ],
-      [
-        "role",
-        "Technical Program Manager - Software & Security Delivery | Vanguard Sourcing"
-      ],
-      [
-        "meta",
-        "Aug 2023 - Jul 2024 | Full-time | India (remote)"
-      ],
-      [
-        "bullet",
-        "Led software, cloud and API programs across 3 cross-functional teams (12+ engineering, QA and design professionals); coordinated roadmaps, sprints and resources."
-      ],
-      [
-        "bullet",
-        "Aligned US and India stakeholders on milestones, dependencies and delivery priorities; coordinated API security reviews, threat modeling and CI/CD release gates."
-      ],
-      [
-        "role",
-        "Associate Technical Project Coordinator & Software Engineer | Vanguard Sourcing"
-      ],
-      [
-        "meta",
-        "Jan 2021 - Jul 2023 | Full-time | India (remote)"
-      ],
-      [
-        "bullet",
-        "Coordinated requirements, sprint planning, UAT and releases; contributed Python, SQL and REST API development and tracked dependencies and QA issues."
-      ],
-      [
-        "role",
-        "Student Worker III - IT Grader | Arizona State University"
-      ],
-      [
-        "meta",
-        "Jan 2025 - May 2026 | Part-time"
-      ],
-      [
-        "bullet",
-        "Provided rubric-based technical feedback on security compliance, configuration management and web programming coursework."
-      ],
-      [
-        "role",
-        "Technical Collaborator | Cerberus | Sep - Oct 2026"
-      ],
-      [
-        "bullet",
-        "Integrated MCP telemetry; verified attribution across 3 identities and observed no duplicate records in identical test-batch replays."
-      ],
-      [
-        "heading",
-        "SELECTED INDEPENDENT ENGINEERING"
-      ],
-      [
-        "project",
-        "MCP Agent Security Gateway: 834 passed / 81.80% coverage; routed tool-call policy and execution evidence.",
-        "https://github.com/poojakira/mcp-agent-security-gateway/blob/4f83f01a3ed8aca5639143fe2179afb0f864f46e/release-evidence/RELEASE_ASSESSMENT.md"
-      ],
-      [
-        "project",
-        "AWS Agent Identity Guard: 272 passed / 77.15% coverage; static IAM policy and trust review.",
-        "https://github.com/poojakira/aws-agent-identity-guard/blob/a396433a4070a0ddc68aa83f9b1093e87fc3224f/release-evidence/RELEASE_ASSESSMENT.md"
-      ],
-      [
-        "project",
-        "HF Model Provenance Scanner: 317 passed / 76.08% coverage; bounded non-executing artifact inspection.",
-        "https://github.com/poojakira/hf-model-provenance-scanner/blob/ed25d66b72e374f86e2975930b0ed83b9acf3c09/release-evidence/RELEASE_ASSESSMENT.md"
-      ],
-      [
-        "project",
-        "Aegis HealthSec: 332 passed / 82.47% coverage; synthetic FHIR batch investigation.",
-        "https://github.com/poojakira/attack-detection-engine/blob/875299dd6a7ed061df792d1150371c688383fc05/release-evidence/RELEASE_ASSESSMENT.md"
-      ],
-      [
-        "small",
-        "Nov 18, 2026 candidate evidence; all PARTIAL. IAM/HF: 3 skips each; HF: 6 separate subtests; HF independent closure blocked. Aegis hosted regression passed Dec 1. No production claim."
-      ],
-      [
-        "heading",
-        "EDUCATION & CREDENTIALS"
-      ],
-      [
-        "role",
-        "Arizona State University | M.S., Information Technology | May 2026 | GPA 3.87/4.00"
-      ],
-      [
-        "role",
-        "M. S. Ramaiah University of Applied Sciences | B.Tech., Computer Science & Engineering | 2023"
-      ],
-      [
-        "body",
-        "AWS Academy Graduate: Cloud Architecting (Apr 2025); Cloud Security Foundations (Nov 2025)."
-      ]
-    ]
+    "pages": 2,
+    "git_blob": "e177d039cceb8373798e6c0011d21478d642ddb7",
+    "sha256": "29c06034faccaabb27999e96237f56a83956db06a5706c8eaa2d7f6449177c57",
+    "source": "Owner-selected leadership resume PDF, December 1, 2026",
+    "experience": "5+ years of combined experience; 3+ years full-time",
+    "employers": [
+      "Vanguard Sourcing",
+      "Arizona State University"
+    ],
+    "metrics_scope": "Employment outcome metrics are owner-reported; engineering verification is candidate-scoped."
   },
   {
     "filename": "Pooja_Kiran_Research_Program_Manager_Resume.pdf",
     "title": "RESEARCH PROGRAM MANAGER | AI SAFETY & RESEARCH OPERATIONS",
-    "summary": "5+ years of combined engineering, program delivery and applied research, including 3+ years of full-time experience. Focused on AI security evaluation and research coordination.",
-    "skills": "Research coordination, experiment design, evaluation, evidence traceability, technical roadmaps, dependency management, AI security, Python, regression testing.",
-    "rows": [
-      [
-        "heading",
-        "PROFESSIONAL EXPERIENCE"
-      ],
-      [
-        "role",
-        "Technical Program Manager - Software & Security Delivery | Vanguard Sourcing"
-      ],
-      [
-        "meta",
-        "Aug 2023 - Jul 2024 | Full-time | India (remote)"
-      ],
-      [
-        "bullet",
-        "Led software, cloud and API programs across 3 cross-functional teams (12+ engineering, QA and design professionals); coordinated roadmaps, sprints and resources."
-      ],
-      [
-        "bullet",
-        "Aligned US and India stakeholders on milestones, dependencies and delivery priorities; coordinated API security reviews, threat modeling and CI/CD release gates."
-      ],
-      [
-        "role",
-        "Associate Technical Project Coordinator & Software Engineer | Vanguard Sourcing"
-      ],
-      [
-        "meta",
-        "Jan 2021 - Jul 2023 | Full-time | India (remote)"
-      ],
-      [
-        "bullet",
-        "Coordinated requirements, sprint planning, UAT and releases; contributed Python, SQL and REST API development and tracked dependencies and QA issues."
-      ],
-      [
-        "role",
-        "Student Worker III - IT Grader | Arizona State University"
-      ],
-      [
-        "meta",
-        "Jan 2025 - May 2026 | Part-time"
-      ],
-      [
-        "bullet",
-        "Provided rubric-based technical feedback on security compliance, configuration management and web programming coursework."
-      ],
-      [
-        "role",
-        "Technical Collaborator | Cerberus | Sep - Oct 2026"
-      ],
-      [
-        "bullet",
-        "Integrated MCP telemetry; verified attribution across 3 identities and observed no duplicate records in identical test-batch replays."
-      ],
-      [
-        "heading",
-        "RESEARCH & PUBLICATIONS"
-      ],
-      [
-        "bullet",
-        "First-listed author, IEEE INDICON 2023: A Personalized E-Learning System Using Reinforcement Learning Through Satellite; 3 learner scenarios x 10 episodes."
-      ],
-      [
-        "bullet",
-        "KSCST 46th Series sponsored project 46S_BE_5506: adaptive learning software and research documentation within a three-student team (2022-2023)."
-      ],
-      [
-        "heading",
-        "SELECTED INDEPENDENT ENGINEERING"
-      ],
-      [
-        "project",
-        "MCP Agent Security Gateway: 834 passed / 81.80% coverage; routed tool-call policy and execution evidence.",
-        "https://github.com/poojakira/mcp-agent-security-gateway/blob/4f83f01a3ed8aca5639143fe2179afb0f864f46e/release-evidence/RELEASE_ASSESSMENT.md"
-      ],
-      [
-        "project",
-        "AWS Agent Identity Guard: 272 passed / 77.15% coverage; static IAM policy and trust review.",
-        "https://github.com/poojakira/aws-agent-identity-guard/blob/a396433a4070a0ddc68aa83f9b1093e87fc3224f/release-evidence/RELEASE_ASSESSMENT.md"
-      ],
-      [
-        "project",
-        "HF Model Provenance Scanner: 317 passed / 76.08% coverage; bounded non-executing artifact inspection.",
-        "https://github.com/poojakira/hf-model-provenance-scanner/blob/ed25d66b72e374f86e2975930b0ed83b9acf3c09/release-evidence/RELEASE_ASSESSMENT.md"
-      ],
-      [
-        "project",
-        "Aegis HealthSec: 332 passed / 82.47% coverage; synthetic FHIR batch investigation.",
-        "https://github.com/poojakira/attack-detection-engine/blob/875299dd6a7ed061df792d1150371c688383fc05/release-evidence/RELEASE_ASSESSMENT.md"
-      ],
-      [
-        "small",
-        "Nov 18, 2026 candidate evidence; all PARTIAL. IAM/HF: 3 skips each; HF: 6 separate subtests; HF independent closure blocked. Aegis hosted regression passed Dec 1. No production claim."
-      ],
-      [
-        "heading",
-        "EDUCATION & CREDENTIALS"
-      ],
-      [
-        "role",
-        "Arizona State University | M.S., Information Technology | May 2026 | GPA 3.87/4.00"
-      ],
-      [
-        "role",
-        "M. S. Ramaiah University of Applied Sciences | B.Tech., Computer Science & Engineering | 2023"
-      ],
-      [
-        "body",
-        "AWS Academy Graduate: Cloud Architecting (Apr 2025); Cloud Security Foundations (Nov 2025)."
-      ]
-    ]
+    "pages": 2,
+    "git_blob": "660e0ac9316f68a61d0bbf815e30433931de1415",
+    "sha256": "02577d70cf4e378a5c2bf7a3f5dfdd98e9170a07071a70e3c5aae98c2fd2d12a",
+    "source": "Owner-selected leadership resume PDF, December 1, 2026",
+    "experience": "5+ years of combined experience; 3+ years full-time",
+    "employers": [
+      "Vanguard Sourcing",
+      "Arizona State University"
+    ],
+    "metrics_scope": "Employment outcome metrics are owner-reported; engineering verification is candidate-scoped."
   },
   {
     "filename": "Pooja_Kiran_TPM_Expanded_Resume.pdf",
-    "title": "TECHNICAL PROGRAM MANAGER | AI GOVERNANCE & SECURITY DELIVERY",
-    "summary": "5+ years of combined experience across software engineering, technical program management, AI security and applied research, including 3+ years of full-time experience and one year as a TPM. Aligns technical roadmaps, risks and stakeholder priorities with engineering execution.",
-    "skills": "Roadmaps, Agile, release planning, dependency management, stakeholder alignment, UAT, Python, SQL, REST APIs, FastAPI, Docker, AWS, CI/CD.",
-    "rows": [
-      [
-        "heading",
-        "PROFESSIONAL EXPERIENCE"
-      ],
-      [
-        "role",
-        "Technical Program Manager - Software & Security Delivery | Vanguard Sourcing"
-      ],
-      [
-        "meta",
-        "Aug 2023 - Jul 2024 | Full-time | India (remote)"
-      ],
-      [
-        "bullet",
-        "Led software, cloud and API programs across 3 cross-functional teams (12+ engineering, QA and design professionals); coordinated roadmaps, sprints and resources."
-      ],
-      [
-        "bullet",
-        "Aligned US and India stakeholders on milestones, dependencies and delivery priorities; coordinated API security reviews, threat modeling and CI/CD release gates."
-      ],
-      [
-        "role",
-        "Associate Technical Project Coordinator & Software Engineer | Vanguard Sourcing"
-      ],
-      [
-        "meta",
-        "Jan 2021 - Jul 2023 | Full-time | India (remote)"
-      ],
-      [
-        "bullet",
-        "Coordinated requirements, sprint planning, UAT and releases; contributed Python, SQL and REST API development and tracked dependencies and QA issues."
-      ],
-      [
-        "role",
-        "Student Worker III - IT Grader | Arizona State University"
-      ],
-      [
-        "meta",
-        "Jan 2025 - May 2026 | Part-time"
-      ],
-      [
-        "bullet",
-        "Provided rubric-based technical feedback on security compliance, configuration management and web programming coursework."
-      ],
-      [
-        "role",
-        "Technical Collaborator | Cerberus | Sep - Oct 2026"
-      ],
-      [
-        "bullet",
-        "Integrated MCP telemetry; verified attribution across 3 identities and observed no duplicate records in identical test-batch replays."
-      ],
-      [
-        "heading",
-        "SELECTED INDEPENDENT ENGINEERING & RESEARCH"
-      ],
-      [
-        "project",
-        "MCP Agent Security Gateway: 834 passed / 81.80% coverage; routed tool-call policy and execution evidence.",
-        "https://github.com/poojakira/mcp-agent-security-gateway/blob/4f83f01a3ed8aca5639143fe2179afb0f864f46e/release-evidence/RELEASE_ASSESSMENT.md"
-      ],
-      [
-        "project",
-        "AWS Agent Identity Guard: 272 passed / 77.15% coverage; static IAM policy and trust review.",
-        "https://github.com/poojakira/aws-agent-identity-guard/blob/a396433a4070a0ddc68aa83f9b1093e87fc3224f/release-evidence/RELEASE_ASSESSMENT.md"
-      ],
-      [
-        "project",
-        "HF Model Provenance Scanner: 317 passed / 76.08% coverage; bounded non-executing artifact inspection.",
-        "https://github.com/poojakira/hf-model-provenance-scanner/blob/ed25d66b72e374f86e2975930b0ed83b9acf3c09/release-evidence/RELEASE_ASSESSMENT.md"
-      ],
-      [
-        "project",
-        "Aegis HealthSec: 332 passed / 82.47% coverage; synthetic FHIR batch investigation.",
-        "https://github.com/poojakira/attack-detection-engine/blob/875299dd6a7ed061df792d1150371c688383fc05/release-evidence/RELEASE_ASSESSMENT.md"
-      ],
-      [
-        "small",
-        "Nov 18, 2026 candidate evidence; all PARTIAL. IAM/HF: 3 skips each; HF: 6 separate subtests; HF independent closure blocked. Aegis hosted regression passed Dec 1. No production claim."
-      ],
-      [
-        "heading",
-        "EDUCATION & CREDENTIALS"
-      ],
-      [
-        "role",
-        "Arizona State University | M.S., Information Technology | May 2026 | GPA 3.87/4.00"
-      ],
-      [
-        "role",
-        "M. S. Ramaiah University of Applied Sciences | B.Tech., Computer Science & Engineering | 2023"
-      ],
-      [
-        "body",
-        "AWS Academy Graduate: Cloud Architecting (Apr 2025); Cloud Security Foundations (Nov 2025)."
-      ],
-      [
-        "heading",
-        "PUBLICATIONS & RESEARCH"
-      ],
-      [
-        "bullet",
-        "First-listed author, IEEE INDICON 2023: A Personalized E-Learning System Using Reinforcement Learning Through Satellite."
-      ],
-      [
-        "bullet",
-        "Co-author, IOSR-JCE 2023: Smart Charge Pro; KSCST 46th Series sponsored undergraduate research project (2023)."
-      ]
+    "title": "TECHNICAL PROGRAM MANAGER | AI GOVERNANCE & PRODUCT DELIVERY",
+    "pages": 2,
+    "git_blob": "f73e1a70c3515c7f0d82ffd6a8f3ada62322c2f2",
+    "sha256": "b8075decb1116cfcd8d3cd8864cc5836cf07d788d9b465922126fdae447135a1",
+    "source": "Owner-selected leadership resume PDF, December 1, 2026",
+    "experience": "5+ years of combined experience; 3+ years full-time",
+    "employers": [
+      "Vanguard Sourcing",
+      "Arizona State University"
     ],
-    "expanded": true
+    "metrics_scope": "Employment outcome metrics are owner-reported; engineering verification is candidate-scoped."
   }
 ]
