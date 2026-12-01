@@ -7,10 +7,10 @@ const basePath = process.env.NODE_ENV === "production" ? "/Pooja_Kiran_Portfolio
 const asset = (path: string) => `${basePath}/${path.replace(/^\//, "")}`;
 
 const projectPosters: Record<ProjectItem["id"], string> = {
-  mcp: asset("mcp-poster.png"),
-  iam: asset("iam-poster.png"),
-  supply: asset("provenance-poster.png"),
-  automotive: "",
+  mcp: asset("mcp-reviewed-evidence.svg"),
+  iam: asset("iam-reviewed-evidence.svg"),
+  supply: asset("supply-reviewed-evidence.svg"),
+  automotive: asset("automotive-reviewed-evidence.svg"),
 };
 
 function ArrowIcon() {
@@ -149,8 +149,8 @@ function Hero() {
           <img src={asset("pooja-portrait.webp")} alt="Pooja Kiran" width="900" height="1100" />
         </div>
         <figcaption className="hero-signature-quote">
-          <span>“AI becomes a different security problem when it can act.”</span>
-          <strong>— Pooja Kiran</strong>
+          <span>“Intelligence is a capability. Judgment is knowing what deserves to become action.”</span>
+          <strong>Operating principle</strong>
         </figcaption>
       </figure>
 
@@ -241,9 +241,10 @@ function ProjectScene({ project, index }: { project: ProjectItem; index: number 
 
         <div className="poster-object" data-reveal>
           <div className="poster-frame">
-            {projectPosters[project.id] ? <img src={projectPosters[project.id]} alt={`${project.name} historical October 2026 evidence poster`} /> : <div className="automotive-evidence-poster" role="img" aria-label="Diagram of the local synthetic investigation workflow"><strong>TELEMETRY → EVIDENCE</strong><span>IMPORT · INSPECT · CHALLENGE · RERUN</span><small>Reviewed local candidate · synthetic FHIR subset · PostgreSQL evidence · hosted CI unverified</small></div>}
+            {projectPosters[project.id] ? <img src={projectPosters[project.id]} alt={`${project.name} November 18, 2026 reviewed local candidate evidence poster`} /> : <div className="automotive-evidence-poster" role="img" aria-label="Diagram of the local synthetic investigation workflow"><strong>TELEMETRY → EVIDENCE</strong><span>IMPORT · INSPECT · CHALLENGE · RERUN</span><small>Reviewed local candidate · synthetic FHIR subset · PostgreSQL evidence · hosted CI unverified</small></div>}
           </div>
-          <span className="poster-caption">{project.id === "automotive" ? "Local investigation illustration · synthetic inputs" : "Historical October 2026 poster · current results below"}</span>
+          <span className="poster-caption">November 18, 2026 reviewed candidate · PARTIAL · not default-branch CI</span>
+          {project.id !== "automotive" && <a href={asset(project.id === "mcp" ? "mcp-poster.png" : project.id === "iam" ? "iam-poster.png" : "provenance-poster.png")} target="_blank" rel="noopener noreferrer">Historical October 2026 poster (archived)</a>}
         </div>
 
         <div className="project-dual-proof">
