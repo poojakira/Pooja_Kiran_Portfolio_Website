@@ -55,7 +55,10 @@ jobs:
           else
             python -m pip install -e '.[platform,dev]' ruff==0.8.4
           fi
-          python -m attack_v19_core.download
+          python -m attack_v19_core.download --data-dir "$ATTACK_DATA_DIR"
+          test -s "$ATTACK_DATA_DIR/enterprise-attack.json"
+          test -s "$ATTACK_DATA_DIR/mobile-attack.json"
+          test -s "$ATTACK_DATA_DIR/ics-attack.json"
       - name: Run full regression with real disposable PostgreSQL
         env:
           TARGET: ${{ matrix.target }}
