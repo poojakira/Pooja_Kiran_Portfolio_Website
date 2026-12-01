@@ -7,8 +7,8 @@ const socialImage = `${siteUrl}/pooja-portrait.webp`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${siteUrl}/`),
-  title: "Pooja Kiran | Software Developer | Python & AI Projects",
-  description: "M.S. in Information Technology graduate with Python and AI projects, ASU IT grading, technical collaboration, and AEROSEC project coordination experience.",
+  title: "Pooja Kiran | Technical Program Management | AI, Security & Research",
+  description: "Technical program management professional with 3+ years of software and technical delivery experience, independent AI security research, and an M.S. in Information Technology.",
   alternates: { canonical: `${siteUrl}/` },
   robots: {
     index: true,
@@ -17,17 +17,17 @@ export const metadata: Metadata = {
   },
   manifest: `${siteUrl}/site.webmanifest`,
   openGraph: {
-    title: "Pooja Kiran | Software Developer | Python & AI Projects",
-    description: "Python and AI projects, technical assessment, software collaboration, and peer coordination. M.S. in Information Technology, Arizona State University.",
+    title: "Pooja Kiran | Technical Program Management | AI, Security & Research",
+    description: "Technical program management, cross-functional engineering delivery, AI security research and reproducible technical evidence.",
     url: `${siteUrl}/`,
-    siteName: "Pooja Kiran | Software Developer | Python & AI Projects",
+    siteName: "Pooja Kiran | Technical Program Management | AI, Security & Research",
     type: "website",
     images: [{ url: socialImage, alt: "Pooja Kiran" }]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pooja Kiran | Software Developer | Python & AI Projects",
-    description: "Python & AI projects · Technical collaboration · M.S. in Information Technology",
+    title: "Pooja Kiran | Technical Program Management | AI, Security & Research",
+    description: "Technical program management · Engineering delivery · AI security research",
     images: [socialImage]
   },
   icons: { icon: `${siteUrl}/favicon.svg` }
@@ -46,8 +46,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     description: resume.positioning,
     email: `mailto:${resume.email}`,
     url: resume.links.portfolio,
-    sameAs: [resume.links.linkedin, resume.links.github],
-    knowsAbout: ["AI Security", "Agent Security", "Application Security", "Cloud IAM Security", "Model Supply-Chain Security", "Security Automation"],
+    sameAs: [resume.links.linkedin, resume.links.github, resume.links.orcid],
+    jobTitle: "Technical Program Manager",
+    knowsAbout: ["Technical Program Management", "Software Engineering", "AI Security", "Agent Security", "Application Security", "Cloud IAM Security", "Model Supply-Chain Security", "Security Automation"],
     alumniOf: resume.education.map(item => ({ "@type": "CollegeOrUniversity", name: item.school }))
   };
 
