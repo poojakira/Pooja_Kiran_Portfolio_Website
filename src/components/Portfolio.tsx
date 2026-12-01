@@ -215,9 +215,9 @@ function LeadershipHighlights() {
           <p>Coordinated resources, delivery priorities, dependencies and stakeholder alignment.</p>
         </article>
         <article data-reveal>
-          <span className="leadership-highlight-number">3+</span>
-          <h3>Years of professional experience</h3>
-          <p>Full-time software engineering and program delivery experience, including one year as a TPM.</p>
+          <span className="leadership-highlight-number">5+</span>
+          <h3>Years of combined experience</h3>
+          <p>Includes 3+ years of full-time professional experience and one year as a TPM, complemented by independent engineering and research.</p>
         </article>
       </div>
       <a className="leadership-highlights-link" href="#experience">Read the full experience <ArrowIcon /></a>
@@ -241,7 +241,7 @@ function ProjectScene({ project, index }: { project: ProjectItem; index: number 
 
         <div className="poster-object" data-reveal>
           <div className="poster-frame">
-            {projectPosters[project.id] ? <img src={projectPosters[project.id]} alt={`${project.name} November 18, 2026 reviewed local candidate evidence poster`} /> : <div className="automotive-evidence-poster" role="img" aria-label="Diagram of the local synthetic investigation workflow"><strong>TELEMETRY → EVIDENCE</strong><span>IMPORT · INSPECT · CHALLENGE · RERUN</span><small>Reviewed local candidate · synthetic FHIR subset · PostgreSQL evidence · hosted CI unverified</small></div>}
+            {projectPosters[project.id] ? <img src={projectPosters[project.id]} alt={`${project.name} November 18, 2026 reviewed local candidate evidence poster`} /> : <div className="automotive-evidence-poster" role="img" aria-label="Diagram of the local synthetic investigation workflow"><strong>TELEMETRY → EVIDENCE</strong><span>IMPORT · INSPECT · CHALLENGE · RERUN</span><small>Reviewed local candidate · synthetic FHIR subset · PostgreSQL evidence · hosted regression passed Dec 1</small></div>}
           </div>
           <span className="poster-caption">November 18, 2026 reviewed candidate · PARTIAL · not default-branch CI</span>
         </div>
