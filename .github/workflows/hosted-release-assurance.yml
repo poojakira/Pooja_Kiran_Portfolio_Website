@@ -20,7 +20,9 @@ jobs:
           - target: reviewed-candidate
             ref: aa45efd2f9f7e229a0ae7b7f8d77adac18d96e83
           - target: main-snapshot
-            ref: dd1dd228b2ed5ea36f5dc785bc4bb5cb1200a807
+            ref: 5ce20ca25ac288baee43eea127a4cf6b56e583ba
+          - target: auth-review-proposal
+            ref: 634e59ef97cdd92894a06d0d34f95a3d0ff56ff4
     services:
       postgres:
         image: postgres:17-alpine@sha256:a77aa70e641402a21411b92b721c58d10f23b50ae5fdd2333efd22d166e1e5f7
