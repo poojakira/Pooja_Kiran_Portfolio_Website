@@ -92,10 +92,13 @@ if (
     or "BLOCKED" not in projects[2]["limitations"]
 ):
     raise SystemExit("HF closing-review blocker must remain visible")
-if "hosted CI remains unverified" not in sources[
-    0
-] or "hosted regression passed Dec 1" not in " ".join(projects[3]["metrics"]):
-    raise SystemExit("Aegis historical and current hosted verification must remain distinct")
+if (
+    "hosted CI remains unverified" not in sources[0]
+    or "hosted regression passed Dec 1" not in " ".join(projects[3]["metrics"])
+):
+    raise SystemExit(
+        "Aegis historical and current hosted verification must remain distinct"
+    )
 for stale in (
     "782",
     "81.93",
@@ -172,7 +175,11 @@ for item in public_resumes:
         raise SystemExit("Public resume is not a PDF: " + name)
     if "Information Technology (Security)" in text:
         raise SystemExit("Unsupported degree specialization: " + name)
-for marker in ("Technical Program Management", "Vanguard Sourcing", "5+ years of combined"):
+for marker in (
+    "Technical Program Management",
+    "Vanguard Sourcing",
+    "5+ years of combined",
+):
     if marker not in sources[1]:
         raise SystemExit("Current profile content missing: " + marker)
 
