@@ -36,7 +36,7 @@ with sync_playwright() as pw:
         require("Technical Program Management" in heading, f"{width}: stale headline")
         require(page.locator("main").get_by_text("Vanguard Sourcing", exact=False).count()>0,
                 f"{width}: Vanguard missing")
-        require(page.locator(".role-option-action").count()==3, f"{width}: resume count")
+        require(page.locator(".role-option-action").count()==len(roles), f"{width}: resume count")
         anchors = page.locator('a[href^="#"]').evaluate_all(
             "(links) => links.map(a => a.getAttribute('href')).filter(h=>h.length>1)"
         )
