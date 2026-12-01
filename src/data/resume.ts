@@ -34,15 +34,15 @@ export type ProjectItem = {
 
 export const resume = {
   name: "Pooja Kiran",
-  headline: "Software Engineer | Python Backend & API Integration | AI Agent Security",
-  positioning: "I engineer Python APIs and software integrations, with a focus on authorization, reliable execution, and inspectable results.",
+  headline: "Technical Program Management | AI, Security & Research",
+  positioning: "I connect technical strategy with engineering execution: aligning cross-functional teams, managing dependencies, and translating complex software and AI security problems into measurable delivery outcomes.",
   about: {
-    "title": "I make technical work inspectable.",
-    "paragraphs": [
-      "I like being able to show the request, the rule, the result, and the limits. That is the thread connecting my software projects with the way I review technical work and coordinate delivery.",
-      "I hold an M.S. in Information Technology from Arizona State University. My experience spans IT grading at ASU, a short technical collaboration with Cerberus, the Honeywell Aerospace × ASU AEROSEC externship, and volunteer research.",
-      "In my independent projects, I build Python tools and local interfaces for agent permissions, IAM policy reviews, model-artifact inspection, and synthetic event investigations. I publish the test evidence and make the remaining gaps explicit.",
-      "I am interested in software development and Python or AI tooling roles that value careful implementation, useful feedback, and clear ownership."
+    title: "From technical decisions to accountable delivery.",
+    paragraphs: [
+      "I bring 3+ years of full-time software engineering and technical program delivery experience, including one year as a Technical Program Manager, complemented by part-time technical work and independent research.",
+      "At Vanguard Sourcing, I led software, cloud and API programs across three cross-functional teams of 12+ engineering, QA and design professionals, coordinating roadmaps, sprints, dependencies and stakeholder priorities across the US and India.",
+      "I earned an M.S. in Information Technology from Arizona State University (3.87/4.00). My independent engineering work explores agent authorization, cloud identity, model-artifact inspection and reproducible security investigations. Each project distinguishes verified results from remaining limitations.",
+      "My professional interests include technical and engineering program management, security and AI programs, and research program delivery."
     ]
   },
   location: "Tempe, AZ, USA",
@@ -51,88 +51,150 @@ export const resume = {
   links: {
     linkedin: "https://www.linkedin.com/in/poojakiran",
     github: "https://github.com/poojakira",
+    orcid: "https://orcid.org/0009-0004-2010-9350",
     portfolio: "https://poojakira.github.io/Pooja_Kiran_Portfolio_Website"
   },
   skillGroups: [
-    {
-      label: "AI & Agent Security",
-      items: ["MCP/JSON-RPC 2.0", "Tool/Function-Call Security", "Prompt Injection", "LLM Red Teaming", "Model Supply-Chain Security"]
-    },
-    {
-      label: "Identity & Application Security",
-      items: ["Cloud IAM Security", "AWS IAM", "Least Privilege", "Trust Policies", "Permission Boundaries", "Capability-Based Authorization", "Threat Modeling", "API Security"]
-    },
-    {
-      label: "Security Engineering & DevSecOps",
-      items: ["Python", "FastAPI", "pytest", "GitHub Actions", "CI/CD Security", "SARIF 2.1.0", "GitHub Code Scanning", "Docker"]
-    },
-    {
-      label: "Detection & Observability",
-      items: ["Elastic Security", "ECS", "SIEM", "Prometheus", "Tamper-Evident Audit Logging", "MITRE ATLAS"]
-    }
-  ],
+  {
+    "label": "Technical program management",
+    "items": [
+      "Technical roadmaps",
+      "Agile delivery",
+      "Sprint planning",
+      "Dependency management",
+      "Stakeholder alignment",
+      "Risk and release governance",
+      "UAT",
+      "Cross-functional coordination"
+    ]
+  },
+  {
+    "label": "Software & platform engineering",
+    "items": [
+      "Python",
+      "SQL",
+      "REST APIs",
+      "FastAPI",
+      "PostgreSQL",
+      "React",
+      "Docker",
+      "AWS",
+      "GitHub Actions",
+      "CI/CD"
+    ]
+  },
+  {
+    "label": "AI, security & identity",
+    "items": [
+      "MCP/JSON-RPC",
+      "Agent authorization",
+      "Prompt injection",
+      "Cloud IAM",
+      "Application & API security",
+      "Threat modeling",
+      "Model supply-chain security",
+      "Adversarial evaluation"
+    ]
+  },
+  {
+    "label": "Research & engineering assurance",
+    "items": [
+      "Reproducible experiments",
+      "Automated regression testing",
+      "Evidence traceability",
+      "SARIF",
+      "CodeQL",
+      "Elastic Security",
+      "Audit logging",
+      "Incident investigation"
+    ]
+  }
+],
   experience: [
-      {
-          "role": "Technical Collaborator",
-          "dates": "Sep 29 – Oct 9, 2026",
-          "organization": "Cerberus",
-          "detail": "Security integration collaboration",
-          "location": "Remote",
-          "bullets": [
-              "**Integrated MCP gateway telemetry** with the Cerberus event schema, configuring test-event delivery and troubleshooting connectivity to complete successful transfers.",
-              "**Validated test-event delivery for 3 authenticated gateway identities**, confirming accurate attribution to their registered identities.",
-              "**Verified 3 persistent identity configurations** and duplicate-batch safety, confirming that replaying the same test batch created **no duplicate records**."
-          ]
-      },
-      {
-          "role": "IT Grader",
-          "dates": "Jan 2025 – May 2026",
-          "organization": "Arizona State University",
-          "detail": "Information technology and security coursework",
-          "location": "Tempe, AZ",
-          "bullets": [
-              "**Reviewed security-compliance submissions for 53 students** in IFT 483/543, documenting risk and evidence gaps through rubric-based feedback.",
-              "**Evaluated configuration-management coursework for 101 students** in IFT 380, identifying technical issues against instructor-defined criteria.",
-              "**Assessed web-programming assignments for 85 students** in IFT 301, reviewing code and project milestones and providing corrective feedback."
-          ]
-      },
-      {
-          "role": "Business & Compliance Lead",
-          "dates": "Aug 2025 – Dec 2025",
-          "organization": "Honeywell Aerospace × ASU Technology Innovation Lab",
-          "detail": "AEROSEC industry externship",
-          "location": "Tempe, AZ",
-          "bullets": [
-              "**Converted findings from 4 of 12 industry interviews** into proposed API authorization, encryption, audit-logging, and vendor-risk requirements for AEROSEC.",
-              "**Coordinated 3 remote peer leads** across technical, market, and prototype work during a leadership rotation, tracking deliverables and communicating progress to mentors.",
-              "**Compared 4 security platforms and delivered 3 evaluator pitches**, informing a proposed 12-month implementation plan."
-          ]
-      },
-      {
-          "role": "Volunteer Research & Publication Collaborator",
-          "dates": "Sep 2023 – Dec 2023",
-          "organization": "M. S. Ramaiah University of Applied Sciences",
-          "detail": "Volunteer research | IEEE INDICON 2023 publication",
-          "location": "Bengaluru, India",
-          "bullets": [
-              "**Led manuscript preparation as first-listed of 3 authors** for a Q-learning research paper published in the proceedings of **IEEE INDICON 2023**.",
-              "**Documented personalized mathematics quizzes with 3 difficulty levels**, incorporating adaptive question selection and reward-based feedback.",
-              "**Analyzed 3 learner scenarios across 10 episodes each**, communicating Q-value changes and reward trends in conference research materials."
-          ]
-      },
-      {
-          "role": "Volunteer Undergraduate Research & Development Contributor – AI & Software Engineering",
-          "dates": "Aug 2022 – Aug 2023",
-          "organization": "M. S. Ramaiah University of Applied Sciences",
-          "detail": "Supervised by Dr. Jayahar Sivasubramanian | Volunteer research",
-          "location": "Bengaluru, India",
-          "bullets": [
-              "**Independently developed a mathematics-learning application and adaptive AI tutoring functionality** for satellite-supported education research.",
-              "**Contributed educational software to KSCST-funded project 46S_BE_5506**, one of **1,494 funded proposals from 5,961** statewide submissions.",
-              "**Integrated learning software and coordinated research documentation and milestones** within a **3-student team**; CubeSat hardware development was collaborative."
-          ]
-      }
-  ] satisfies ExperienceItem[],
+  {
+    "role": "Technical Collaborator",
+    "dates": "Sep 29 – Oct 9, 2026",
+    "organization": "Cerberus",
+    "detail": "Security integration collaboration",
+    "location": "Remote",
+    "bullets": [
+      "**Integrated MCP gateway telemetry** with the Cerberus event schema, configuring test-event delivery and troubleshooting connectivity to complete successful transfers.",
+      "**Validated test-event delivery for 3 authenticated gateway identities**, confirming accurate attribution to their registered identities.",
+      "**Verified 3 persistent identity configurations** and duplicate-batch safety, confirming that replaying the same test batch created **no duplicate records**."
+    ]
+  },
+  {
+    "role": "Student Worker III – IT Grader",
+    "dates": "Jan 2025 – May 2026",
+    "organization": "Arizona State University",
+    "detail": "Part-time ASU employment · information technology and security coursework",
+    "location": "Mesa, AZ",
+    "bullets": [
+      "**Reviewed security-compliance submissions for 53 students** in IFT 483/543, documenting risk and evidence gaps through rubric-based feedback.",
+      "**Evaluated configuration-management coursework for 101 students** in IFT 380, identifying technical issues against instructor-defined criteria.",
+      "**Assessed web-programming assignments for 85 students** in IFT 301, reviewing code and project milestones and providing corrective feedback."
+    ]
+  },
+  {
+    "role": "Business & Compliance Lead",
+    "dates": "Aug 2025 – Dec 2025",
+    "organization": "Honeywell Aerospace × ASU Technology Innovation Lab",
+    "detail": "AEROSEC industry externship",
+    "location": "Tempe, AZ",
+    "bullets": [
+      "**Converted findings from 4 of 12 industry interviews** into proposed API authorization, encryption, audit-logging, and vendor-risk requirements for AEROSEC.",
+      "**Coordinated 3 remote peer leads** across technical, market, and prototype work during a leadership rotation, tracking deliverables and communicating progress to mentors.",
+      "**Compared 4 security platforms and delivered 3 evaluator pitches**, informing a proposed 12-month implementation plan."
+    ]
+  },
+  {
+    "role": "Technical Program Manager – Software & Security Delivery",
+    "dates": "Aug 2023 – Jul 2024",
+    "organization": "Vanguard Sourcing",
+    "detail": "Full-time professional experience",
+    "location": "India (remote)",
+    "bullets": [
+      "**Led software, cloud and API programs across 3 cross-functional teams (12+ engineering, QA and design professionals)**, coordinating roadmaps, sprint planning and resources.",
+      "Aligned US and India stakeholders on competing delivery priorities, milestones and dependencies through Agile planning and program governance.",
+      "Coordinated API security reviews, threat modeling and CI/CD release gates to integrate security controls into software delivery."
+    ]
+  },
+  {
+    "role": "Associate Technical Project Coordinator & Software Engineer",
+    "dates": "Jan 2021 – Jul 2023",
+    "organization": "Vanguard Sourcing",
+    "detail": "Full-time professional experience",
+    "location": "India (remote)",
+    "bullets": [
+      "Coordinated software releases through requirements gathering, sprint planning, UAT and release documentation; contributed to Python, SQL and REST API development.",
+      "Supported cross-team handoffs by tracking dependencies and QA issues and maintaining project trackers and API validation checklists."
+    ]
+  },
+  {
+    "role": "Volunteer Research & Publication Collaborator",
+    "dates": "Sep 2023 – Dec 2023",
+    "organization": "M. S. Ramaiah University of Applied Sciences",
+    "detail": "Volunteer research | IEEE INDICON 2023 publication",
+    "location": "Bengaluru, India",
+    "bullets": [
+      "**Led manuscript preparation as first-listed of 3 authors** for a Q-learning research paper published in the proceedings of **IEEE INDICON 2023**.",
+      "**Documented personalized mathematics quizzes with 3 difficulty levels**, incorporating adaptive question selection and reward-based feedback.",
+      "**Analyzed 3 learner scenarios across 10 episodes each**, communicating Q-value changes and reward trends in conference research materials."
+    ]
+  },
+  {
+    "role": "Volunteer Undergraduate Research & Development Contributor – AI & Software Engineering",
+    "dates": "Aug 2022 – Aug 2023",
+    "organization": "M. S. Ramaiah University of Applied Sciences",
+    "detail": "Supervised by Dr. Jayahar Sivasubramanian | Volunteer research",
+    "location": "Bengaluru, India",
+    "bullets": [
+      "**Independently developed a mathematics-learning application and adaptive AI tutoring functionality** for satellite-supported education research.",
+      "**Contributed educational software to KSCST-funded project 46S_BE_5506**, one of **1,494 funded proposals from 5,961** statewide submissions.",
+      "**Integrated learning software and coordinated research documentation and milestones** within a **3-student team**; CubeSat hardware development was collaborative."
+    ]
+  }
+] satisfies ExperienceItem[],
   projects: [
       {
           "id": "mcp",
@@ -333,13 +395,21 @@ export const resume = {
 export const trustChain = ["IDENTITY", "CAPABILITY", "AUTHORIZATION", "EXECUTION", "TELEMETRY", "EVIDENCE"] as const;
 export const resumeDownloads = [
   {
-    title: "Software Engineer",
-    filename: "Pooja_Kiran_Software_Engineer_Resume.pdf",
-    className: "role-option-engineering",
+    "title": "Technical Program Manager",
+    "filename": "Pooja_Kiran_TPM_Resume.pdf",
+    "className": "role-option-engineering",
+    "description": "Engineering delivery · cross-functional leadership"
   },
   {
-    title: "Security Engineer",
-    filename: "Pooja_Kiran_Security_Engineer_Resume.pdf",
-    className: "role-option-security",
+    "title": "Security Technical Program Manager",
+    "filename": "Pooja_Kiran_Security_TPM_Resume.pdf",
+    "className": "role-option-security",
+    "description": "AI security · risk · engineering assurance"
   },
+  {
+    "title": "Research Program Manager",
+    "filename": "Pooja_Kiran_Research_Program_Manager_Resume.pdf",
+    "className": "role-option-research",
+    "description": "AI research · evaluation · research coordination"
+  }
 ] as const;
