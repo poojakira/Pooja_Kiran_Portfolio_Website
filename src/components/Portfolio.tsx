@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect } from "react";
 import { resume, resumeDownloads, trustChain, type ProjectItem } from "@/data/resume";
 
 const basePath = process.env.NODE_ENV === "production" ? "/Pooja_Kiran_Portfolio_Website" : "";
@@ -21,146 +20,80 @@ function ArrowIcon() {
   );
 }
 
-function useImmersiveScroll() {
-  useEffect(() => {
-    const root = document.documentElement;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const revealNodes = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
-    const scenes = Array.from(document.querySelectorAll<HTMLElement>("[data-scene]"));
+const navigation = [
+  ["#about", "About"], ["#experience", "Experience"], ["#work", "Projects"],
+  ["#research", "Research"], ["#skills", "Skills"], ["#education", "Education"],
+  ["#explore", "Resumes"], ["#contact", "Contact"]
+] as const;
 
-    if (!reduced) root.classList.add("motion-ready");
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            (entry.target as HTMLElement).classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0.12, rootMargin: "0px 0px -8% 0px" }
-    );
-
-    revealNodes.forEach((node) => observer.observe(node));
-
-    let raf = 0;
-    const update = () => {
-      const max = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-      root.style.setProperty("--page-progress", String(Math.min(Math.max(window.scrollY / max, 0), 1)));
-      root.style.setProperty("--hero-shift", `${Math.min(window.scrollY * 0.08, 70)}px`);
-
-      scenes.forEach((scene) => {
-        const rect = scene.getBoundingClientRect();
-        const travel = Math.max(rect.height - window.innerHeight, 1);
-        const p = Math.min(Math.max(-rect.top / travel, 0), 1);
-        scene.style.setProperty("--scene-progress", String(p));
-        scene.style.setProperty("--scene-x", `${(0.5 - p) * 32}px`);
-        scene.style.setProperty("--scene-y", `${(p - 0.5) * 30}px`);
-      });
-      raf = 0;
-    };
-
-    const onScroll = () => {
-      if (!raf) raf = window.requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (raf) window.cancelAnimationFrame(raf);
-      root.classList.remove("motion-ready");
-    };
-  }, []);
-}
+const leadershipMetrics = [
+  { value: ">92%", label: "On-time milestones", detail: "Reported delivery outcome at Vanguard Sourcing" },
+  { value: "30%", label: "Fewer defect escapes", detail: "Reported reduction in post-release defect escape rates" },
+  { value: "12+", label: "Technical professionals", detail: "3 cross-functional engineering, QA and design squads" },
+  { value: "1,755", label: "Passing candidate tests", detail: "Four November 18, 2026 reviewed engineering candidates" }
+] as const;
 
 function Header() {
   return (
-    <>
-      <div className="page-progress" aria-hidden="true"><span /></div>
-      <header className="site-header hero-header">
-        <a className="brand" href="#home" aria-label="Pooja Kiran home">
-          <span className="brand-mark">PK</span>
-          <span>
-            <strong>TECHNICAL PROGRAMS</strong>
-          </span>
-        </a>
-        <nav className="site-nav" aria-label="Primary navigation">
-          <a href="#about">About</a>
-          <a href="#work">Projects</a>
-          <a href="#explore">Resumes</a>
-          <a href="#experience">Experience</a>
-          <a href="#skills">Skills</a>
-          <a href="#education">Education</a>
-          <a href="#research">Research</a>
-          <a href="#contact">Contact</a>
+    <header className="site-header hero-header leadership-header">
+      <a className="brand" href="#home" aria-label="Pooja Kiran home">
+        <span className="brand-mark" aria-hidden="true">PK</span>
+        <span><strong>POOJA KIRAN</strong><small>TECHNICAL PROGRAM MANAGEMENT</small></span>
+      </a>
+      <nav className="site-nav" aria-label="Primary navigation">
+        {navigation.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
+      </nav>
+      <a className="resume-pill hero-talk" href="#contact">Contact</a>
+      <details className="mobile-navigation" onKeyDown={(event) => {
+        if (event.key === "Escape") {
+          event.currentTarget.open = false;
+          event.currentTarget.querySelector("summary")?.focus();
+        }
+      }}>
+        <summary>Menu <span aria-hidden="true">☰</span></summary>
+        <nav aria-label="Mobile navigation">
+          {navigation.map(([href, label]) => <a key={href} href={href} onClick={(event) => {
+            event.currentTarget.closest("details")?.removeAttribute("open");
+            const section = document.getElementById(href.slice(1));
+            section?.focus({ preventScroll: true });
+          }}>{label}</a>)}
         </nav>
-        <a className="resume-pill hero-talk" href={`mailto:${resume.email}`}>
-          Let&apos;s Talk
-        </a>
-      </header>
-    </>
+      </details>
+    </header>
   );
 }
 
 function Hero() {
   return (
-    <section className="hero hero-reference" id="home">
-      <div className="office-world" aria-hidden="true">
-        <div className="office-window office-window-a" />
-        <div className="office-window office-window-b" />
-        <div className="office-city">
-          <i /><i /><i /><i /><i /><i />
-        </div>
-        <div className="office-glow" />
-        <div className="office-plant office-plant-left" />
-        <div className="office-plant office-plant-right" />
-        <div className="office-desk" />
-      </div>
-
-      <div className="hero-copy-reference" data-reveal>
-        <p className="hero-overline">PORTFOLIO</p>
-        <h1 className="hero-dual-heading">Technical Program Management<span>AI, Security &amp; Research</span></h1>
-        <p className="hero-role-line">Engineering Delivery · AI Security · Research</p>
-        <p className="hero-reference-subtitle">
-          {resume.positioning}
-        </p>
+    <section className="hero hero-reference leadership-hero" id="home" tabIndex={-1}>
+      <div className="hero-copy-reference">
+        <p className="hero-overline">POOJA KIRAN · TEMPE, ARIZONA</p>
+        <h1 className="hero-dual-heading">Turning complex technology into measurable outcomes.</h1>
+        <p className="hero-role-line">Technical Program Manager · AI Governance · Cybersecurity · Engineering Delivery</p>
+        <p className="hero-reference-subtitle">5+ years of combined experience in engineering, technical program management and applied research, including 3+ years of full-time professional experience and one year as a TPM.</p>
         <div className="hero-reference-actions">
-          <a className="hero-primary" href="#work">Explore Engineering Work <ArrowIcon /></a>
-          <a className="hero-secondary" href="#explore">View Resumes <ArrowIcon /></a>
-          <a className="hero-secondary" href="#contact">Contact Me</a>
+          <a className="hero-primary" href="#explore">View Resumes <ArrowIcon /></a>
+          <a className="hero-secondary" href="#experience">Professional Experience <ArrowIcon /></a>
+          <a className="hero-secondary" href="#work">Engineering Work</a>
         </div>
-        <div className="hero-proof-strip" aria-label="Four security trust boundaries with repository-backed proof">
-          <div><strong>Agent → Tool</strong><span>834 passing tests · actual tool-side evidence</span></div>
-          <div><strong>Identity → Authority</strong><span>272 passing tests · static IAM change review</span></div>
-          <div><strong>Artifact → Runtime</strong><span>317 passing tests · bounded artifact comparison</span></div>
-          <div><strong>Telemetry → Investigation</strong><span>332 passing tests · persisted synthetic investigations</span></div>
-          <small>November 2026 reviewed-candidate test evidence. All four release decisions remain PARTIAL.</small>
+        <div className="hero-proof-strip" aria-label="Selected professional and engineering outcomes">
+          {leadershipMetrics.map((metric) => <div key={metric.label}><strong>{metric.value}</strong><span>{metric.label}</span></div>)}
+          <small>Employment outcomes are owner-reported. Test counts are scoped to reviewed candidates, not production deployments.</small>
         </div>
       </div>
-
-      <figure className="hero-photo-reference" data-reveal>
+      <figure className="hero-photo-reference">
         <div className="hero-photo-frame">
-          <img src={asset("pooja-portrait.webp")} alt="Pooja Kiran" width="900" height="1100" />
+          <img src={asset("pooja-portrait.webp")} alt="Pooja Kiran" width="900" height="1100" fetchPriority="high" />
         </div>
-        <figcaption className="hero-signature-quote">
-          <span>“Intelligence is a capability. Judgment is knowing what deserves to become action.”</span>
-          <strong>Operating principle</strong>
-        </figcaption>
+        <figcaption className="hero-signature-quote"><span>Technical strategy. Engineering judgment. Accountable delivery.</span></figcaption>
       </figure>
-
     </section>
   );
 }
 
 function AboutSection() {
   return (
-    <section className="about-section" id="about" aria-labelledby="about-heading">
+    <section className="about-section" id="about" tabIndex={-1} aria-labelledby="about-heading">
       <div className="about-intro" data-reveal>
         <p className="eyebrow">About me</p>
         <h2 id="about-heading">{resume.about.title}</h2>
@@ -174,7 +107,7 @@ function AboutSection() {
 
 function ResumeSection() {
   return (
-    <section className="role-chooser" id="explore" aria-labelledby="role-chooser-title">
+    <section className="role-chooser" id="explore" tabIndex={-1} aria-labelledby="role-chooser-title">
       <div className="role-chooser-intro" data-reveal>
         <p className="eyebrow">For recruiters &amp; hiring teams</p>
         <h2 id="role-chooser-title">Resumes</h2>
@@ -184,7 +117,7 @@ function ResumeSection() {
         {resumeDownloads.map(({ title, filename, className, description }) => (
           <article key={filename} className={`role-option ${className}`} data-reveal>
             <h3>{title}</h3>
-            <p>{description}</p>
+            <p>{description}</p><span className="resume-document-meta">2 pages · PDF · December 2026</span>
             <a className="role-option-action" href={asset(filename)} target="_blank" rel="noopener noreferrer"
                aria-label={`View the ${title} resume PDF in a new tab`}>
               View Resume PDF <ArrowIcon />
@@ -198,106 +131,83 @@ function ResumeSection() {
 
 function LeadershipHighlights() {
   return (
-    <section className="leadership-highlights" aria-labelledby="leadership-highlights-heading">
-      <div className="leadership-highlights-intro" data-reveal>
-        <p className="eyebrow">Professional delivery · Vanguard Sourcing</p>
-        <h2 id="leadership-highlights-heading">From technical complexity to coordinated execution.</h2>
+    <section className="leadership-highlights" id="impact" aria-labelledby="leadership-highlights-heading" tabIndex={-1}>
+      <div className="leadership-highlights-intro">
+        <p className="eyebrow">Professional delivery & engineering evidence</p>
+        <h2 id="leadership-highlights-heading">Results, not just responsibilities.</h2>
       </div>
       <div className="leadership-highlights-grid">
-        <article data-reveal>
-          <span className="leadership-highlight-number">03</span>
-          <h3>Cross-functional teams</h3>
-          <p>Led software, cloud and API programs across engineering, QA and design teams.</p>
-        </article>
-        <article data-reveal>
-          <span className="leadership-highlight-number">12+</span>
-          <h3>Technical professionals</h3>
-          <p>Coordinated resources, delivery priorities, dependencies and stakeholder alignment.</p>
-        </article>
-        <article data-reveal>
-          <span className="leadership-highlight-number">5+</span>
-          <h3>Years of combined experience</h3>
-          <p>Includes 3+ years of full-time professional experience and one year as a TPM, complemented by independent engineering and research.</p>
-        </article>
+        {leadershipMetrics.map((metric) => <article key={metric.label}>
+          <span className="leadership-highlight-number">{metric.value}</span>
+          <h3>{metric.label}</h3><p>{metric.detail}</p>
+        </article>)}
       </div>
+      <p className="impact-note">The delivery and quality percentages are reported employment outcomes. The engineering total is 834 + 272 + 317 + 332 passing individual tests, excluding skipped tests and separate native subtests.</p>
       <a className="leadership-highlights-link" href="#experience">Read the full experience <ArrowIcon /></a>
     </section>
   );
 }
 
+const projectValue: Record<ProjectItem["id"], string> = {
+  mcp: "Make agent-tool authorization decisions and actual execution reviewable before relying on automation.",
+  iam: "Help cloud teams review IAM changes and identify policy risks before granting broader access.",
+  supply: "Surface model artifact risks without executing the downloaded artifact.",
+  automotive: "Help investigators challenge a detection rule against the same retained synthetic dataset."
+};
+
 function ProjectScene({ project, index }: { project: ProjectItem; index: number }) {
   return (
-    <article className="project-scene" id={project.id} data-scene>
-      <div className="project-stage">
-        <div className="project-title-block" data-reveal>
-          <p className="eyebrow">Selected build {String(index + 1).padStart(2, "0")}</p>
+    <article className="project-scene leadership-project" id={project.id} tabIndex={-1}>
+      <div className="project-summary">
+        <div className="project-title-block">
+          <p className="eyebrow">Selected engineering work {String(index + 1).padStart(2, "0")}</p>
           <h3>{project.name}</h3>
+          <p className="project-value">{projectValue[project.id]}</p>
           <p>{project.problem}</p>
-          <div className="project-stack">
-            {project.stack.map((item) => <span key={item}>{item}</span>)}
+          <div className="project-stack">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
+          <div className="project-metrics">{project.metrics.map((metric) => <span key={metric}>{metric}</span>)}</div>
+          <div className="project-quick-links">
+            <a href={project.caseStudy} target="_blank" rel="noopener noreferrer">Verification report <ArrowIcon /></a>
+            <a href={project.repository} target="_blank" rel="noopener noreferrer">Repository <ArrowIcon /></a>
           </div>
-          <p className="project-history">{project.history}</p>
         </div>
-
-        <div className="poster-object" data-reveal>
-          <div className="poster-frame">
-            {projectPosters[project.id] ? <img src={projectPosters[project.id]} alt={`${project.name} November 18, 2026 reviewed local candidate evidence poster`} /> : <div className="automotive-evidence-poster" role="img" aria-label="Diagram of the local synthetic investigation workflow"><strong>TELEMETRY → EVIDENCE</strong><span>IMPORT · INSPECT · CHALLENGE · RERUN</span><small>Reviewed local candidate · synthetic FHIR subset · PostgreSQL evidence · hosted regression passed Dec 1</small></div>}
-          </div>
+        <div className="poster-object">
+          <div className="poster-frame"><img src={projectPosters[project.id]} loading="lazy" alt={project.name + " November 18, 2026 reviewed candidate evidence poster"} /></div>
           <span className="poster-caption">November 18, 2026 reviewed candidate · PARTIAL · not default-branch CI</span>
         </div>
-
-        <div className="project-dual-proof">
-          <section className="proof-panel proof-career" data-reveal>
-            <span className="panel-label">Engineering challenge, action and result</span>
-            <h4>What I built and what the evidence establishes</h4>
-            <p>{project.solution}</p>
-            <ul>
-              {project.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}
-            </ul>
-          </section>
-
-          <section className="proof-panel proof-builder" data-reveal>
-            <span className="panel-label">Architecture & verification</span>
-            <h4>How the local workflow produces evidence</h4>
-            <div className="builder-sequence">
-              {project.architecture.map((step, stepIndex) => (
-                <div key={step}>
-                  <span>{String(stepIndex + 1).padStart(2, "0")}</span>
-                  <strong>{step}</strong>
-                </div>
-              ))}
-            </div>
-          </section>
-        </div>
-
-        <div className="metrics-strip" data-reveal>
-          {project.metrics.map((metric) => <strong key={metric}>{metric}</strong>)}
-        </div>
-
-        <div className="scope-line" data-reveal>
-          <span>Evidence boundary</span>
-          <p>{project.testing}</p>
-          <p>{project.limitations}</p>
-          <div className="scope-actions">
-            <a href={project.repository} target="_blank" rel="noreferrer">Inspect repository <ArrowIcon /></a>
-            {project.caseStudy && <a href={project.caseStudy} target="_blank" rel="noreferrer">Read technical evidence <ArrowIcon /></a>}
-            <a href={project.review} target="_blank" rel="noreferrer">Reviewed candidate</a>
-            <a href={project.architectureUrl} target="_blank" rel="noreferrer">Detailed architecture</a>
-            <a href={project.notebook} target="_blank" rel="noreferrer">Try the guided notebook</a>
-          </div>
-          <p>Notebook cells ran locally from fresh public checkouts; hosted Colab execution remains unverified. Choose the free CPU runtime. The portfolio itself presents illustrations and evidence links.</p>
-        </div>
       </div>
+      <details className="project-details">
+        <summary>Technical strategy, architecture &amp; verification evidence</summary>
+        <div className="project-detail-grid">
+          <section className="proof-panel proof-career">
+            <h4>Engineering decisions and measured results</h4><p>{project.solution}</p>
+            <ul>{project.bullets.map((bullet) => <li key={bullet}>{bullet}</li>)}</ul>
+          </section>
+          <section className="proof-panel proof-builder">
+            <h4>Architecture and evidence flow</h4>
+            <div className="builder-sequence">{project.architecture.map((step, i) => <div key={step}><span>{String(i + 1).padStart(2, "0")}</span><strong>{step}</strong></div>)}</div>
+          </section>
+        </div>
+        <div className="scope-line">
+          <span>Evidence boundary</span><p>{project.history}</p><p>{project.testing}</p><p>{project.limitations}</p>
+          <div className="scope-actions">
+            <a href={project.review} target="_blank" rel="noopener noreferrer">Reviewed candidate</a>
+            <a href={project.architectureUrl} target="_blank" rel="noopener noreferrer">Detailed architecture</a>
+            <a href={project.notebook} target="_blank" rel="noopener noreferrer">Guided notebook</a>
+          </div>
+          <p>Notebook cells ran locally from fresh public checkouts; hosted Colab execution remains unverified. Choose the free CPU runtime.</p>
+        </div>
+      </details>
     </article>
   );
 }
 
 function WorkSection() {
   return (
-    <section className="work-section" id="work">
+    <section className="work-section" id="work" tabIndex={-1}>
       <div className="section-intro light" data-reveal>
         <p className="eyebrow">Four security trust boundaries</p>
-        <h2>Agent → Tool. Identity → Authority. Artifact → Runtime. Telemetry → Investigation.</h2>
+        <h2>Engineering solutions for trustworthy technology.</h2><p>Four independent builds, each with a defined problem, architecture, measured results and explicit limitations. These are reviewed candidates, not production releases.</p>
       </div>
       <div className="project-list">
         {resume.projects.map((project, index) => (
@@ -332,9 +242,9 @@ function InvestigationCaseStudy() {
         <p><strong>Measured result:</strong> {project.testing}</p>
         <p><strong>Data and release boundary:</strong> {project.limitations}</p>
         <nav aria-label="Investigation platform engineering evidence">
-          <a href={project.review} target="_blank" rel="noreferrer">Review PR #58</a>
-          <a href={project.caseStudy} target="_blank" rel="noreferrer">Exact-source verification report</a>
-          <a href={project.architectureUrl} target="_blank" rel="noreferrer">Detailed architecture</a>
+          <a href={project.review} target="_blank" rel="noopener noreferrer">Review PR #58</a>
+          <a href={project.caseStudy} target="_blank" rel="noopener noreferrer">Exact-source verification report</a>
+          <a href={project.architectureUrl} target="_blank" rel="noopener noreferrer">Detailed architecture</a>
         </nav>
       </div>
     </section>
@@ -363,7 +273,7 @@ function SecurityReviewCaseStudy() {
       </div>
       <div className="security-review-outcome" data-reveal>
         <div><span className="panel-label">Assessment boundary</span><p>{project.testing} These are bounded repository checks; current-source independent adversarial closure and production deployment approval are not established.</p></div>
-        <a className="button button-dark" href={project.caseStudy} target="_blank" rel="noreferrer">Read the source-scoped review</a>
+        <a className="button button-dark" href={project.caseStudy} target="_blank" rel="noopener noreferrer">Read the source-scoped review</a>
       </div>
     </section>
   );
@@ -394,9 +304,9 @@ function DecisionPath() {
 
 function ExperienceSection() {
   return (
-    <section className="experience-section" id="experience">
+    <section className="experience-section" id="experience" tabIndex={-1}>
       <div className="section-intro" data-reveal>
-        <h2>Experience</h2>
+        <p className="eyebrow">Professional delivery and independent research</p><h2>Experience &amp; career progression</h2><p>Full-time employment, part-time academic work, short-term collaboration and independent research are identified separately.</p>
       </div>
       <div className="experience-list">
         {resume.experience.map((item, index) => (
@@ -421,10 +331,10 @@ function ExperienceSection() {
 
 function SkillsSection() {
   return (
-    <section className="skills-section" id="skills">
+    <section className="skills-section" id="skills" tabIndex={-1}>
       <div className="section-intro" data-reveal>
         <p className="eyebrow">Capabilities</p>
-        <h2>Program leadership, software engineering, AI security and evidence-driven research.</h2>
+        <h2>Capabilities for complex technology programs.</h2>
       </div>
       <div className="skills-grid">
         {resume.skillGroups.map((group, index) => (
@@ -441,7 +351,7 @@ function SkillsSection() {
 
 function EducationSection() {
   return (
-    <section className="education-section" id="education">
+    <section className="education-section" id="education" tabIndex={-1}>
       <div className="section-intro" data-reveal>
         <p className="eyebrow">Education & credentials</p>
         <h2>Information technology, computer science foundations, and cloud training.</h2>
@@ -468,7 +378,7 @@ function AcademicParticipationSection() {
     <section className="academic-section" id="academic-participation">
       <div className="section-intro" data-reveal>
         <p className="eyebrow">Academic &amp; AI participation</p>
-        <h2>Generative AI learning, clearly separated from professional experience.</h2>
+        <h2>Additional academic participation &amp; credentials.</h2>
       </div>
       <div className="academic-layout">
         <article className="academic-card" data-reveal>
@@ -492,7 +402,7 @@ function AcademicParticipationSection() {
 
 function ResearchSection() {
   return (
-    <section className="academic-section" id="research" aria-labelledby="research-heading">
+    <section className="academic-section" id="research" tabIndex={-1} aria-labelledby="research-heading">
       <div className="section-intro" data-reveal>
         <p className="eyebrow">Research &amp; publications</p>
         <h2 id="research-heading">Applied research with traceable evidence.</h2>
@@ -507,9 +417,10 @@ function ResearchSection() {
         <aside className="academic-credentials" data-reveal>
           <span className="panel-label">Sponsored undergraduate research</span>
           <h3>KSCST 46th Series · 2023</h3>
-          <p>Contributed adaptive learning software to project 46S_BE_5506 and coordinated research documentation within a three-student team.</p>
+          <p>Contributed adaptive learning software to KSCST-funded project 46S_BE_5506 and coordinated research documentation within a three-student team.</p>
           <a href={resume.links.orcid} target="_blank" rel="noopener noreferrer">Research record on ORCID ↗</a>
         </aside>
+        <article className="academic-card"><span className="panel-label">IOSR-JCE · 2023 · Co-author</span><h3>Smart Charge Pro</h3><p>Research on electric vehicle charging infrastructure.</p><a href={resume.links.orcid} target="_blank" rel="noopener noreferrer">Research profile on ORCID ↗</a></article>
       </div>
     </section>
   );
@@ -517,7 +428,7 @@ function ResearchSection() {
 
 function ContactSection() {
   return (
-    <section className="contact-section" id="contact">
+    <section className="contact-section" id="contact" tabIndex={-1}>
       <div className="contact-copy recruiter-contact" data-reveal>
         <p className="eyebrow">Recruiting &amp; collaboration</p>
         <h2>Building complex technology programs?</h2>
@@ -528,8 +439,8 @@ function ContactSection() {
       <div className="contact-actions" data-reveal>
         <a className="button button-dark" href={`mailto:${resume.email}`}>Contact Pooja <ArrowIcon /></a>
         <a className="button button-light" href="#explore">View Resumes</a>
-        <a href={resume.links.github} target="_blank" rel="noreferrer">GitHub ↗</a>
-        <a href={resume.links.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a href={resume.links.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+        <a href={resume.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         <a href={resume.links.orcid} target="_blank" rel="noopener noreferrer">ORCID ↗</a>
         <div>
           <span>{resume.email}</span>
@@ -542,26 +453,22 @@ function ContactSection() {
 }
 
 export default function Portfolio() {
-  useImmersiveScroll();
-
   return (
     <div className="portfolio-shell">
       <a className="skip-link" href="#main">Skip to content</a>
       <Header />
-      <main id="main">
+      <main id="main" tabIndex={-1}>
         <Hero />
-        <AboutSection />
-        <ResumeSection />
         <LeadershipHighlights />
-        <WorkSection />
-        <InvestigationCaseStudy />
-        <SecurityReviewCaseStudy />
-        <DecisionPath />
+        <AboutSection />
         <ExperienceSection />
+        <WorkSection />
+        <div className="technical-deep-dives"><details><summary>Explore two detailed technical case studies and my decision framework</summary><InvestigationCaseStudy /><SecurityReviewCaseStudy /><DecisionPath /></details></div>
+        <ResearchSection />
         <SkillsSection />
         <EducationSection />
-        <ResearchSection />
         <AcademicParticipationSection />
+        <ResumeSection />
         <ContactSection />
       </main>
       <footer className="site-footer">
