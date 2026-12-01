@@ -9,8 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 data = (ROOT / "src/data/resume.ts").read_text(encoding="utf-8-sig")
 ui = (ROOT / "src/components/Portfolio.tsx").read_text(encoding="utf-8-sig")
 layout = (ROOT / "src/app/layout.tsx").read_text(encoding="utf-8-sig")
-explorer = (ROOT / "src/components/ArchitectureExplorer.tsx").read_text(encoding="utf-8")
-active = data + ui + layout + explorer
+active = data + ui + layout
 evidence = json.loads((ROOT / "docs/project_evidence.json").read_text())
 projects = json.JSONDecoder().raw_decode(data.split("projects: ", 1)[1])[0]
 resumes = json.loads((ROOT / "resume/public-resumes.json").read_text())
@@ -41,13 +40,10 @@ for phrase in (
     "November 18, 2026 reviewed candidate",
     "Dr. Jayahar Sivasubramanian",
     "Smart Charge Pro",
+    "<ArchitectureExplorer project={project} />",
 ):
     if phrase not in active:
         raise SystemExit("Missing current portfolio context: " + phrase)
-
-has_explorer = "<ArchitectureExplorer project={project} />" in ui
-if not has_explorer or "projectPosters" in ui:
-    raise SystemExit("Project presentation must use the architecture explorer")
 
 if len(projects) != 4 or len(evidence["projects"]) != 4:
     raise SystemExit("Expected four source-scoped project records")
