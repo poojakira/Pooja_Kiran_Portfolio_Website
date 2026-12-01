@@ -1,0 +1,108 @@
+name: Hosted Release Assurance
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/hosted-release-assurance.yml'
+      - 'audit/live_portfolio.py'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  aegis:
+    name: Aegis regression (${{ matrix.target }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - target: reviewed-candidate
+            ref: aa45efd2f9f7e229a0ae7b7f8d77adac18d96e83
+          - target: main-snapshot
+            ref: dd1dd228b2ed5ea36f5dc785bc4bb5cb1200a807
+    services:
+      postgres:
+        image: postgres:17-alpine@sha256:a77aa70e641402a21411b92b721c58d10f23b50ae5fdd2333efd22d166e1e5f7
+        env:
+          POSTGRES_USER: aegis
+          POSTGRES_PASSWORD: synthetic-ci-database-only
+          POSTGRES_DB: aegis
+        ports: ['55432:5432']
+        options: --health-cmd 'pg_isready -U aegis -d aegis' --health-interval 5s --health-retries 10
+    env:
+      AEGIS_DATABASE_URL: postgresql+psycopg://aegis:synthetic-ci-database-only@127.0.0.1:55432/aegis
+      AEGIS_TEST_DATABASE_URL: postgresql+psycopg://aegis:synthetic-ci-database-only@127.0.0.1:55432/aegis
+      AEGIS_REQUIRE_SECURE_CONFIG: '0'
+      ATTACK_DATA_DIR: ${{ runner.temp }}/attack-data
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          repository: poojakira/attack-detection-engine
+          ref: ${{ matrix.ref }}
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install dependencies for the exact source
+        run: |
+          python -m pip install --upgrade pip
+          if test -f requirements.lock; then
+            python -m pip install -r requirements.lock -e '.[platform,dev]'
+          else
+            python -m pip install -e '.[platform,dev]' ruff==0.8.4
+          fi
+          python -m attack_v19_core.download
+      - name: Run full regression with real disposable PostgreSQL
+        env:
+          TARGET: ${{ matrix.target }}
+          SOURCE_REF: ${{ matrix.ref }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/evidence"
+          test "$(git rev-parse HEAD)" = "$SOURCE_REF"
+          git rev-parse HEAD > "$RUNNER_TEMP/evidence/source.txt"
+          python -m pip freeze > "$RUNNER_TEMP/evidence/dependencies.txt"
+          python -m pytest tests/ -ra --cov=detection_engine --cov-fail-under=53 --cov-report=term --cov-report="xml:$RUNNER_TEMP/evidence/coverage.xml" --junitxml="$RUNNER_TEMP/evidence/junit.xml"
+          python - <<'PY'
+          import os, pathlib, xml.etree.ElementTree as E
+          root = E.parse(pathlib.Path(os.environ['RUNNER_TEMP'])/'evidence/junit.xml').getroot()
+          cases = list(root.iter('testcase'))
+          skipped = sum(c.find('skipped') is not None for c in cases)
+          failed = sum(c.find('failure') is not None or c.find('error') is not None for c in cases)
+          print(f"Hosted result: source={os.environ['SOURCE_REF']} total={len(cases)} passed={len(cases)-skipped-failed} skipped={skipped} failed={failed}")
+          if os.environ['TARGET']=='reviewed-candidate' and (len(cases)!=332 or skipped or failed):
+              raise SystemExit('Candidate did not reproduce all 332 passing individual tests')
+          PY
+      - name: Upload hosted test evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: aegis-${{ matrix.target }}-hosted-evidence
+          path: ${{ runner.temp }}/evidence
+          if-no-files-found: warn
+  browser:
+    name: Live desktop and mobile acceptance
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install browser and PDF inspection tools
+        run: |
+          python -m pip install playwright==1.65.2
+          python -m playwright install --with-deps chromium
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends poppler-utils
+      - name: Inspect published portfolio, posters and resumes
+        run: python audit/live_portfolio.py
+      - name: Upload screenshots and results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: live-portfolio-visual-evidence
+          path: audit/live-evidence/
+          if-no-files-found: warn
