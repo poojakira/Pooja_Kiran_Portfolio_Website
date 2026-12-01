@@ -34,7 +34,6 @@ jobs:
       AEGIS_DATABASE_URL: postgresql+psycopg://aegis:synthetic-ci-database-only@127.0.0.1:55432/aegis
       AEGIS_TEST_DATABASE_URL: postgresql+psycopg://aegis:synthetic-ci-database-only@127.0.0.1:55432/aegis
       AEGIS_REQUIRE_SECURE_CONFIG: '0'
-      ATTACK_DATA_DIR: ${{ runner.temp }}/attack-data
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
@@ -46,6 +45,8 @@ jobs:
           python-version: '3.12'
       - name: Install dependencies for the exact source
         run: |
+          export ATTACK_DATA_DIR="$RUNNER_TEMP/attack-data"
+          echo "ATTACK_DATA_DIR=$ATTACK_DATA_DIR" >> "$GITHUB_ENV"
           python -m pip install --upgrade pip
           if test -f requirements.lock; then
             python -m pip install -r requirements.lock -e '.[platform,dev]'
