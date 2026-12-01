@@ -1,4 +1,4 @@
-"""Synchronize flagship poster PNGs from immutable, hash-checked GitHub sources.
+"""Synchronize flagship candidate SVG posters from immutable, hash-checked GitHub sources.
 
 Only the exact repository/commit/image listed in docs/poster_sources.json is
 trusted. Git blob SHA checks compare complete bytes, not appearance or OCR.
@@ -14,7 +14,7 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = ROOT / "docs" / "poster_sources.json"
-PNG_MAGIC = b"\x89PNG\r\n\x1a\n"
+SVG_MAGIC = b"<svg "
 
 
 def git_blob_sha(data: bytes) -> str:
@@ -25,17 +25,17 @@ def git_blob_sha(data: bytes) -> str:
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
-        "--sync", action="store_true", help="Fetch verified source PNGs"
+        "--sync", action="store_true", help="Fetch verified source SVGs"
     )
     args = parser.parse_args()
 
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
-    if manifest["schema_version"] != 1:
+    if manifest["schema_version"] != 2:
         raise SystemExit("Unsupported poster source schema")
 
     for source in manifest["sources"]:
         name = source["file"]
-        if Path(name).name != name or not name.endswith(".png"):
+        if Path(name).name != name or not name.endswith(".svg"):
             raise SystemExit(f"Unsafe output filename: {name}")
         target = ROOT / "public" / name
         expected = source["git_blob_sha"]
@@ -50,18 +50,18 @@ def main() -> None:
                 raise SystemExit(f"Invalid source repository for {name}")
             url = (
                 f"https://raw.githubusercontent.com/poojakira/"
-                f"{repository}/{commit}/poster/poster.png"
+                f"{repository}/{commit}/poster/reviewed-candidate-evidence.svg"
             )
             req = Request(url, headers={"User-Agent": "poster-evidence-sync/1.0"})
             with urlopen(req, timeout=45) as response:
                 image = response.read(15_000_001)
-            if len(image) > 15_000_000 or not image.startswith(PNG_MAGIC):
-                raise SystemExit(f"Invalid PNG or oversized image for {name}")
+            if len(image) > 15_000_000 or not image.startswith(SVG_MAGIC):
+                raise SystemExit(f"Invalid SVG or oversized image for {name}")
             if git_blob_sha(image) != expected:
                 raise SystemExit(f"Source image hash mismatch for {name}")
             target.write_bytes(image)
         if not target.exists() or git_blob_sha(target.read_bytes()) != expected:
-            raise SystemExit(f"Portfolio PNG does not match pinned source: {name}")
+            raise SystemExit(f"Portfolio SVG does not match pinned source: {name}")
         print(f"{name}: pinned Git blob {expected} verified")
 
 
