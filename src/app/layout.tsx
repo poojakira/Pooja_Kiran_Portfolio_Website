@@ -8,7 +8,7 @@ const socialImage = `${siteUrl}/pooja-portrait.webp`;
 export const metadata: Metadata = {
   metadataBase: new URL(`${siteUrl}/`),
   title: "Pooja Kiran | Technical Program Management | AI, Security & Research",
-  description: "Technical program management professional with 3+ years of software and technical delivery experience, independent AI security research, and an M.S. in Information Technology.",
+  description: "Technical program management professional with 5+ years of combined software engineering, technical delivery and applied research experience, including 3+ years of full-time professional experience, and an M.S. in Information Technology.",
   alternates: { canonical: `${siteUrl}/` },
   robots: {
     index: true,
