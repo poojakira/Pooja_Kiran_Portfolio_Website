@@ -57,9 +57,7 @@ def main() -> None:
         for url in expected:
             if url not in urls:
                 raise SystemExit(f"Missing clickable PDF URL: {name}: {url}")
-        bbox = subprocess.check_output(
-            ["pdftotext", "-bbox", str(pdf), "-"], text=True
-        )
+        bbox = subprocess.check_output(["pdftotext", "-bbox", str(pdf), "-"], text=True)
         for word in ET.fromstring(bbox).iter("{http://www.w3.org/1999/xhtml}word"):
             if (
                 float(word.attrib["xMin"]) < 40
