@@ -1,30 +1,30 @@
 {
-  "schema_version": 1,
-  "description": "Immutable public source-poster pins, compared using Git blob SHA-1; CI never substitutes values from other commits.",
+  "schema_version": 2,
+  "description": "Exact November 18 local candidate SVG evidence panels. Historical posters removed from active downloads; original Git history retained.",
   "sources": [
     {
-      "file": "mcp-poster.png",
+      "file": "mcp-reviewed-evidence.svg",
       "repository": "mcp-agent-security-gateway",
-      "commit": "d2e7b6ea7c1a1f9cb0fb71f73d0a692d8fa0410c",
-      "git_blob_sha": "f780ceb11687a78fb516e3e1d39c0d0b987d4377",
-      "run_id": 44429942328,
-      "summary": "Historical October 14, 2026 poster; 782 tests, 81.93% statement coverage; 69 separately inventoried runtime signatures; November asset parity is distinct from current project results"
+      "commit": "40c5edcaeb84712a214b038f39bb1b9c33479412",
+      "git_blob_sha": "aa30b16fcbab2ccca048e1cbfc623d091dbfd971"
     },
     {
-      "file": "iam-poster.png",
+      "file": "iam-reviewed-evidence.svg",
       "repository": "aws-agent-identity-guard",
-      "commit": "abe1c0a1e5953b18eae762a5c41f400ff677adb2",
-      "git_blob_sha": "9bcaf5fc774ea31e2a2e26700f6dfd994d7165fa",
-      "run_id": 44428284756,
-      "summary": "Historical October 14, 2026 poster; 247 collected, 244 passed, 3 skipped; 25 rule IDs; November asset parity is distinct from current project results"
+      "commit": "a656d7cf96fe52feb5876ee031333d49ec4e0f76",
+      "git_blob_sha": "e5ec85ba76fdf0bfa3e6b1bfdff704e22200b6f7"
     },
     {
-      "file": "provenance-poster.png",
+      "file": "supply-reviewed-evidence.svg",
       "repository": "hf-model-provenance-scanner",
-      "commit": "ab26ad5cd6fe28ae1b0986e20da46be9ebb2f27a",
-      "git_blob_sha": "87a7e003c96cc75ca1c19d05af2a9c8d1af9eb70",
-      "run_id": 44428485746,
-      "summary": "Historical October 14, 2026 poster; 260 passed, 1 skipped, 6 subtests, 75.67% statement coverage; November asset parity is distinct from current project results"
+      "commit": "d7e3fca3305159389a643b2ec237b37a597ad751",
+      "git_blob_sha": "b5b3c3f41d85ed36379e2509baacde9a48935812"
+    },
+    {
+      "file": "automotive-reviewed-evidence.svg",
+      "repository": "attack-detection-engine",
+      "commit": "dd1dd228b2ed5ea36f5dc785bc4bb5cb1200a807",
+      "git_blob_sha": "189a9428f8ec4a15b43dcbe338687965e1b039ad"
     }
   ]
 }
