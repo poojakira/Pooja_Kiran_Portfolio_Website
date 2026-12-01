@@ -1178,3 +1178,9 @@ section[id],article[id]{scroll-margin-top:82px}
     padding: 64px 0;
   }
 }
+
+/* Three public resume tracks; preserve existing responsive layout. */
+.role-chooser-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.role-option-research { background: linear-gradient(135deg, #172c43, #101b2c); color: #f5f8ff; }
+.role-option p { font-size: 0.95rem; line-height: 1.5; margin: 0.5rem 0 1rem; }
+@media (max-width: 850px) { .role-chooser-grid { grid-template-columns: 1fr; } }
