@@ -87,7 +87,7 @@ function Header() {
         <a className="brand" href="#home" aria-label="Pooja Kiran home">
           <span className="brand-mark">PK</span>
           <span>
-            <strong>SOFTWARE &amp; PROJECTS</strong>
+            <strong>TECHNICAL PROGRAMS</strong>
           </span>
         </a>
         <nav className="site-nav" aria-label="Primary navigation">
@@ -97,6 +97,7 @@ function Header() {
           <a href="#experience">Experience</a>
           <a href="#skills">Skills</a>
           <a href="#education">Education</a>
+          <a href="#research">Research</a>
           <a href="#contact">Contact</a>
         </nav>
         <a className="resume-pill hero-talk" href={`mailto:${resume.email}`}>
@@ -124,13 +125,13 @@ function Hero() {
 
       <div className="hero-copy-reference" data-reveal>
         <p className="hero-overline">PORTFOLIO</p>
-        <h1 className="hero-dual-heading">Software Developer<span>Python, AI &amp; Security Projects</span></h1>
-        <p className="hero-role-line">Python &amp; AI Projects · Security Tooling · Technical Collaboration</p>
+        <h1 className="hero-dual-heading">Technical Program Management<span>AI, Security &amp; Research</span></h1>
+        <p className="hero-role-line">Engineering Delivery · AI Security · Research</p>
         <p className="hero-reference-subtitle">
           {resume.positioning}
         </p>
         <div className="hero-reference-actions">
-          <a className="hero-primary" href="#work">View Security Projects <ArrowIcon /></a>
+          <a className="hero-primary" href="#work">Explore Engineering Work <ArrowIcon /></a>
           <a className="hero-secondary" href="#explore">View Resumes <ArrowIcon /></a>
           <a className="hero-secondary" href="#contact">Contact Me</a>
         </div>
@@ -180,9 +181,10 @@ function ResumeSection() {
       </div>
 
       <div className="role-chooser-grid">
-        {resumeDownloads.map(({ title, filename, className }) => (
+        {resumeDownloads.map(({ title, filename, className, description }) => (
           <article key={filename} className={`role-option ${className}`} data-reveal>
             <h3>{title}</h3>
+            <p>{description}</p>
             <a className="role-option-action" href={asset(filename)} target="_blank" rel="noopener noreferrer"
                aria-label={`View the ${title} resume PDF in a new tab`}>
               View Resume PDF <ArrowIcon />
@@ -198,24 +200,24 @@ function LeadershipHighlights() {
   return (
     <section className="leadership-highlights" aria-labelledby="leadership-highlights-heading">
       <div className="leadership-highlights-intro" data-reveal>
-        <p className="eyebrow">AEROSEC externship</p>
-        <h2 id="leadership-highlights-heading">Coordinating work and explaining decisions.</h2>
+        <p className="eyebrow">Professional delivery · Vanguard Sourcing</p>
+        <h2 id="leadership-highlights-heading">From technical complexity to coordinated execution.</h2>
       </div>
       <div className="leadership-highlights-grid">
         <article data-reveal>
           <span className="leadership-highlight-number">03</span>
-          <h3>Remote peer leads</h3>
-          <p>Coordinated three remote peer leads during an AEROSEC leadership rotation, reviewing deliverables and reporting progress to mentors.</p>
+          <h3>Cross-functional teams</h3>
+          <p>Led software, cloud and API programs across engineering, QA and design teams.</p>
         </article>
         <article data-reveal>
-          <span className="leadership-highlight-number">03</span>
-          <h3>Evaluator pitches</h3>
-          <p>Presented proposed AEROSEC work in three evaluator pitches, communicating security requirements and planning assumptions.</p>
+          <span className="leadership-highlight-number">12+</span>
+          <h3>Technical professionals</h3>
+          <p>Coordinated resources, delivery priorities, dependencies and stakeholder alignment.</p>
         </article>
         <article data-reveal>
-          <span className="leadership-highlight-number">04</span>
-          <h3>Platforms compared</h3>
-          <p>Compared four security platforms and contributed to a proposed 12-month implementation plan.</p>
+          <span className="leadership-highlight-number">3+</span>
+          <h3>Years of professional experience</h3>
+          <p>Full-time software engineering and program delivery experience, including one year as a TPM.</p>
         </article>
       </div>
       <a className="leadership-highlights-link" href="#experience">Read the full experience <ArrowIcon /></a>
@@ -422,7 +424,7 @@ function SkillsSection() {
     <section className="skills-section" id="skills">
       <div className="section-intro" data-reveal>
         <p className="eyebrow">Capabilities</p>
-        <h2>Security depth across runtime, identity, application security, and detection.</h2>
+        <h2>Program leadership, software engineering, AI security and evidence-driven research.</h2>
       </div>
       <div className="skills-grid">
         {resume.skillGroups.map((group, index) => (
@@ -488,15 +490,39 @@ function AcademicParticipationSection() {
   );
 }
 
+function ResearchSection() {
+  return (
+    <section className="academic-section" id="research" aria-labelledby="research-heading">
+      <div className="section-intro" data-reveal>
+        <p className="eyebrow">Research &amp; publications</p>
+        <h2 id="research-heading">Applied research with traceable evidence.</h2>
+      </div>
+      <div className="academic-layout">
+        <article className="academic-card" data-reveal>
+          <span className="panel-label">IEEE INDICON 2023 · First-listed author</span>
+          <h3>A Personalized E-Learning System Using Reinforcement Learning Through Satellite</h3>
+          <p>Adaptive mathematics learning using Q-learning, evaluated across three learner scenarios and ten episodes each.</p>
+          <a href="https://ieeexplore.ieee.org/document/10440852" target="_blank" rel="noopener noreferrer">IEEE publication ↗</a>
+        </article>
+        <aside className="academic-credentials" data-reveal>
+          <span className="panel-label">Sponsored undergraduate research</span>
+          <h3>KSCST 46th Series · 2023</h3>
+          <p>Contributed adaptive learning software to project 46S_BE_5506 and coordinated research documentation within a three-student team.</p>
+          <a href={resume.links.orcid} target="_blank" rel="noopener noreferrer">Research record on ORCID ↗</a>
+        </aside>
+      </div>
+    </section>
+  );
+}
+
 function ContactSection() {
   return (
     <section className="contact-section" id="contact">
       <div className="contact-copy recruiter-contact" data-reveal>
         <p className="eyebrow">Recruiting &amp; collaboration</p>
-        <h2>Hiring a Software Developer?</h2>
+        <h2>Building complex technology programs?</h2>
         <p>
-          I&apos;m interested in U.S.-based software development and Python or AI tooling roles
-          that bring careful implementation, testing, and clear communication together.
+          I&apos;m interested in U.S.-based technical program management, engineering program leadership, AI and security programs, and research program management. Open to relocation and on-site or hybrid opportunities.
         </p>
       </div>
       <div className="contact-actions" data-reveal>
@@ -504,6 +530,7 @@ function ContactSection() {
         <a className="button button-light" href="#explore">View Resumes</a>
         <a href={resume.links.github} target="_blank" rel="noreferrer">GitHub ↗</a>
         <a href={resume.links.linkedin} target="_blank" rel="noreferrer">LinkedIn ↗</a>
+        <a href={resume.links.orcid} target="_blank" rel="noopener noreferrer">ORCID ↗</a>
         <div>
           <span>{resume.email}</span>
           <span>{resume.phone}</span>
@@ -533,12 +560,13 @@ export default function Portfolio() {
         <ExperienceSection />
         <SkillsSection />
         <EducationSection />
+        <ResearchSection />
         <AcademicParticipationSection />
         <ContactSection />
       </main>
       <footer className="site-footer">
         <span>© {new Date().getFullYear()} Pooja Kiran</span>
-        <span>Software Development × AI Projects × Technical Collaboration</span>
+        <span>Technical Program Management × Engineering × AI Research</span>
       </footer>
     </div>
   );
