@@ -159,4 +159,21 @@ for source in sources:
         if unsupported.lower() in exp.lower():
             raise SystemExit("Unsupported number in Experience: " + unsupported)
 
+# Current public resumes are generated from a separate canonical source.
+public_resumes = json.loads((root / "resume/public-resumes.json").read_text())
+if len(public_resumes) != 3:
+    raise SystemExit("Expected three public resume tracks")
+for item in public_resumes:
+    name = item["filename"]
+    text = json.dumps(item)
+    if name not in sources[1] or "Vanguard Sourcing" not in text:
+        raise SystemExit("Public resume or professional history missing: " + name)
+    if not (root / "public" / name).read_bytes().startswith(b"%PDF-"):
+        raise SystemExit("Public resume is not a PDF: " + name)
+    if "Information Technology (Security)" in text:
+        raise SystemExit("Unsupported degree specialization: " + name)
+for marker in ("Technical Program Management", "Vanguard Sourcing"):
+    if marker not in sources[1]:
+        raise SystemExit("Current profile content missing: " + marker)
+
 print("Resume evidence check passed")
