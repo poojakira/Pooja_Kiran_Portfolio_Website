@@ -136,18 +136,6 @@ export const resume = {
     ]
   },
   {
-    "role": "Business & Compliance Lead",
-    "dates": "Aug 2025 – Dec 2025",
-    "organization": "Honeywell Aerospace × ASU Technology Innovation Lab",
-    "detail": "AEROSEC industry externship",
-    "location": "Tempe, AZ",
-    "bullets": [
-      "**Converted findings from 4 of 12 industry interviews** into proposed API authorization, encryption, audit-logging, and vendor-risk requirements for AEROSEC.",
-      "**Coordinated 3 remote peer leads** across technical, market, and prototype work during a leadership rotation, tracking deliverables and communicating progress to mentors.",
-      "**Compared 4 security platforms and delivered 3 evaluator pitches**, informing a proposed 12-month implementation plan."
-    ]
-  },
-  {
     "role": "Technical Program Manager – Software & Security Delivery",
     "dates": "Aug 2023 – Jul 2024",
     "organization": "Vanguard Sourcing",
@@ -193,14 +181,17 @@ export const resume = {
       "**Contributed educational software to KSCST-funded project 46S_BE_5506**, one of **1,494 funded proposals from 5,961** statewide submissions.",
       "**Integrated learning software and coordinated research documentation and milestones** within a **3-student team**; CubeSat hardware development was collaborative."
     ]
-  }
-  ,{
+  },
+  {
     "role": "Independent Engineering & AI Security Research",
     "dates": "Aug 2024 – Present",
     "organization": "Independent research and engineering projects",
     "detail": "Independent work; not additional full-time employment",
     "location": "Tempe, AZ",
-    "bullets": ["Developed and evaluated source-scoped AI agent security, cloud identity, model artifact inspection and synthetic investigation projects.", "Maintained reproducible test evidence and documented release limitations."]
+    "bullets": [
+      "Developed and evaluated source-scoped AI agent security, cloud identity, model artifact inspection and synthetic investigation projects.",
+      "Maintained reproducible test evidence and documented release limitations."
+    ]
   }
 ] satisfies ExperienceItem[],
   projects: [

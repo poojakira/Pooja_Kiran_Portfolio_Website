@@ -15,8 +15,8 @@ for source in sources:
         if forbidden in lower:
             raise SystemExit("Unsupported impact claim: " + forbidden)
 
-if "externship" not in sources[1].lower():
-    raise SystemExit("Academic externship labeling missing in website data")
+if re.search(r"Honeywell|AEROSEC", sources[1], re.IGNORECASE):
+    raise SystemExit("Excluded experience is present in website data")
 if "â†’" in sources[1] or "â·" in sources[1]:
     raise SystemExit("Corrupted Unicode in website data")
 
@@ -173,6 +173,8 @@ for item in public_resumes:
         raise SystemExit("Public resume or professional history missing: " + name)
     if not (root / "public" / name).read_bytes().startswith(b"%PDF-"):
         raise SystemExit("Public resume is not a PDF: " + name)
+    if re.search(r"Honeywell|AEROSEC", text, re.IGNORECASE):
+        raise SystemExit("Excluded experience is present in active resume: " + name)
     if "Information Technology (Security)" in text:
         raise SystemExit("Unsupported degree specialization: " + name)
 for marker in (
