@@ -34,8 +34,8 @@ export type ProjectItem = {
 
 export const resume = {
   name: "Pooja Kiran",
-  headline: "Software Engineer | Python Backend & API Integration | AI Agent Security",
-  positioning: "I engineer Python APIs and software integrations, with a focus on authorization, reliable execution, and inspectable results.",
+  headline: "Technical Program Manager | Engineering, AI & Security",
+  positioning: "Driving cross-functional engineering programs, secure AI systems, and evidence-driven research.",
   about: {
     "title": "I make technical work inspectable.",
     "paragraphs": [
