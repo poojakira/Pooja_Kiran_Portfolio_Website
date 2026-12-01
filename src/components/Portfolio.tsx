@@ -125,7 +125,7 @@ function Hero() {
       <div className="hero-copy-reference" data-reveal>
         <p className="hero-overline">PORTFOLIO</p>
         <h1 className="hero-dual-heading">Technical Program Manager<span>Engineering, AI &amp; Security</span></h1>
-        <p className="hero-role-line">Program Delivery · Security Engineering · Research</p>
+        <p className="hero-role-line">Program Delivery · AI Security · Research</p>
         <p className="hero-reference-subtitle">
           {resume.positioning}
         </p>
