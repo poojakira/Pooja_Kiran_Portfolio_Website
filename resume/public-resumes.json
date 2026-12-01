@@ -2,7 +2,7 @@
   {
     "filename": "Pooja_Kiran_TPM_Resume.pdf",
     "title": "TECHNICAL PROGRAM MANAGER | ENGINEERING & TECHNOLOGY",
-    "summary": "3+ years of full-time software engineering and technical program delivery experience, including one year as a TPM. Leads cross-functional delivery across software, cloud and API programs; combines engineering judgment, stakeholder alignment and evidence-based release planning.",
+    "summary": "3+ years of full-time software engineering and technical program delivery experience, including one year as a TPM. Led cross-functional delivery across software, cloud and API programs; combines engineering judgment, stakeholder alignment and evidence-based release planning.",
     "skills": "Roadmaps, Agile, release planning, dependency management, stakeholder alignment, UAT, Python, SQL, REST APIs, FastAPI, Docker, AWS, CI/CD.",
     "rows": [
       [
@@ -74,12 +74,28 @@
         "SELECTED INDEPENDENT ENGINEERING"
       ],
       [
-        "body",
-        "MCP Agent Security Gateway: 834 passed / 81.80% coverage; AWS Agent Identity Guard: 272 passed / 77.15%; HF Model Provenance Scanner: 317 passed / 76.08%; Aegis HealthSec: 332 passed / 82.47%."
+        "project",
+        "MCP Agent Security Gateway: 834 passed / 81.80% coverage; routed tool-call policy and execution evidence.",
+        "https://github.com/poojakira/mcp-agent-security-gateway/blob/4f83f01a3ed8aca5639143fe2179afb0f864f46e/release-evidence/RELEASE_ASSESSMENT.md"
+      ],
+      [
+        "project",
+        "AWS Agent Identity Guard: 272 passed / 77.15% coverage; static IAM policy and trust review.",
+        "https://github.com/poojakira/aws-agent-identity-guard/blob/a396433a4070a0ddc68aa83f9b1093e87fc3224f/release-evidence/RELEASE_ASSESSMENT.md"
+      ],
+      [
+        "project",
+        "HF Model Provenance Scanner: 317 passed / 76.08% coverage; bounded non-executing artifact inspection.",
+        "https://github.com/poojakira/hf-model-provenance-scanner/blob/ed25d66b72e374f86e2975930b0ed83b9acf3c09/release-evidence/RELEASE_ASSESSMENT.md"
+      ],
+      [
+        "project",
+        "Aegis HealthSec: 332 passed / 82.47% coverage; synthetic FHIR batch investigation.",
+        "https://github.com/poojakira/attack-detection-engine/blob/875299dd6a7ed061df792d1150371c688383fc05/release-evidence/RELEASE_ASSESSMENT.md"
       ],
       [
         "small",
-        "Nov 18, 2026 local candidate evidence; all PARTIAL. IAM and HF: 3 skips each; HF independent closure blocked; Aegis hosted CI unverified. No production claim."
+        "Nov 18, 2026 local candidate evidence; all PARTIAL. IAM/HF: 3 skips each; HF: 6 separate passing subtests; HF independent closure blocked; Aegis hosted CI unverified. No production claim."
       ],
       [
         "heading",
@@ -174,12 +190,28 @@
         "SELECTED INDEPENDENT ENGINEERING"
       ],
       [
-        "body",
-        "MCP Agent Security Gateway: 834 passed / 81.80% coverage; AWS Agent Identity Guard: 272 passed / 77.15%; HF Model Provenance Scanner: 317 passed / 76.08%; Aegis HealthSec: 332 passed / 82.47%."
+        "project",
+        "MCP Agent Security Gateway: 834 passed / 81.80% coverage; routed tool-call policy and execution evidence.",
+        "https://github.com/poojakira/mcp-agent-security-gateway/blob/4f83f01a3ed8aca5639143fe2179afb0f864f46e/release-evidence/RELEASE_ASSESSMENT.md"
+      ],
+      [
+        "project",
+        "AWS Agent Identity Guard: 272 passed / 77.15% coverage; static IAM policy and trust review.",
+        "https://github.com/poojakira/aws-agent-identity-guard/blob/a396433a4070a0ddc68aa83f9b1093e87fc3224f/release-evidence/RELEASE_ASSESSMENT.md"
+      ],
+      [
+        "project",
+        "HF Model Provenance Scanner: 317 passed / 76.08% coverage; bounded non-executing artifact inspection.",
+        "https://github.com/poojakira/hf-model-provenance-scanner/blob/ed25d66b72e374f86e2975930b0ed83b9acf3c09/release-evidence/RELEASE_ASSESSMENT.md"
+      ],
+      [
+        "project",
+        "Aegis HealthSec: 332 passed / 82.47% coverage; synthetic FHIR batch investigation.",
+        "https://github.com/poojakira/attack-detection-engine/blob/875299dd6a7ed061df792d1150371c688383fc05/release-evidence/RELEASE_ASSESSMENT.md"
       ],
       [
         "small",
-        "Nov 18, 2026 local candidate evidence; all PARTIAL. IAM and HF: 3 skips each; HF independent closure blocked; Aegis hosted CI unverified. No production claim."
+        "Nov 18, 2026 local candidate evidence; all PARTIAL. IAM/HF: 3 skips each; HF: 6 separate passing subtests; HF independent closure blocked; Aegis hosted CI unverified. No production claim."
       ],
       [
         "heading",
@@ -286,12 +318,28 @@
         "SELECTED INDEPENDENT ENGINEERING"
       ],
       [
-        "body",
-        "MCP Agent Security Gateway: 834 passed / 81.80% coverage; AWS Agent Identity Guard: 272 passed / 77.15%; HF Model Provenance Scanner: 317 passed / 76.08%; Aegis HealthSec: 332 passed / 82.47%."
+        "project",
+        "MCP Agent Security Gateway: 834 passed / 81.80% coverage; routed tool-call policy and execution evidence.",
+        "https://github.com/poojakira/mcp-agent-security-gateway/blob/4f83f01a3ed8aca5639143fe2179afb0f864f46e/release-evidence/RELEASE_ASSESSMENT.md"
+      ],
+      [
+        "project",
+        "AWS Agent Identity Guard: 272 passed / 77.15% coverage; static IAM policy and trust review.",
+        "https://github.com/poojakira/aws-agent-identity-guard/blob/a396433a4070a0ddc68aa83f9b1093e87fc3224f/release-evidence/RELEASE_ASSESSMENT.md"
+      ],
+      [
+        "project",
+        "HF Model Provenance Scanner: 317 passed / 76.08% coverage; bounded non-executing artifact inspection.",
+        "https://github.com/poojakira/hf-model-provenance-scanner/blob/ed25d66b72e374f86e2975930b0ed83b9acf3c09/release-evidence/RELEASE_ASSESSMENT.md"
+      ],
+      [
+        "project",
+        "Aegis HealthSec: 332 passed / 82.47% coverage; synthetic FHIR batch investigation.",
+        "https://github.com/poojakira/attack-detection-engine/blob/875299dd6a7ed061df792d1150371c688383fc05/release-evidence/RELEASE_ASSESSMENT.md"
       ],
       [
         "small",
-        "Nov 18, 2026 local candidate evidence; all PARTIAL. IAM and HF: 3 skips each; HF independent closure blocked; Aegis hosted CI unverified. No production claim."
+        "Nov 18, 2026 local candidate evidence; all PARTIAL. IAM/HF: 3 skips each; HF: 6 separate passing subtests; HF independent closure blocked; Aegis hosted CI unverified. No production claim."
       ],
       [
         "heading",

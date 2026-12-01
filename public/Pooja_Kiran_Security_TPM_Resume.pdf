@@ -12,82 +12,119 @@ endobj
 << /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
 endobj
 5 0 obj
-<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R /Annots [7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R] >>
 endobj
 6 0 obj
-<< /Length 4573 >>
+<< /Length 5890 >>
 stream
-BT /F2 21 Tf 45 750 Td (POOJA KIRAN) Tj ET
-BT /F2 10.5 Tf 45 725 Td (SECURITY TECHNICAL PROGRAM MANAGER | AI & CYBERSECURITY) Tj ET
-BT /F1 9 Tf 45 708 Td (Tempe, AZ | poojakiranbhardwaj@gmail.com | 480-776-7745) Tj ET
-BT /F1 9 Tf 45 695 Td (linkedin.com/in/poojakiran | github.com/poojakira | orcid.org/0009-0004-2010-9350) Tj ET
-BT /F2 11 Tf 45 673 Td (PROFESSIONAL SUMMARY) Tj ET
-0.55 w 45 668 m 567 668 l S
-BT /F1 10 Tf 45 657 Td (Technical program management professional with 3+ years of full-time software and technical) Tj ET
-BT /F1 10 Tf 45 644 Td (delivery experience, including one year as a TPM, and hands-on AI security research.) Tj ET
-BT /F1 10 Tf 45 631 Td (Coordinates engineering delivery, API security reviews, threat modeling and release) Tj ET
-BT /F1 10 Tf 45 618 Td (assurance.) Tj ET
-BT /F2 11 Tf 45 600 Td (CORE CAPABILITIES) Tj ET
-0.55 w 45 595 m 567 595 l S
-BT /F1 10 Tf 45 584 Td (Security program delivery, risk and release governance, API security, threat modeling, MCP,) Tj ET
-BT /F1 10 Tf 45 571 Td (cloud IAM, audit evidence, CI/CD, Python, FastAPI, Docker.) Tj ET
-BT /F2 11 Tf 45 553 Td (PROFESSIONAL EXPERIENCE) Tj ET
-0.55 w 45 548 m 567 548 l S
-BT /F2 10 Tf 45 537 Td (Technical Program Manager - Software & Security Delivery | Vanguard Sourcing) Tj ET
-BT /F1 9 Tf 45 521 Td (Aug 2023 - Jul 2024 | Full-time | India \(remote\)) Tj ET
-BT /F1 10 Tf 45 507 Td (-) Tj ET
-BT /F1 10 Tf 54 507 Td (Led software, cloud and API programs across 3 cross-functional teams \(12+ engineering, QA and) Tj ET
-BT /F1 10 Tf 54 494 Td (design professionals\); coordinated roadmaps, sprints and resources.) Tj ET
-BT /F1 10 Tf 45 479 Td (-) Tj ET
-BT /F1 10 Tf 54 479 Td (Aligned US and India stakeholders on milestones, dependencies and delivery priorities;) Tj ET
-BT /F1 10 Tf 54 466 Td (coordinated API security reviews, threat modeling and CI/CD release gates.) Tj ET
-BT /F2 10 Tf 45 451 Td (Associate Technical Project Coordinator & Software Engineer | Vanguard Sourcing) Tj ET
-BT /F1 9 Tf 45 435 Td (Jan 2021 - Jul 2023 | Full-time | India \(remote\)) Tj ET
-BT /F1 10 Tf 45 421 Td (-) Tj ET
-BT /F1 10 Tf 54 421 Td (Coordinated requirements, sprint planning, UAT and releases; contributed Python, SQL and REST) Tj ET
-BT /F1 10 Tf 54 408 Td (API development and tracked dependencies and QA issues.) Tj ET
-BT /F2 10 Tf 45 393 Td (Student Worker III - IT Grader | Arizona State University) Tj ET
-BT /F1 9 Tf 45 377 Td (Jan 2025 - May 2026 | Part-time) Tj ET
-BT /F1 10 Tf 45 363 Td (-) Tj ET
-BT /F1 10 Tf 54 363 Td (Provided rubric-based technical feedback on security compliance, configuration management and) Tj ET
-BT /F1 10 Tf 54 350 Td (web programming coursework.) Tj ET
-BT /F2 10 Tf 45 335 Td (Technical Collaborator | Cerberus | Sep - Oct 2026) Tj ET
-BT /F1 10 Tf 45 319 Td (-) Tj ET
-BT /F1 10 Tf 54 319 Td (Integrated MCP telemetry; verified attribution across 3 identities and observed no duplicate) Tj ET
-BT /F1 10 Tf 54 306 Td (records in identical test-batch replays.) Tj ET
-BT /F2 10 Tf 45 291 Td (Business & Compliance Lead | Honeywell Aerospace x ASU AEROSEC externship) Tj ET
-BT /F1 9 Tf 45 275 Td (Aug - Dec 2025 | Academic industry externship) Tj ET
-BT /F1 10 Tf 45 261 Td (-) Tj ET
-BT /F1 10 Tf 54 261 Td (Coordinated 3 peer leads, compared 4 security platforms and delivered 3 evaluator pitches on) Tj ET
-BT /F1 10 Tf 54 248 Td (proposed requirements and implementation planning.) Tj ET
-BT /F2 11 Tf 45 230 Td (SELECTED INDEPENDENT ENGINEERING) Tj ET
-0.55 w 45 225 m 567 225 l S
-BT /F1 10 Tf 45 214 Td (MCP Agent Security Gateway: 834 passed / 81.80% coverage; AWS Agent Identity Guard: 272) Tj ET
-BT /F1 10 Tf 45 201 Td (passed / 77.15%; HF Model Provenance Scanner: 317 passed / 76.08%; Aegis HealthSec: 332) Tj ET
-BT /F1 10 Tf 45 188 Td (passed / 82.47%.) Tj ET
-BT /F1 8.5 Tf 45 173 Td (Nov 18, 2026 local candidate evidence; all PARTIAL. IAM and HF: 3 skips each; HF independent closure) Tj ET
-BT /F1 8.5 Tf 45 161.5 Td (blocked; Aegis hosted CI unverified. No production claim.) Tj ET
-BT /F2 11 Tf 45 145 Td (EDUCATION & CREDENTIALS) Tj ET
-0.55 w 45 140 m 567 140 l S
-BT /F2 10 Tf 45 129 Td (Arizona State University | M.S., Information Technology | May 2026 | GPA 3.87/4.00) Tj ET
-BT /F2 10 Tf 45 113 Td (M. S. Ramaiah University of Applied Sciences | B.Tech., Computer Science & Engineering) Tj ET
-BT /F2 10 Tf 45 100 Td (| 2023) Tj ET
-BT /F1 10 Tf 45 84 Td (AWS Academy Graduate: Cloud Architecting \(Apr 2025\); Cloud Security Foundations \(Nov 2025\).) Tj ET
+BT /F2 20 Tf 0 0 0 rg 236.55 754.00 Td (POOJA KIRAN) Tj ET
+BT /F2 10.5 Tf 0 0 0 rg 128.94 731.00 Td (SECURITY TECHNICAL PROGRAM MANAGER | AI & CYBERSECURITY) Tj ET
+BT /F1 9 Tf 0 0 0 rg 143.86 716.00 Td (Tempe, AZ | Open to relocation | 480-776-7745 | poojakiranbhardwaj@gmail.com) Tj ET
+BT /F1 9 Tf 0.10 0.25 0.45 rg 225.46 702.00 Td (LinkedIn) Tj ET
+BT /F1 9 Tf 0 0 0 rg 259.48 702.00 Td (  |  ) Tj ET
+BT /F1 9 Tf 0.10 0.25 0.45 rg 271.83 702.00 Td (GitHub) Tj ET
+BT /F1 9 Tf 0 0 0 rg 299.83 702.00 Td (  |  ) Tj ET
+BT /F1 9 Tf 0.10 0.25 0.45 rg 312.18 702.00 Td (Portfolio) Tj ET
+BT /F1 9 Tf 0 0 0 rg 345.19 702.00 Td (  |  ) Tj ET
+BT /F1 9 Tf 0.10 0.25 0.45 rg 357.54 702.00 Td (ORCID) Tj ET
+BT /F2 11 Tf 0 0 0 rg 45.00 682.00 Td (PROFESSIONAL SUMMARY) Tj ET
+0.55 w 45 677.00 m 567 677.00 l S
+BT /F1 10 Tf 0 0 0 rg 45.00 666.00 Td (Technical program management professional with 3+ years of full-time software and technical delivery experience,) Tj ET
+BT /F1 10 Tf 0 0 0 rg 45.00 653.50 Td (including one year as a TPM, and hands-on AI security research. Coordinates engineering delivery, API security) Tj ET
+BT /F1 10 Tf 0 0 0 rg 45.00 641.00 Td (reviews, threat modeling and release assurance.) Tj ET
+BT /F2 11 Tf 0 0 0 rg 45.00 625.50 Td (CORE CAPABILITIES) Tj ET
+0.55 w 45 620.50 m 567 620.50 l S
+BT /F1 10 Tf 0 0 0 rg 45.00 609.50 Td (Security program delivery, risk and release governance, API security, threat modeling, MCP, cloud IAM, audit) Tj ET
+BT /F1 10 Tf 0 0 0 rg 45.00 597.00 Td (evidence, CI/CD, Python, FastAPI, Docker.) Tj ET
+BT /F2 11 Tf 0 0 0 rg 45.00 581.50 Td (PROFESSIONAL EXPERIENCE) Tj ET
+0.55 w 45 576.50 m 567 576.50 l S
+BT /F2 10 Tf 0 0 0 rg 45.00 565.50 Td (Technical Program Manager - Software & Security Delivery | Vanguard Sourcing) Tj ET
+BT /F1 9 Tf 0 0 0 rg 45.00 551.00 Td (Aug 2023 - Jul 2024 | Full-time | India \(remote\)) Tj ET
+BT /F1 10 Tf 0 0 0 rg 45.00 538.50 Td (-) Tj ET
+BT /F1 10 Tf 0 0 0 rg 54.00 538.50 Td (Led software, cloud and API programs across 3 cross-functional teams \(12+ engineering, QA and design) Tj ET
+BT /F1 10 Tf 0 0 0 rg 54.00 526.00 Td (professionals\); coordinated roadmaps, sprints and resources.) Tj ET
+BT /F1 10 Tf 0 0 0 rg 45.00 512.50 Td (-) Tj ET
+BT /F1 10 Tf 0 0 0 rg 54.00 512.50 Td (Aligned US and India stakeholders on milestones, dependencies and delivery priorities; coordinated API security) Tj ET
+BT /F1 10 Tf 0 0 0 rg 54.00 500.00 Td (reviews, threat modeling and CI/CD release gates.) Tj ET
+BT /F2 10 Tf 0 0 0 rg 45.00 486.50 Td (Associate Technical Project Coordinator & Software Engineer | Vanguard Sourcing) Tj ET
+BT /F1 9 Tf 0 0 0 rg 45.00 472.00 Td (Jan 2021 - Jul 2023 | Full-time | India \(remote\)) Tj ET
+BT /F1 10 Tf 0 0 0 rg 45.00 459.50 Td (-) Tj ET
+BT /F1 10 Tf 0 0 0 rg 54.00 459.50 Td (Coordinated requirements, sprint planning, UAT and releases; contributed Python, SQL and REST API) Tj ET
+BT /F1 10 Tf 0 0 0 rg 54.00 447.00 Td (development and tracked dependencies and QA issues.) Tj ET
+BT /F2 10 Tf 0 0 0 rg 45.00 433.50 Td (Student Worker III - IT Grader | Arizona State University) Tj ET
+BT /F1 9 Tf 0 0 0 rg 45.00 419.00 Td (Jan 2025 - May 2026 | Part-time) Tj ET
+BT /F1 10 Tf 0 0 0 rg 45.00 406.50 Td (-) Tj ET
+BT /F1 10 Tf 0 0 0 rg 54.00 406.50 Td (Provided rubric-based technical feedback on security compliance, configuration management and web) Tj ET
+BT /F1 10 Tf 0 0 0 rg 54.00 394.00 Td (programming coursework.) Tj ET
+BT /F2 10 Tf 0 0 0 rg 45.00 380.50 Td (Technical Collaborator | Cerberus | Sep - Oct 2026) Tj ET
+BT /F1 10 Tf 0 0 0 rg 45.00 366.00 Td (-) Tj ET
+BT /F1 10 Tf 0 0 0 rg 54.00 366.00 Td (Integrated MCP telemetry; verified attribution across 3 identities and observed no duplicate records in identical) Tj ET
+BT /F1 10 Tf 0 0 0 rg 54.00 353.50 Td (test-batch replays.) Tj ET
+BT /F2 10 Tf 0 0 0 rg 45.00 340.00 Td (Business & Compliance Lead | Honeywell Aerospace x ASU AEROSEC externship) Tj ET
+BT /F1 9 Tf 0 0 0 rg 45.00 325.50 Td (Aug - Dec 2025 | Academic industry externship) Tj ET
+BT /F1 10 Tf 0 0 0 rg 45.00 313.00 Td (-) Tj ET
+BT /F1 10 Tf 0 0 0 rg 54.00 313.00 Td (Coordinated 3 peer leads, compared 4 security platforms and delivered 3 evaluator pitches on proposed) Tj ET
+BT /F1 10 Tf 0 0 0 rg 54.00 300.50 Td (requirements and implementation planning.) Tj ET
+BT /F2 11 Tf 0 0 0 rg 45.00 285.00 Td (SELECTED INDEPENDENT ENGINEERING) Tj ET
+0.55 w 45 280.00 m 567 280.00 l S
+BT /F1 10 Tf 0.10 0.25 0.45 rg 45.00 269.00 Td (MCP Agent Security Gateway: 834 passed / 81.80% coverage; routed tool-call policy and execution evidence.) Tj ET
+BT /F1 10 Tf 0.10 0.25 0.45 rg 45.00 255.50 Td (AWS Agent Identity Guard: 272 passed / 77.15% coverage; static IAM policy and trust review.) Tj ET
+BT /F1 10 Tf 0.10 0.25 0.45 rg 45.00 242.00 Td (HF Model Provenance Scanner: 317 passed / 76.08% coverage; bounded non-executing artifact inspection.) Tj ET
+BT /F1 10 Tf 0.10 0.25 0.45 rg 45.00 228.50 Td (Aegis HealthSec: 332 passed / 82.47% coverage; synthetic FHIR batch investigation.) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 45.00 215.00 Td (Nov 18, 2026 local candidate evidence; all PARTIAL. IAM/HF: 3 skips each; HF: 6 separate passing subtests; HF independent closure) Tj ET
+BT /F1 8.5 Tf 0 0 0 rg 45.00 204.00 Td (blocked; Aegis hosted CI unverified. No production claim.) Tj ET
+BT /F2 11 Tf 0 0 0 rg 45.00 190.00 Td (EDUCATION & CREDENTIALS) Tj ET
+0.55 w 45 185.00 m 567 185.00 l S
+BT /F2 10 Tf 0 0 0 rg 45.00 174.00 Td (Arizona State University | M.S., Information Technology | May 2026 | GPA 3.87/4.00) Tj ET
+BT /F2 10 Tf 0 0 0 rg 45.00 159.50 Td (M. S. Ramaiah University of Applied Sciences | B.Tech., Computer Science & Engineering | 2023) Tj ET
+BT /F1 10 Tf 0 0 0 rg 45.00 145.00 Td (AWS Academy Graduate: Cloud Architecting \(Apr 2025\); Cloud Security Foundations \(Nov 2025\).) Tj ET
 0.65 w 45 33 m 567 33 l S
-BT /F1 8 Tf 45 22 Td (Pooja Kiran | 1) Tj ET
+BT /F1 8 Tf 0 0 0 rg 45 22 Td (Pooja Kiran | 1) Tj ET
 endstream
 endobj
+7 0 obj
+<< /Type /Annot /Subtype /Link /Rect [225.46 700.00 259.48 711.00] /Border [0 0 0] /A << /S /URI /URI (https://www.linkedin.com/in/poojakiran/) >> >>
+endobj
+8 0 obj
+<< /Type /Annot /Subtype /Link /Rect [271.83 700.00 299.83 711.00] /Border [0 0 0] /A << /S /URI /URI (https://github.com/poojakira) >> >>
+endobj
+9 0 obj
+<< /Type /Annot /Subtype /Link /Rect [312.18 700.00 345.19 711.00] /Border [0 0 0] /A << /S /URI /URI (https://poojakira.github.io/Pooja_Kiran_Portfolio_Website/) >> >>
+endobj
+10 0 obj
+<< /Type /Annot /Subtype /Link /Rect [357.54 700.00 386.54 711.00] /Border [0 0 0] /A << /S /URI /URI (https://orcid.org/0009-0004-2010-9350) >> >>
+endobj
+11 0 obj
+<< /Type /Annot /Subtype /Link /Rect [45.00 267.00 530.79 279.00] /Border [0 0 0] /A << /S /URI /URI (https://github.com/poojakira/mcp-agent-security-gateway/blob/4f83f01a3ed8aca5639143fe2179afb0f864f46e/release-evidence/RELEASE_ASSESSMENT.md) >> >>
+endobj
+12 0 obj
+<< /Type /Annot /Subtype /Link /Rect [45.00 253.50 459.64 265.50] /Border [0 0 0] /A << /S /URI /URI (https://github.com/poojakira/aws-agent-identity-guard/blob/a396433a4070a0ddc68aa83f9b1093e87fc3224f/release-evidence/RELEASE_ASSESSMENT.md) >> >>
+endobj
+13 0 obj
+<< /Type /Annot /Subtype /Link /Rect [45.00 240.00 521.36 252.00] /Border [0 0 0] /A << /S /URI /URI (https://github.com/poojakira/hf-model-provenance-scanner/blob/ed25d66b72e374f86e2975930b0ed83b9acf3c09/release-evidence/RELEASE_ASSESSMENT.md) >> >>
+endobj
+14 0 obj
+<< /Type /Annot /Subtype /Link /Rect [45.00 226.50 421.85 238.50] /Border [0 0 0] /A << /S /URI /URI (https://github.com/poojakira/attack-detection-engine/blob/875299dd6a7ed061df792d1150371c688383fc05/release-evidence/RELEASE_ASSESSMENT.md) >> >>
+endobj
 xref
-0 7
+0 15
 0000000000 65535 f 
 0000000009 00000 n 
 0000000058 00000 n 
 0000000115 00000 n 
 0000000185 00000 n 
 0000000260 00000 n 
-0000000396 00000 n 
+0000000459 00000 n 
+0000006400 00000 n 
+0000006565 00000 n 
+0000006719 00000 n 
+0000006903 00000 n 
+0000007067 00000 n 
+0000007333 00000 n 
+0000007597 00000 n 
+0000007864 00000 n 
 trailer
-<< /Size 7 /Root 1 0 R >>
+<< /Size 15 /Root 1 0 R >>
 startxref
-5020
+8127
 %%EOF

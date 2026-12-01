@@ -3,6 +3,7 @@
 import json
 import re
 import subprocess
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -16,7 +17,7 @@ def main() -> None:
         name = role["filename"]
         pdf = ROOT / "public" / name
         info = subprocess.check_output(["pdfinfo", str(pdf)], text=True)
-        if not re.search(r"^Pages:\s+[12]$", info, re.MULTILINE):
+        if not re.search(r"^Pages:\s+1$", info, re.MULTILINE):
             raise SystemExit(f"Unexpected resume page count: {name}")
         body = " ".join(
             subprocess.check_output(
@@ -45,7 +46,29 @@ def main() -> None:
                 raise SystemExit(f"Missing {phrase}: {name}")
         if re.search(r"Information Technology\s*\(Security\)", body):
             raise SystemExit(f"Incorrect degree title: {name}")
-        print(f"{name}: project evidence, professional history and degree verified")
+        urls = subprocess.check_output(["pdfinfo", "-url", str(pdf)], text=True)
+        expected = [
+            "https://www.linkedin.com/in/poojakiran/",
+            "https://github.com/poojakira",
+            "https://poojakira.github.io/Pooja_Kiran_Portfolio_Website/",
+            "https://orcid.org/0009-0004-2010-9350",
+            *(pin["assessment_url"] for pin in pins["projects"]),
+        ]
+        for url in expected:
+            if url not in urls:
+                raise SystemExit(f"Missing clickable PDF URL: {name}: {url}")
+        bbox = subprocess.check_output(
+            ["pdftotext", "-bbox", str(pdf), "-"], text=True
+        )
+        for word in ET.fromstring(bbox).iter("{http://www.w3.org/1999/xhtml}word"):
+            if (
+                float(word.attrib["xMin"]) < 40
+                or float(word.attrib["xMax"]) > 572
+                or float(word.attrib["yMin"]) < 15
+                or float(word.attrib["yMax"]) > 780
+            ):
+                raise SystemExit(f"PDF word exceeds safe page margins: {name}")
+        print(f"{name}: evidence, history, degree, links and page margins verified")
 
 
 if __name__ == "__main__":
