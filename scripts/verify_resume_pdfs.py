@@ -12,12 +12,13 @@ ROOT = Path(__file__).resolve().parents[1]
 def main() -> None:
     roles = json.loads((ROOT / "resume/public-resumes.json").read_text())
     pins = json.loads((ROOT / "docs/project_evidence.json").read_text())
-    assert len(roles) == 3
+    assert len(roles) == 4
     for role in roles:
         name = role["filename"]
         pdf = ROOT / "public" / name
         info = subprocess.check_output(["pdfinfo", str(pdf)], text=True)
-        if not re.search(r"^Pages:\s+1$", info, re.MULTILINE):
+        pages = 2 if role.get("expanded") else 1
+        if not re.search(rf"^Pages:\s+{pages}$", info, re.MULTILINE):
             raise SystemExit(f"Unexpected resume page count: {name}")
         body = " ".join(
             subprocess.check_output(
@@ -29,7 +30,8 @@ def main() -> None:
             "Vanguard Sourcing",
             "Aug 2023 - Jul 2024",
             "Jan 2021 - Jul 2023",
-            "3+ years",
+            "5+ years of combined",
+            "3+ years of full-time",
             "M.S., Information Technology",
             "3.87/4.00",
             "PARTIAL",
@@ -37,7 +39,7 @@ def main() -> None:
             "Cloud Architecting",
             "Cloud Security Foundations",
             "HF independent closure blocked",
-            "Aegis hosted CI unverified",
+            "Aegis hosted regression passed Dec 1",
         ]
         for pin in pins["projects"]:
             required.extend([str(pin["passed"]), f"{pin['coverage_percent']:.2f}%"])

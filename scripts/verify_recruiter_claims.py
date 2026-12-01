@@ -94,8 +94,8 @@ if (
     raise SystemExit("HF closing-review blocker must remain visible")
 if "hosted CI remains unverified" not in sources[
     0
-] or "hosted CI NOT VERIFIED" not in " ".join(projects[3]["metrics"]):
-    raise SystemExit("Aegis hosted verification limitation must remain visible")
+] or "hosted regression passed Dec 1" not in " ".join(projects[3]["metrics"]):
+    raise SystemExit("Aegis historical and current hosted verification must remain distinct")
 for stale in (
     "782",
     "81.93",
@@ -161,8 +161,8 @@ for source in sources:
 
 # Current public resumes are generated from a separate canonical source.
 public_resumes = json.loads((root / "resume/public-resumes.json").read_text())
-if len(public_resumes) != 3:
-    raise SystemExit("Expected three public resume tracks")
+if len(public_resumes) != 4:
+    raise SystemExit("Expected four public resume choices")
 for item in public_resumes:
     name = item["filename"]
     text = json.dumps(item)
@@ -172,7 +172,7 @@ for item in public_resumes:
         raise SystemExit("Public resume is not a PDF: " + name)
     if "Information Technology (Security)" in text:
         raise SystemExit("Unsupported degree specialization: " + name)
-for marker in ("Technical Program Management", "Vanguard Sourcing"):
+for marker in ("Technical Program Management", "Vanguard Sourcing", "5+ years of combined"):
     if marker not in sources[1]:
         raise SystemExit("Current profile content missing: " + marker)
 

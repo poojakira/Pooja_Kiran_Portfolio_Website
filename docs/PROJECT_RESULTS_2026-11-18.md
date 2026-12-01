@@ -20,3 +20,7 @@ The site is a static portfolio. Its explanatory interactions do not invoke proje
 Local Next.js installation hit the execution workspace's disk quota; no local framework build is claimed. CI exports a source-identified static artifact for browser checking. The existing GitHub Pages deployment remains the publication route. Exact execution records and any failures are kept outside the source commit; passing checks or deployment must be observed before being reported.
 
 The final dependency audit found a moderate advisory in Next16.4.2. The existing reviewed dependency patch to16.4.6 was applied, with its matching lockfile; the fresh lockfile audit reports zero known advisories. CI enforces the moderate-or-higher audit gate. This does not certify future advisories or deployed third-party infrastructure.
+
+## December 1 follow-up — hosted Aegis regression
+
+The [hosted verification run](https://github.com/poojakira/Pooja_Kiran_Portfolio_Website/actions/runs/46730578320) reproduced the November candidate's 332 passing tests, zero skips and 82.47% coverage. Corrected main passed 296 tests at 84.54%; the separate authentication review proposal passed 355 tests at 82.65%. These are separate source snapshots, not a new production release or independent signoff. Historical records above retain their original scope.

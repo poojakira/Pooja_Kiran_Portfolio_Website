@@ -39,7 +39,7 @@ export const resume = {
   about: {
     title: "From technical decisions to accountable delivery.",
     paragraphs: [
-      "I bring 3+ years of full-time software engineering and technical program delivery experience, including one year as a Technical Program Manager, complemented by part-time technical work and independent research.",
+      "I bring 5+ years of combined experience across software engineering, technical program management, AI security and applied research, including 3+ years of full-time professional experience and one year as a Technical Program Manager.",
       "At Vanguard Sourcing, I led software, cloud and API programs across three cross-functional teams of 12+ engineering, QA and design professionals, coordinating roadmaps, sprints, dependencies and stakeholder priorities across the US and India.",
       "I earned an M.S. in Information Technology from Arizona State University (3.87/4.00). My independent engineering work explores agent authorization, cloud identity, model-artifact inspection and reproducible security investigations. Each project distinguishes verified results from remaining limitations.",
       "My professional interests include technical and engineering program management, security and AI programs, and research program delivery."
@@ -193,6 +193,14 @@ export const resume = {
       "**Contributed educational software to KSCST-funded project 46S_BE_5506**, one of **1,494 funded proposals from 5,961** statewide submissions.",
       "**Integrated learning software and coordinated research documentation and milestones** within a **3-student team**; CubeSat hardware development was collaborative."
     ]
+  }
+  ,{
+    "role": "Independent Engineering & AI Security Research",
+    "dates": "Aug 2024 – Present",
+    "organization": "Independent research and engineering projects",
+    "detail": "Independent work; not additional full-time employment",
+    "location": "Tempe, AZ",
+    "bullets": ["Developed and evaluated source-scoped AI agent security, cloud identity, model artifact inspection and synthetic investigation projects.", "Maintained reproducible test evidence and documented release limitations."]
   }
 ] satisfies ExperienceItem[],
   projects: [
@@ -352,15 +360,15 @@ export const resume = {
           "bullets": [
               "Delivered a reproducible investigation workflow, verified by 332 passing candidate tests and 82.47% line coverage, by connecting React and authenticated FastAPI to the canonical clinical detector, correlation engine and PostgreSQL.",
               "Made rule decisions challengeable by rerunning the same 30-event synthetic dataset: a threshold change from 25 to 40 removed the observed bulk-access finding, with retained run evidence and checksum-verified export.",
-              "Verified saved-case reload and actual API restart through an installed wheel; kept hosted CI unverified and distinguished batch investigation from continuous monitoring or real hospital validation."
+              "Verified saved-case reload and actual API restart through an installed wheel; reproduced the candidate regression in hosted CI on December 1 and distinguished batch investigation from continuous monitoring or real hospital validation."
           ],
           "metrics": [
               "332 passed · 0 skipped",
               "82.47% line coverage",
               "Persisted same-dataset rerun evidence",
-              "PARTIAL · hosted CI NOT VERIFIED"
+              "PARTIAL · hosted regression passed Dec 1"
           ],
-          "testing": "November 18, 2026 verification: 332 passed, 0 skipped, 0 failures/errors; 82.47183565275017% local line coverage at the unchanged 53% gate. Nine browser observations and seven installed-wheel/restart checks passed separately. The recorded current hosted CI run is queued/NOT VERIFIED.",
+          "testing": "November 18, 2026 verification: 332 passed, 0 skipped, 0 failures/errors; 82.47183565275017% local line coverage at the unchanged 53% gate. Nine browser observations and seven installed-wheel/restart checks passed separately. The original hosted run was unverified; the separate December 1 hosted regression reproduced 332 passing tests (82.47% coverage).",
           "limitations": "Synthetic inputs only. This is offline batch investigation, not continuous monitoring, complete FHIR conformance, proof of malicious access or HIPAA approval. Hard parser/detector process isolation, production privacy/recovery/load approval and current hosted acceptance remain incomplete.",
           "repository": "https://github.com/poojakira/attack-detection-engine",
           "caseStudy": "https://github.com/poojakira/attack-detection-engine/blob/875299dd6a7ed061df792d1150371c688383fc05/release-evidence/RELEASE_ASSESSMENT.md",
@@ -411,5 +419,11 @@ export const resumeDownloads = [
     "filename": "Pooja_Kiran_Research_Program_Manager_Resume.pdf",
     "className": "role-option-research",
     "description": "AI research · evaluation · research coordination"
+  },
+  {
+    "title": "Technical Program Manager — Detailed",
+    "filename": "Pooja_Kiran_TPM_Expanded_Resume.pdf",
+    "className": "role-option-engineering",
+    "description": "AI governance · security delivery · expanded experience and research"
   }
 ] as const;
