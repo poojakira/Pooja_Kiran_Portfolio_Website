@@ -28,7 +28,11 @@ with sync_playwright() as pw:
     if expected:
         for attempt in range(30):
             version = request.get(urljoin(BASE, "build-provenance.json") + "?commit=" + expected, timeout=15000)
-            if version.ok and version.json().get("source_commit") == expected:
+            try:
+                matches = version.ok and version.json().get("source_commit") == expected
+            except ValueError:
+                matches = False
+            if matches:
                 break
             time.sleep(10)
         else:
@@ -77,6 +81,26 @@ with sync_playwright() as pw:
             require(locator.count()==1, f"{width}: section missing {section}")
             if locator.count()==1:
                 locator.scroll_into_view_if_needed()
+        require(page.locator(".leadership-project .poster-object").count()==0, f"{width}: legacy poster still visible")
+        explorers = page.locator(".architecture-explorer")
+        require(explorers.count()==4, f"{width}: architecture explorer count")
+        for explorer in explorers.all():
+            nodes = explorer.locator(".architecture-nodes button")
+            require(nodes.count()==6, f"{width}: incorrect architecture stage count")
+            initial = explorer.locator(".architecture-detail h5").inner_text()
+            nodes.nth(2).focus()
+            nodes.nth(2).press("Enter")
+            require(nodes.nth(2).get_attribute("aria-pressed")=="true", f"{width}: stage selection failed")
+            require(explorer.locator(".architecture-detail h5").inner_text()!=initial, f"{width}: stage details did not change")
+            explorer.get_by_role("button", name="Next stage").click()
+            require(nodes.nth(3).get_attribute("aria-pressed")=="true", f"{width}: next stage failed")
+            explorer.get_by_role("button", name="Previous").click()
+            require(nodes.nth(2).get_attribute("aria-pressed")=="true", f"{width}: previous stage failed")
+            nodes.last.click()
+            require(explorer.get_by_role("button", name="Next stage").is_disabled(), f"{width}: end state failed")
+            nodes.first.click()
+            require(explorer.get_by_role("button", name="Previous").is_disabled(), f"{width}: initial state failed")
+        page.locator(".architecture-explorer").first.screenshot(path=str(OUT/f"architecture-{width}.png"), animations="disabled")
         for disclosure in page.locator(".project-details summary").all():
             disclosure.click()
             require(disclosure.evaluate("(e) => e.parentElement.open"), f"{width}: project details failed to expand")

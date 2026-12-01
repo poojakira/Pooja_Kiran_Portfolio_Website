@@ -1,16 +1,10 @@
 "use client";
 
 import { resume, resumeDownloads, trustChain, type ProjectItem } from "@/data/resume";
+import ArchitectureExplorer from "@/components/ArchitectureExplorer";
 
 const basePath = process.env.NODE_ENV === "production" ? "/Pooja_Kiran_Portfolio_Website" : "";
 const asset = (path: string) => `${basePath}/${path.replace(/^\//, "")}`;
-
-const projectPosters: Record<ProjectItem["id"], string> = {
-  mcp: asset("mcp-reviewed-evidence.svg"),
-  iam: asset("iam-reviewed-evidence.svg"),
-  supply: asset("supply-reviewed-evidence.svg"),
-  automotive: asset("automotive-reviewed-evidence.svg"),
-};
 
 function ArrowIcon() {
   return (
@@ -171,10 +165,7 @@ function ProjectScene({ project, index }: { project: ProjectItem; index: number 
             <a href={project.repository} target="_blank" rel="noopener noreferrer">Repository <ArrowIcon /></a>
           </div>
         </div>
-        <div className="poster-object">
-          <div className="poster-frame"><img src={projectPosters[project.id]} loading="lazy" alt={project.name + " November 18, 2026 reviewed candidate evidence poster"} /></div>
-          <span className="poster-caption">November 18, 2026 reviewed candidate · PARTIAL · not default-branch CI</span>
-        </div>
+        <ArchitectureExplorer project={project} />
       </div>
       <details className="project-details">
         <summary>Technical strategy, architecture &amp; verification evidence</summary>
@@ -207,7 +198,7 @@ function WorkSection() {
     <section className="work-section" id="work" tabIndex={-1}>
       <div className="section-intro light" data-reveal>
         <p className="eyebrow">Four security trust boundaries</p>
-        <h2>Engineering solutions for trustworthy technology.</h2><p>Four independent builds, each with a defined problem, architecture, measured results and explicit limitations. These are reviewed candidates, not production releases.</p>
+        <h2>Engineering solutions for trustworthy technology.</h2><p>Four independent builds. Explore each architecture, follow the flow of data and decisions, and inspect the source-backed verification. These are reviewed candidates, not production releases.</p>
       </div>
       <div className="project-list">
         {resume.projects.map((project, index) => (

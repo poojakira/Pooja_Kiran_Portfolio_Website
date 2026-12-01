@@ -104,6 +104,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends poppler-utils
       - name: Inspect published portfolio, posters and resumes
+        env:
+          EXPECTED_SOURCE_COMMIT: ${{ github.sha }}
         run: python audit/live_portfolio.py
       - name: Upload screenshots and results
         if: always()
