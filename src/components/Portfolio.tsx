@@ -70,9 +70,9 @@ function Hero() {
           <a className="hero-secondary" href="#experience">Professional Experience <ArrowIcon /></a>
           <a className="hero-secondary" href="#work">Engineering Work</a>
         </div>
-        <div className="hero-proof-strip" aria-label="Selected professional and engineering outcomes">
+        <div className="hero-proof-strip" id="impact" aria-label="Selected professional and engineering outcomes">
           {leadershipMetrics.map((metric) => <div key={metric.label}><strong>{metric.value}</strong><span>{metric.label}</span></div>)}
-          <small>Employment outcomes are owner-reported. Test counts are scoped to reviewed candidates, not production deployments.</small>
+          <small>Delivery outcomes: reported at Vanguard Sourcing. Engineering tests: November 18, 2026 reviewed candidates. <a href="https://github.com/poojakira/Pooja_Kiran_Portfolio_Website/blob/main/docs/ENGINEERING_EVIDENCE.md" target="_blank" rel="noopener noreferrer">Verification details</a>.</small>
         </div>
       </div>
       <figure className="hero-photo-reference">
@@ -119,25 +119,6 @@ function ResumeSection() {
           </article>
         ))}
       </div>
-    </section>
-  );
-}
-
-function LeadershipHighlights() {
-  return (
-    <section className="leadership-highlights" id="impact" aria-labelledby="leadership-highlights-heading" tabIndex={-1}>
-      <div className="leadership-highlights-intro">
-        <p className="eyebrow">Professional delivery & engineering evidence</p>
-        <h2 id="leadership-highlights-heading">Results, not just responsibilities.</h2>
-      </div>
-      <div className="leadership-highlights-grid">
-        {leadershipMetrics.map((metric) => <article key={metric.label}>
-          <span className="leadership-highlight-number">{metric.value}</span>
-          <h3>{metric.label}</h3><p>{metric.detail}</p>
-        </article>)}
-      </div>
-      <p className="impact-note">The delivery and quality percentages are reported employment outcomes. The engineering total is 834 + 272 + 317 + 332 passing individual tests, excluding skipped tests and separate native subtests.</p>
-      <a className="leadership-highlights-link" href="#experience">Read the full experience <ArrowIcon /></a>
     </section>
   );
 }
@@ -450,7 +431,6 @@ export default function Portfolio() {
       <Header />
       <main id="main" tabIndex={-1}>
         <Hero />
-        <LeadershipHighlights />
         <AboutSection />
         <ExperienceSection />
         <WorkSection />

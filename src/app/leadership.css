@@ -131,3 +131,6 @@ section[id], article[id] { scroll-margin-top: 88px; }
 .architecture-evidence strong { color: #e7f1fc; }
 .architecture-evidence a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #b4d5ff; text-decoration: underline; text-underline-offset: 3px; font-size: 13px; }
 @media(max-width: 400px) { .architecture-explorer { padding: 12px; } .architecture-nodes button { min-height: 94px; padding: 8px; } .architecture-nodes button[aria-pressed="true"] { padding: 7px; } .architecture-nodes strong { font-size: 13px; } .architecture-controls button { padding-inline: 7px; } }
+
+/* A single compact, readable impact strip. */
+.leadership-hero .hero-proof-strip small a { color: #b4d5ff; text-decoration: underline; text-underline-offset: 3px; }

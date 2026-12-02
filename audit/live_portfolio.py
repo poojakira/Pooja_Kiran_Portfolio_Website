@@ -52,6 +52,8 @@ with sync_playwright() as pw:
         require("Turning complex technology into measurable outcomes" in heading, f"{width}: stale headline")
         require(page.get_by_role("heading", level=1).count()==1, f"{width}: duplicate H1")
         require(page.locator(".hero-proof-strip").get_by_text(">92%", exact=True).count()==1, f"{width}: delivery outcome missing")
+        require(page.locator(".hero-proof-strip").count()==1, f"{width}: duplicate metric strip")
+        require(page.locator(".leadership-highlights-grid").count()==0, f"{width}: duplicate leadership grid")
         if width <= 1180:
             menu = page.locator(".mobile-navigation summary")
             require(menu.is_visible(), f"{width}: mobile menu missing")
