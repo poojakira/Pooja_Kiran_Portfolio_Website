@@ -21,7 +21,7 @@ const navigation = [
 ] as const;
 
 const leadershipMetrics = [
-  { value: ">92%", label: "On-time milestones", detail: "Reported delivery outcome at Vanguard Sourcing" },
+  { value: ">92%", label: "On-time milestones", detail: "Reported delivery outcome at a private company" },
   { value: "30%", label: "Fewer defect escapes", detail: "Reported reduction in post-release defect escape rates" },
   { value: "12+", label: "Technical professionals", detail: "3 cross-functional engineering, QA and design squads" },
   { value: "1,755", label: "Passing candidate tests", detail: "Four November 18, 2026 reviewed engineering candidates" }
@@ -72,7 +72,7 @@ function Hero() {
         </div>
         <div className="hero-proof-strip" id="impact" aria-label="Selected professional and engineering outcomes">
           {leadershipMetrics.map((metric) => <div key={metric.label}><strong>{metric.value}</strong><span>{metric.label}</span></div>)}
-          <small>Delivery outcomes: reported at Vanguard Sourcing. Engineering tests: November 18, 2026 reviewed candidates. <a href="https://github.com/poojakira/Pooja_Kiran_Portfolio_Website/blob/main/docs/ENGINEERING_EVIDENCE.md" target="_blank" rel="noopener noreferrer">Verification details</a>.</small>
+          <small>Delivery outcomes: reported at a private company. Engineering tests: November 18, 2026 reviewed candidates. <a href="https://github.com/poojakira/Pooja_Kiran_Portfolio_Website/blob/main/docs/ENGINEERING_EVIDENCE.md" target="_blank" rel="noopener noreferrer">Verification details</a>.</small>
         </div>
       </div>
       <figure className="hero-photo-reference">

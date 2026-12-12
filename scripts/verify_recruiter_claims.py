@@ -26,7 +26,7 @@ for pattern in (
 for phrase in (
     "5+ years of combined",
     "3+ years of full-time",
-    "Vanguard Sourcing",
+    "Private Company",
     "Student Worker III – IT Grader",
     "M.S., Information Technology",
     "Cloud Architecting",
