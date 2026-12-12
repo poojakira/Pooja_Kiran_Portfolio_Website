@@ -31,7 +31,7 @@ def main() -> None:
         )
         required = [
             role["title"],
-            "Vanguard Sourcing",
+            "Private Company",
             "Aug 2023 – Jul 2024",
             "Jan 2021 – Jul 2023",
             "5+ years of combined",

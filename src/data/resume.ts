@@ -40,7 +40,7 @@ export const resume = {
     title: "Strategy, engineering judgment and disciplined execution.",
     paragraphs: [
       "I bring 5+ years of combined experience across software engineering, technical program management, AI security and applied research, including 3+ years of full-time professional experience and one year as a Technical Program Manager.",
-      "At Vanguard Sourcing, I coordinated software, cloud and API delivery across 3 squads and 12+ engineering, QA and design professionals. My reported program outcomes were over 92% on-time milestone delivery and a 30% reduction in post-release defect escapes.",
+      "At a private company, I coordinated software, cloud and API delivery across 3 squads and 12+ engineering, QA and design professionals. My reported program outcomes were over 92% on-time milestone delivery and a 30% reduction in post-release defect escapes.",
       "My independent work connects AI agent authorization, cloud identity, model artifact inspection and security investigation to reproducible engineering evidence. Four reviewed candidate versions account for 1,755 passing individual tests; each remains a partial release assessment rather than production approval.",
       "I hold an M.S. in Information Technology from Arizona State University (3.87/4.00) and seek U.S.-based technical program management, engineering delivery, AI/security and research program opportunities."
     ]
@@ -116,7 +116,7 @@ export const resume = {
   {
     "role": "Technical Program Manager – Software & Security Delivery",
     "dates": "Aug 2023 – Jul 2024",
-    "organization": "Vanguard Sourcing",
+    "organization": "Private Company",
     "detail": "Full-time professional experience · delivery metrics are owner-reported",
     "location": "India (remote)",
     "bullets": [
@@ -128,7 +128,7 @@ export const resume = {
   {
     "role": "Associate Technical Project Coordinator & Software Engineer",
     "dates": "Jan 2021 – Jul 2023",
-    "organization": "Vanguard Sourcing",
+    "organization": "Private Company",
     "detail": "Full-time professional experience",
     "location": "India (remote)",
     "bullets": [
