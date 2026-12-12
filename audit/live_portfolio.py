@@ -66,8 +66,8 @@ with sync_playwright() as pw:
             page.get_by_role("navigation", name="Mobile navigation").get_by_role("link", name="Experience", exact=True).click()
             require(page.evaluate("location.hash")=="#experience", f"{width}: mobile nav link failed")
             require(page.locator(".mobile-navigation").get_attribute("open") is None, f"{width}: menu did not close")
-        require(page.locator("main").get_by_text("Private Company", exact=False).count()>0,
-                f"{width}: Private Company missing")
+        require(page.locator("main").get_by_text("Private Company (Confidential Employer)", exact=False).count()>0,
+                f"{width}: Private Company (Confidential Employer) missing")
         require(page.locator(".role-option-action").count()==len(roles), f"{width}: resume count")
         anchors = page.locator('a[href^="#"]').evaluate_all(
             "(links) => links.map(a => a.getAttribute('href')).filter(h=>h.length>1)"
