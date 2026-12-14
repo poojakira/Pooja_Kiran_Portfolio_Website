@@ -49,7 +49,7 @@ with sync_playwright() as pw:
         require(response is not None and response.ok, f"{width}: homepage HTTP failed")
         page.locator("h1").wait_for()
         heading = page.locator("h1").inner_text()
-        require("Turning complex technology into measurable outcomes" in heading, f"{width}: stale headline")
+        require("Technical Program Manager" in heading, f"{width}: stale headline")
         require(page.get_by_role("heading", level=1).count()==1, f"{width}: duplicate H1")
         require(page.locator(".hero-proof-strip").get_by_text(">92%", exact=True).count()==1, f"{width}: delivery outcome missing")
         require(page.locator(".hero-proof-strip").count()==1, f"{width}: duplicate metric strip")
