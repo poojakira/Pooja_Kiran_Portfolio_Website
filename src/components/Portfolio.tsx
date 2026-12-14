@@ -62,8 +62,8 @@ function Hero() {
     <section className="hero hero-reference leadership-hero" id="home" tabIndex={-1}>
       <div className="hero-copy-reference">
         <p className="hero-overline">POOJA KIRAN · TEMPE, ARIZONA</p>
-        <h1 className="hero-dual-heading">Turning complex technology into measurable outcomes.</h1>
-        <p className="hero-role-line">Technical Program Manager · AI Governance · Cybersecurity · Engineering Delivery</p>
+        <h1 className="hero-dual-heading">Technical Program Manager</h1>
+        <p className="hero-role-line">Engineering Delivery · AI Security &amp; Governance</p>
         <p className="hero-reference-subtitle">5+ years of combined experience in engineering, technical program management and applied research, including 3+ years of full-time professional experience and one year as a TPM.</p>
         <div className="hero-reference-actions">
           <a className="hero-primary" href="#explore">View Resumes <ArrowIcon /></a>
