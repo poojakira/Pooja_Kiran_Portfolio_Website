@@ -38,7 +38,7 @@ with sync_playwright() as pw:
         else:
             raise SystemExit("Live deployment does not match the expected commit")
     browser = pw.chromium.launch()
-    for width, height in [(1440, 900), (768, 1024), (390, 844), (320, 568)]:
+    for width, height in [(1440, 900), (1024, 768), (768, 1024), (390, 844), (320, 568)]:
         context = browser.new_context(viewport={"width": width, "height": height},
                                       device_scale_factor=1, reduced_motion="reduce",
                                       is_mobile=width<500, has_touch=width<500)
@@ -52,9 +52,11 @@ with sync_playwright() as pw:
         require("Technical Program Manager" in heading, f"{width}: stale headline")
         require(page.get_by_role("heading", level=1).count()==1, f"{width}: duplicate H1")
         require(page.locator(".hero-proof-strip").get_by_text(">92%", exact=True).count()==1, f"{width}: delivery outcome missing")
+        require(page.locator(".hero-proof-strip").get_by_text("3 squads", exact=True).count()==1, f"{width}: delivery scope missing")
+        require(page.locator("#work .work-proof").get_by_text("1,755 tests passed", exact=True).count()==1, f"{width}: engineering result missing")
         require(page.locator(".hero-proof-strip").count()==1, f"{width}: duplicate metric strip")
         require(page.locator(".leadership-highlights-grid").count()==0, f"{width}: duplicate leadership grid")
-        if width <= 1180:
+        if width <= 920:
             menu = page.locator(".mobile-navigation summary")
             require(menu.is_visible(), f"{width}: mobile menu missing")
             menu.focus()
@@ -66,6 +68,9 @@ with sync_playwright() as pw:
             page.get_by_role("navigation", name="Mobile navigation").get_by_role("link", name="Experience", exact=True).click()
             require(page.evaluate("location.hash")=="#experience", f"{width}: mobile nav link failed")
             require(page.locator(".mobile-navigation").get_attribute("open") is None, f"{width}: menu did not close")
+        else:
+            require(page.get_by_role("navigation", name="Primary navigation").is_visible(),
+                    f"{width}: desktop navigation missing")
         require(page.locator("main").get_by_text("Private Company (Confidential Employer)", exact=False).count()>0,
                 f"{width}: Private Company (Confidential Employer) missing")
         require(page.locator(".role-option-action").count()==len(roles), f"{width}: resume count")
@@ -74,7 +79,13 @@ with sync_playwright() as pw:
         )
         for target in set(anchors):
             require(page.locator(target).count()==1, f"{width}: missing or duplicate {target}")
-        page.locator('a.hero-primary[href="#explore"]').click()
+        primary_resume = page.get_by_role("link", name="View TPM resume", exact=True)
+        require(primary_resume.is_visible() and
+                urljoin(BASE, primary_resume.get_attribute("href") or "") == urljoin(BASE, "Pooja_Kiran_TPM_Resume.pdf"),
+                f"{width}: direct TPM resume link failed")
+        page.get_by_role("link", name="Delivery case study", exact=True).click()
+        require(page.evaluate("location.hash")=="#delivery", f"{width}: delivery case navigation failed")
+        page.get_by_role("link", name="Resumes by role", exact=True).click()
         page.locator("#explore").scroll_into_view_if_needed()
         require(page.locator("#explore").is_visible(), f"{width}: resume navigation failed")
         page.screenshot(path=str(OUT/f"resumes-{width}.png"), animations="disabled")

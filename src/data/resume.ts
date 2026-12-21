@@ -35,14 +35,13 @@ export type ProjectItem = {
 export const resume = {
   name: "Pooja Kiran",
   headline: "Technical Program Manager | AI Governance, Security & Engineering Delivery",
-  positioning: "I turn technical strategy into accountable delivery by connecting product priorities, engineering decisions and cross-functional execution.",
+  positioning: "Technical program manager with experience coordinating software releases and building tools for AI security reviews.",
   about: {
-    title: "Strategy, engineering judgment and disciplined execution.",
+    title: "From software engineering to program delivery",
     paragraphs: [
-      "I bring 5+ years of combined experience across software engineering, technical program management, AI security and applied research, including 3+ years of full-time professional experience and one year as a Technical Program Manager.",
-      "At a private company (confidential employer), I coordinated software, cloud and API delivery across 3 squads and 12+ engineering, QA and design professionals. My reported program outcomes were over 92% on-time milestone delivery and a 30% reduction in post-release defect escapes.",
-      "My independent work connects AI agent authorization, cloud identity, model artifact inspection and security investigation to reproducible engineering evidence. Four reviewed candidate versions account for 1,755 passing individual tests; each remains a partial release assessment rather than production approval.",
-      "I hold an M.S. in Information Technology from Arizona State University (3.87/4.00) and seek U.S.-based technical program management, engineering delivery, AI/security and research program opportunities."
+      "I started by writing Python, SQL, and REST API code while coordinating client releases. As a Technical Program Manager, I took on cross-team planning, release risk, and communication with client stakeholders.",
+      "I have 5+ years of combined experience in software engineering, program delivery, and applied research, including 3+ years of full-time professional work and one year in a formal Technical Program Manager role.",
+      "I earned my M.S. in Information Technology at Arizona State University and was the first-listed author of an IEEE INDICON paper on reinforcement learning for adaptive education."
     ]
   },
 
@@ -395,19 +394,19 @@ export const resumeDownloads = [
     "title": "Technical Program Manager",
     "filename": "Pooja_Kiran_TPM_Resume.pdf",
     "className": "role-option-engineering",
-    "description": "Engineering delivery · cross-functional leadership"
+    "description": "Technical and engineering program management"
   },
   {
     "title": "Security Technical Program Manager",
     "filename": "Pooja_Kiran_Security_TPM_Resume.pdf",
     "className": "role-option-security",
-    "description": "AI security · risk · engineering assurance"
+    "description": "AI security, risk, and release reviews"
   },
   {
     "title": "Research Program Manager",
     "filename": "Pooja_Kiran_Research_Program_Manager_Resume.pdf",
     "className": "role-option-research",
-    "description": "AI research · evaluation · research coordination"
+    "description": "Applied AI research, evaluation, and project coordination"
   },
   {
     "title": "Technical Program Manager — Detailed",
