@@ -5,11 +5,13 @@ import { resume } from "@/data/resume";
 
 const siteUrl = "https://poojakira.github.io/Pooja_Kiran_Portfolio_Website";
 const socialImage = `${siteUrl}/pooja-portrait.webp`;
+const title = "Pooja Kiran | Technical Program Manager | AI Security & Engineering Delivery";
+const description = "Pooja Kiran’s portfolio covers software delivery across three cross-functional squads, independent AI security engineering, applied research, and role-specific resumes.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${siteUrl}/`),
-  title: "Pooja Kiran | Technical Program Manager | AI, Security & Engineering Delivery",
-  description: "Technical program manager with 5+ years of combined engineering, program delivery and research experience. Explore leadership outcomes, AI security projects and four role-specific resumes.",
+  title,
+  description,
   alternates: { canonical: `${siteUrl}/` },
   robots: {
     index: true,
@@ -18,25 +20,25 @@ export const metadata: Metadata = {
   },
   manifest: `${siteUrl}/site.webmanifest`,
   openGraph: {
-    title: "Pooja Kiran | Technical Program Manager | AI, Security & Engineering Delivery",
-    description: "Cross-functional program execution, AI security, technical strategy and reproducible engineering evidence.",
+    title,
+    description,
     url: `${siteUrl}/`,
-    siteName: "Pooja Kiran | Technical Program Manager | AI, Security & Engineering Delivery",
+    siteName: "Pooja Kiran",
     type: "website",
     images: [{ url: socialImage, alt: "Pooja Kiran" }]
   },
   twitter: {
     card: "summary_large_image",
-    title: "Pooja Kiran | Technical Program Manager | AI, Security & Engineering Delivery",
-    description: "Technical program management · measurable delivery · AI security and research",
+    title,
+    description,
     images: [socialImage]
   },
   icons: { icon: `${siteUrl}/favicon.svg` }
 };
 
 export const viewport: Viewport = {
-  themeColor: "#05080c",
-  colorScheme: "dark"
+  themeColor: "#f8f4ee",
+  colorScheme: "light"
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

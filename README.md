@@ -6,7 +6,7 @@ Pooja Kiran's canonical technical program management, engineering and AI researc
 
 ## Content and identity
 
-Experience spans 5+ years of combined software engineering, technical program delivery and applied research since January 2021, including 3+ years of full-time professional experience and one year as a Technical Program Manager. Overlapping roles are not added together. The leadership-first homepage presents the owner's reported >92% on-time milestone delivery and 30% defect-escape reduction at a private company (confidential employer), 3 cross-functional squads (12+ professionals), and 1,755 passing individual tests across four reviewed engineering candidates. These are separately scoped employment and engineering results, displayed once in the homepage impact strip. The [engineering evidence register](docs/ENGINEERING_EVIDENCE.md) distinguishes reviewed candidate metrics from hosted default-branch verification.
+Experience spans 5+ years of combined software engineering, technical program delivery and applied research since January 2021, including 3+ years of full-time professional experience and one year as a Technical Program Manager. Overlapping roles are not added together. The homepage links directly to the TPM resume and highlights 3 cross-functional squads (12+ professionals) and the owner's reported >92% on-time milestone delivery and 30% defect-escape reduction at a private company (confidential employer). A professional case study explains the scope and the owner's contributions. The independent engineering section presents 1,755 passing individual tests across four reviewed candidates. The [engineering evidence register](docs/ENGINEERING_EVIDENCE.md) distinguishes reviewed candidate metrics from hosted default-branch verification.
 
 The master's degree is **M.S. in Information Technology**, without a security specialization. The About and Experience sections distinguish full-time roles at a private company (confidential employer), part-time ASU employment, short-term collaboration, and independent or volunteer research.
 
@@ -20,7 +20,7 @@ Project descriptions combine Google XYZ's concrete outcome/measurement/action st
 
 ## Two ways to explore
 
-- **Recruiter view:** conventional HTML with projects, experience, skills, education, resume access, repository links, and contact information.
+- **Recruiter view:** direct TPM resume and contact links, a professional delivery case study, role-specific resumes, and the experience, research, and education behind them.
 - **Architecture explorers:** select documented input, decision, execution and evidence stages with native controls. These are educational walkthroughs of the actual documented designs, not running backend engines or fabricated telemetry.
 
 Interactive gateway, identity, artifact and investigation architecture walkthroughs run locally in the browser. They do not call project backends, inspect uploaded artifacts, run live security scans or report live security events. Source architecture and verification reports are linked for actual implementation details.

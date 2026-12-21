@@ -5,6 +5,7 @@ import ArchitectureExplorer from "@/components/ArchitectureExplorer";
 
 const basePath = process.env.NODE_ENV === "production" ? "/Pooja_Kiran_Portfolio_Website" : "";
 const asset = (path: string) => `${basePath}/${path.replace(/^\//, "")}`;
+const tpmResumeUrl = asset(resumeDownloads[0].filename);
 
 function ArrowIcon() {
   return (
@@ -15,16 +16,15 @@ function ArrowIcon() {
 }
 
 const navigation = [
-  ["#about", "About"], ["#experience", "Experience"], ["#work", "Projects"],
-  ["#research", "Research"], ["#skills", "Skills"], ["#education", "Education"],
+  ["#delivery", "Delivery"], ["#experience", "Experience"], ["#work", "Projects"],
+  ["#research", "Research"],
   ["#explore", "Resumes"], ["#contact", "Contact"]
 ] as const;
 
 const leadershipMetrics = [
-  { value: ">92%", label: "On-time milestones", detail: "Reported delivery outcome at a private company (confidential employer)" },
-  { value: "30%", label: "Fewer defect escapes", detail: "Reported reduction in post-release defect escape rates" },
-  { value: "12+", label: "Technical professionals", detail: "3 cross-functional engineering, QA and design squads" },
-  { value: "1,755", label: "Passing candidate tests", detail: "Four November 18, 2026 reviewed engineering candidates" }
+  { value: "3 squads", label: "12+ engineering, QA, and design professionals" },
+  { value: ">92%", label: "Milestones delivered on time" },
+  { value: "30%", label: "Lower post-release defect escape rate" }
 ] as const;
 
 function Header() {
@@ -63,24 +63,52 @@ function Hero() {
       <div className="hero-copy-reference">
         <p className="hero-overline">POOJA KIRAN · TEMPE, ARIZONA</p>
         <h1 className="hero-dual-heading">Technical Program Manager</h1>
-        <p className="hero-role-line">Engineering Delivery · AI Security &amp; Governance</p>
-        <p className="hero-reference-subtitle">5+ years of combined experience in engineering, technical program management and applied research, including 3+ years of full-time professional experience and one year as a TPM.</p>
+        <p className="hero-role-line">Engineering delivery · AI security and governance</p>
+        <p className="hero-reference-subtitle">I’ve coordinated software delivery across engineering, QA, and design. I also build AI security tools, including a gateway that shows whether an agent’s tool call ran in a test workspace.</p>
         <div className="hero-reference-actions">
-          <a className="hero-primary" href="#explore">View Resumes <ArrowIcon /></a>
-          <a className="hero-secondary" href="#experience">Professional Experience <ArrowIcon /></a>
-          <a className="hero-secondary" href="#work">Engineering Work</a>
+          <a className="hero-primary" href={tpmResumeUrl} target="_blank" rel="noopener noreferrer">View TPM resume <ArrowIcon /></a>
+          <a className="hero-secondary" href={`mailto:${resume.email}`}>Email Pooja</a>
         </div>
-        <div className="hero-proof-strip" id="impact" aria-label="Selected professional and engineering outcomes">
+        <div className="hero-role-links">
+          <a href="#explore">Resumes by role</a>
+          <a href="#delivery">Delivery case study</a>
+        </div>
+        <div className="hero-proof-strip" id="impact" aria-label="Professional delivery scope and outcomes">
           {leadershipMetrics.map((metric) => <div key={metric.label}><strong>{metric.value}</strong><span>{metric.label}</span></div>)}
-          <small>Delivery outcomes: reported at a private company (confidential employer). Engineering tests: November 18, 2026 reviewed candidates. <a href="https://github.com/poojakira/Pooja_Kiran_Portfolio_Website/blob/main/docs/ENGINEERING_EVIDENCE.md" target="_blank" rel="noopener noreferrer">Verification details</a>.</small>
+          <small>Scope and outcomes from my TPM role at a confidential employer. Outcomes are self-reported.</small>
         </div>
       </div>
       <figure className="hero-photo-reference">
         <div className="hero-photo-frame">
           <img src={asset("pooja-portrait.webp")} alt="Pooja Kiran" width="900" height="1100" fetchPriority="high" />
         </div>
-        <figcaption className="hero-signature-quote"><span>Technical strategy. Engineering judgment. Accountable delivery.</span></figcaption>
       </figure>
+    </section>
+  );
+}
+
+function DeliveryCase() {
+  return (
+    <section className="delivery-case" id="delivery" tabIndex={-1} aria-labelledby="delivery-case-heading">
+      <div className="delivery-case-heading">
+        <p className="eyebrow">Professional case study</p>
+        <h2 id="delivery-case-heading">How I coordinated releases across three squads</h2>
+      </div>
+      <div className="delivery-case-layout">
+        <dl className="delivery-case-facts">
+          <div><dt>Role</dt><dd>Technical Program Manager</dd></div>
+          <div><dt>When</dt><dd>Aug 2023 – Jul 2024</dd></div>
+          <div><dt>Scope</dt><dd>Software, cloud, and API delivery</dd></div>
+          <div><dt>Stakeholders</dt><dd>Client teams in the U.S. and India</dd></div>
+        </dl>
+        <div className="delivery-case-copy">
+          <h3>Plan the work across teams</h3>
+          <p>I turned roadmaps into sprint commitments and resource plans. I tracked dependencies across engineering, QA, and design, and used weekly reports on delivery pace, capacity, and risk to align client teams on phased releases.</p>
+          <h3>Build release checks into the plan</h3>
+          <p>I added API security reviews, threat modeling, and automated release checks. I also used root-cause analysis to follow up on defects. During this period, over 92% of milestones were delivered on time and the post-release defect escape rate fell by 30%.</p>
+          <p className="delivery-case-note">Professional outcomes are self-reported. Employer name is confidential.</p>
+        </div>
+      </div>
     </section>
   );
 }
@@ -89,7 +117,6 @@ function AboutSection() {
   return (
     <section className="about-section" id="about" tabIndex={-1} aria-labelledby="about-heading">
       <div className="about-intro" data-reveal>
-        <p className="eyebrow">About me</p>
         <h2 id="about-heading">{resume.about.title}</h2>
       </div>
       <div className="about-copy" data-reveal>
@@ -103,8 +130,7 @@ function ResumeSection() {
   return (
     <section className="role-chooser" id="explore" tabIndex={-1} aria-labelledby="role-chooser-title">
       <div className="role-chooser-intro" data-reveal>
-        <p className="eyebrow">For recruiters &amp; hiring teams</p>
-        <h2 id="role-chooser-title">Resumes</h2>
+        <h2 id="role-chooser-title">Resumes by role</h2>
       </div>
 
       <div className="role-chooser-grid">
@@ -124,21 +150,19 @@ function ResumeSection() {
 }
 
 const projectValue: Record<ProjectItem["id"], string> = {
-  mcp: "Make agent-tool authorization decisions and actual execution reviewable before relying on automation.",
+  mcp: "Did the agent’s tool call actually run? The gateway lets a reviewer compare the policy decision, the tool’s receipt, and what changed in a test workspace.",
   iam: "Help cloud teams review IAM changes and identify policy risks before granting broader access.",
   supply: "Surface model artifact risks without executing the downloaded artifact.",
   automotive: "Help investigators challenge a detection rule against the same retained synthetic dataset."
 };
 
-function ProjectScene({ project, index }: { project: ProjectItem; index: number }) {
+function ProjectScene({ project }: { project: ProjectItem }) {
   return (
     <article className="project-scene leadership-project" id={project.id} tabIndex={-1}>
       <div className="project-summary">
         <div className="project-title-block">
-          <p className="eyebrow">Selected engineering work {String(index + 1).padStart(2, "0")}</p>
           <h3>{project.name}</h3>
           <p className="project-value">{projectValue[project.id]}</p>
-          <p>{project.problem}</p>
           <div className="project-stack">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
           <div className="project-metrics">{project.metrics.map((metric) => <span key={metric}>{metric}</span>)}</div>
           <div className="project-quick-links">
@@ -178,12 +202,13 @@ function WorkSection() {
   return (
     <section className="work-section" id="work" tabIndex={-1}>
       <div className="section-intro light" data-reveal>
-        <p className="eyebrow">Four security trust boundaries</p>
-        <h2>Engineering solutions for trustworthy technology.</h2><p>Four independent builds. Explore each architecture, follow the flow of data and decisions, and inspect the source-backed verification. These are reviewed candidates, not production releases.</p>
+        <h2>Independent security engineering</h2>
+        <p>I built tools for reviewing AI agent actions, cloud permissions, model files, and security alerts. Each project includes an architecture walkthrough and a report on what I verified.</p>
+        <p className="work-proof"><strong>1,755 tests passed</strong> across four reviewed project versions. All four release assessments remain partial. <a href="https://github.com/poojakira/Pooja_Kiran_Portfolio_Website/blob/main/docs/ENGINEERING_EVIDENCE.md" target="_blank" rel="noopener noreferrer">See what the tests covered</a>.</p>
       </div>
       <div className="project-list">
-        {resume.projects.map((project, index) => (
-          <ProjectScene project={project} index={index} key={project.id} />
+        {resume.projects.map((project) => (
+          <ProjectScene project={project} key={project.id} />
         ))}
       </div>
     </section>
@@ -278,13 +303,12 @@ function ExperienceSection() {
   return (
     <section className="experience-section" id="experience" tabIndex={-1}>
       <div className="section-intro" data-reveal>
-        <p className="eyebrow">Professional delivery and independent research</p><h2>Experience &amp; career progression</h2><p>Full-time employment, part-time academic work, short-term collaboration and independent research are identified separately.</p>
+        <h2>Experience</h2>
       </div>
       <div className="experience-list">
-        {resume.experience.map((item, index) => (
+        {resume.experience.map((item) => (
           <article className="experience-row" key={item.role + item.dates} data-reveal>
             <div className="experience-time">
-              <span className="experience-index">{String(index + 1).padStart(2, "0")}</span>
               <time>{item.dates}</time>
               <span>{item.location}</span>
             </div>
@@ -305,13 +329,11 @@ function SkillsSection() {
   return (
     <section className="skills-section" id="skills" tabIndex={-1}>
       <div className="section-intro" data-reveal>
-        <p className="eyebrow">Capabilities</p>
-        <h2>Capabilities for complex technology programs.</h2>
+        <h2>Skills</h2>
       </div>
       <div className="skills-grid">
-        {resume.skillGroups.map((group, index) => (
+        {resume.skillGroups.map((group) => (
           <article key={group.label} data-reveal>
-            <span className="skill-index">0{index + 1}</span>
             <h3>{group.label}</h3>
             <div>{group.items.map((item) => <span key={item}>{item}</span>)}</div>
           </article>
@@ -325,8 +347,7 @@ function EducationSection() {
   return (
     <section className="education-section" id="education" tabIndex={-1}>
       <div className="section-intro" data-reveal>
-        <p className="eyebrow">Education & credentials</p>
-        <h2>Information technology, computer science foundations, and cloud training.</h2>
+        <h2>Education</h2>
       </div>
       <div className="education-grid">
         {resume.education.map((item) => (
@@ -349,8 +370,7 @@ function AcademicParticipationSection() {
   return (
     <section className="academic-section" id="academic-participation">
       <div className="section-intro" data-reveal>
-        <p className="eyebrow">Academic &amp; AI participation</p>
-        <h2>Additional academic participation &amp; credentials.</h2>
+        <h2>Academic projects and credentials</h2>
       </div>
       <div className="academic-layout">
         <article className="academic-card" data-reveal>
@@ -376,8 +396,7 @@ function ResearchSection() {
   return (
     <section className="academic-section" id="research" tabIndex={-1} aria-labelledby="research-heading">
       <div className="section-intro" data-reveal>
-        <p className="eyebrow">Research &amp; publications</p>
-        <h2 id="research-heading">Applied research with traceable evidence.</h2>
+        <h2 id="research-heading">Research and publications</h2>
       </div>
       <div className="academic-layout">
         <article className="academic-card" data-reveal>
@@ -402,14 +421,13 @@ function ContactSection() {
   return (
     <section className="contact-section" id="contact" tabIndex={-1}>
       <div className="contact-copy recruiter-contact" data-reveal>
-        <p className="eyebrow">Recruiting &amp; collaboration</p>
-        <h2>Building complex technology programs?</h2>
+        <h2>Contact Pooja</h2>
         <p>
-          I&apos;m interested in U.S.-based technical program management, engineering program leadership, AI and security programs, and research program management. Open to relocation and on-site or hybrid opportunities.
+          I&apos;m seeking U.S. roles in technical or engineering program management, security program management, and research program management. I&apos;m interested in AI governance and engineering delivery, and open to relocating for on-site or hybrid work.
         </p>
       </div>
       <div className="contact-actions" data-reveal>
-        <a className="button button-dark" href={`mailto:${resume.email}`}>Contact Pooja <ArrowIcon /></a>
+        <a className="button button-dark" href={`mailto:${resume.email}`}>Email Pooja <ArrowIcon /></a>
         <a className="button button-light" href="#explore">View Resumes</a>
         <a href={resume.links.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a href={resume.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
@@ -431,6 +449,7 @@ export default function Portfolio() {
       <Header />
       <main id="main" tabIndex={-1}>
         <Hero />
+        <DeliveryCase />
         <AboutSection />
         <ExperienceSection />
         <WorkSection />
@@ -444,7 +463,6 @@ export default function Portfolio() {
       </main>
       <footer className="site-footer">
         <span>© {new Date().getFullYear()} Pooja Kiran</span>
-        <span>Technical Program Management × Engineering × AI Research</span>
       </footer>
     </div>
   );
