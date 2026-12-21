@@ -38,7 +38,7 @@ with sync_playwright() as pw:
         else:
             raise SystemExit("Live deployment does not match the expected commit")
     browser = pw.chromium.launch()
-    for width, height in [(1440, 900), (768, 1024), (390, 844), (320, 568)]:
+    for width, height in [(1440, 900), (1024, 768), (768, 1024), (390, 844), (320, 568)]:
         context = browser.new_context(viewport={"width": width, "height": height},
                                       device_scale_factor=1, reduced_motion="reduce",
                                       is_mobile=width<500, has_touch=width<500)
@@ -68,6 +68,9 @@ with sync_playwright() as pw:
             page.get_by_role("navigation", name="Mobile navigation").get_by_role("link", name="Experience", exact=True).click()
             require(page.evaluate("location.hash")=="#experience", f"{width}: mobile nav link failed")
             require(page.locator(".mobile-navigation").get_attribute("open") is None, f"{width}: menu did not close")
+        else:
+            require(page.get_by_role("navigation", name="Primary navigation").is_visible(),
+                    f"{width}: desktop navigation missing")
         require(page.locator("main").get_by_text("Private Company (Confidential Employer)", exact=False).count()>0,
                 f"{width}: Private Company (Confidential Employer) missing")
         require(page.locator(".role-option-action").count()==len(roles), f"{width}: resume count")

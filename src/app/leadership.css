@@ -37,6 +37,7 @@ section[id], article[id] { scroll-margin-top: 0; }
 
 .leadership-header {
   height: 66px;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   padding-inline: var(--page-inset);
   gap: 22px;
   color: var(--lead-ink);
@@ -70,7 +71,10 @@ section[id], article[id] { scroll-margin-top: 0; }
   letter-spacing: .04em;
 }
 
-.leadership-header .site-nav { gap: clamp(10px, 1.4vw, 20px); }
+.leadership-header .site-nav {
+  display: flex;
+  gap: clamp(10px, 1.4vw, 20px);
+}
 
 .leadership-header .site-nav a {
   display: flex;
