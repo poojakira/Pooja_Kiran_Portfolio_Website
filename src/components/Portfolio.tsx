@@ -22,7 +22,7 @@ const navigation = [
 ] as const;
 
 const leadershipMetrics = [
-  { value: "3 squads", label: "12+ engineering, QA, and design professionals" },
+  { value: "3+ years", label: "Full-time professional experience" },
   { value: ">92%", label: "Milestones delivered on time" },
   { value: "30%", label: "Lower post-release defect escape rate" }
 ] as const;
@@ -64,7 +64,7 @@ function Hero() {
         <p className="hero-overline">POOJA KIRAN · TEMPE, ARIZONA</p>
         <h1 className="hero-dual-heading">Technical Program Manager</h1>
         <p className="hero-role-line">Engineering delivery · AI security and governance</p>
-        <p className="hero-reference-subtitle">I’ve coordinated software delivery across engineering, QA, and design. I also build AI security tools, including a gateway that shows whether an agent’s tool call ran in a test workspace.</p>
+        <p className="hero-reference-subtitle">My professional experience covers software, cloud, and API delivery across engineering, QA, design, and client teams. My software development background helps me identify technical dependencies, manage release risks, and translate business requirements into engineering plans.</p>
         <div className="hero-reference-actions">
           <a className="hero-primary" href={tpmResumeUrl} target="_blank" rel="noopener noreferrer">View TPM resume <ArrowIcon /></a>
           <a className="hero-secondary" href={`mailto:${resume.email}`}>Email Pooja</a>
@@ -75,7 +75,7 @@ function Hero() {
         </div>
         <div className="hero-proof-strip" id="impact" aria-label="Professional delivery scope and outcomes">
           {leadershipMetrics.map((metric) => <div key={metric.label}><strong>{metric.value}</strong><span>{metric.label}</span></div>)}
-          <small>Scope and outcomes from my TPM role at a confidential employer. Outcomes are self-reported.</small>
+          <small>Experience spans two full-time roles. Delivery outcomes are self-reported from my TPM role at a confidential employer.</small>
         </div>
       </div>
       <figure className="hero-photo-reference">
@@ -92,7 +92,7 @@ function DeliveryCase() {
     <section className="delivery-case" id="delivery" tabIndex={-1} aria-labelledby="delivery-case-heading">
       <div className="delivery-case-heading">
         <p className="eyebrow">Professional case study</p>
-        <h2 id="delivery-case-heading">How I coordinated releases across three squads</h2>
+        <h2 id="delivery-case-heading">Balancing delivery schedules and release quality</h2>
       </div>
       <div className="delivery-case-layout">
         <dl className="delivery-case-facts">
@@ -202,9 +202,9 @@ function WorkSection() {
   return (
     <section className="work-section" id="work" tabIndex={-1}>
       <div className="section-intro light" data-reveal>
-        <h2>Independent security engineering</h2>
-        <p>I built tools for reviewing AI agent actions, cloud permissions, model files, and security alerts. Each project includes an architecture walkthrough and a report on what I verified.</p>
-        <p className="work-proof"><strong>1,755 tests passed</strong> across four reviewed project versions. All four release assessments remain partial. <a href="https://github.com/poojakira/Pooja_Kiran_Portfolio_Website/blob/main/docs/ENGINEERING_EVIDENCE.md" target="_blank" rel="noopener noreferrer">See what the tests covered</a>.</p>
+        <h2>Selected independent engineering and research</h2>
+        <p>These four selected projects illustrate my approach to technical requirements, risk, verification, and release decisions. Explore the architecture, test evidence, and limitations for each project.</p>
+        <p className="work-proof"><strong>1,755 tests passed</strong> across four November 18, 2026 reviewed candidates. All four release assessments remain partial. <a href="https://github.com/poojakira/Pooja_Kiran_Portfolio_Website/blob/main/docs/ENGINEERING_EVIDENCE.md" target="_blank" rel="noopener noreferrer">See what the tests covered</a>.</p>
       </div>
       <div className="project-list">
         {resume.projects.map((project) => (
@@ -423,7 +423,7 @@ function ContactSection() {
       <div className="contact-copy recruiter-contact" data-reveal>
         <h2>Contact Pooja</h2>
         <p>
-          I&apos;m seeking U.S. roles in technical or engineering program management, security program management, and research program management. I&apos;m interested in AI governance and engineering delivery, and open to relocating for on-site or hybrid work.
+          I&apos;m seeking full-time Technical Program Manager and Engineering Program Manager roles in the United States, with a focus on software and cloud delivery, technical risk, and AI security. I&apos;m open to nationwide relocation for on-site or hybrid work.
         </p>
       </div>
       <div className="contact-actions" data-reveal>
@@ -452,13 +452,13 @@ export default function Portfolio() {
         <DeliveryCase />
         <AboutSection />
         <ExperienceSection />
+        <SkillsSection />
+        <ResumeSection />
         <WorkSection />
         <div className="technical-deep-dives"><details><summary>Explore two detailed technical case studies and my decision framework</summary><InvestigationCaseStudy /><SecurityReviewCaseStudy /><DecisionPath /></details></div>
         <ResearchSection />
-        <SkillsSection />
         <EducationSection />
         <AcademicParticipationSection />
-        <ResumeSection />
         <ContactSection />
       </main>
       <footer className="site-footer">
