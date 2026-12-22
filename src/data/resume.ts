@@ -34,14 +34,14 @@ export type ProjectItem = {
 
 export const resume = {
   name: "Pooja Kiran",
-  headline: "Technical Program Manager | AI Governance, Security & Engineering Delivery",
-  positioning: "Technical program manager with experience coordinating software releases and building tools for AI security reviews.",
+  headline: "Technical Program Manager | Engineering Delivery, Software & Cloud, AI Security",
+  positioning: "Technical program manager with professional software delivery experience and a technical foundation in engineering, release risk, and AI security.",
   about: {
     title: "From software engineering to program delivery",
     paragraphs: [
-      "I started by writing Python, SQL, and REST API code while coordinating client releases. As a Technical Program Manager, I took on cross-team planning, release risk, and communication with client stakeholders.",
+      "I began in software development and technical project coordination, then moved into program management for software, cloud, and API delivery. My responsibilities included requirements, planning, dependencies, stakeholder alignment, and release readiness.",
       "I have 5+ years of combined experience in software engineering, program delivery, and applied research, including 3+ years of full-time professional work and one year in a formal Technical Program Manager role.",
-      "I earned my M.S. in Information Technology at Arizona State University and was the first-listed author of an IEEE INDICON paper on reinforcement learning for adaptive education."
+      "I earned my M.S. in Information Technology at Arizona State University. My independent AI security research extends my engineering background into authorization, cloud identity, model artifact inspection, and evidence-based release assessment."
     ]
   },
 
@@ -119,7 +119,7 @@ export const resume = {
     "detail": "Full-time professional experience · delivery metrics are owner-reported",
     "location": "India (remote)",
     "bullets": [
-      "**Maintained >92% on-time milestone delivery across 3 cross-functional squads (12+ professionals)** by translating software, cloud and API roadmaps into sprint commitments, resource plans and dependency checkpoints.",
+      "**Maintained >92% on-time milestone delivery across engineering, QA, and design teams** by translating software, cloud and API roadmaps into sprint commitments, resource plans and dependency checkpoints.",
       "**Reduced post-release defect escape rates by 30%** by embedding API security reviews, threat modeling, CI/CD release gates and root-cause analysis into the delivery lifecycle.",
       "Aligned US and India client stakeholders on phased releases through prioritized backlogs, technical specifications, RAID/RACI ownership and weekly reporting on velocity, capacity and risk."
     ]
@@ -142,7 +142,7 @@ export const resume = {
     "detail": "Independent work; not additional full-time employment",
     "location": "Tempe, AZ",
     "bullets": [
-      "**Established 1,755 passing individual tests across four November 18 reviewed candidates** by developing and evaluating agent authorization, IAM analysis, model artifact inspection and synthetic investigation workflows.",
+      "Defined technical requirements, implementation priorities, and verification criteria for agent authorization, IAM analysis, model artifact inspection, and synthetic investigation workflows. The November 18, 2026 reviewed candidates recorded 1,755 passing individual tests.",
       "Maintained source-pinned evidence, documented limitations and reproduced a separate hosted regression for Aegis HealthSec on December 1; all four candidate release decisions remain PARTIAL."
     ]
   },
