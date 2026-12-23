@@ -46,9 +46,9 @@ for phrase in (
     if phrase not in active:
         raise SystemExit("Missing current portfolio context: " + phrase)
 
-if 'Technical Program Manager, Security & AI' not in data:
+if "Technical Program Manager, Security & AI" not in data:
     raise SystemExit("Primary identity drift")
-if any(phrase in ui for phrase in ('3 squads', 'item.score')):
+if any(phrase in ui for phrase in ("3 squads", "item.score")):
     raise SystemExit("Retired recruiter-facing content")
 experience = json.JSONDecoder().raw_decode(data.split("experience: ", 1)[1])[0]
 if len(experience) != 4:
