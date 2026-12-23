@@ -5,8 +5,8 @@ import { resume } from "@/data/resume";
 
 const siteUrl = "https://poojakira.github.io/Pooja_Kiran_Portfolio_Website";
 const socialImage = `${siteUrl}/pooja-portrait.webp`;
-const title = "Pooja Kiran | Technical Program Manager | AI Security & Engineering Delivery";
-const description = "Pooja Kiran’s portfolio covers software delivery across three cross-functional squads, independent AI security engineering, applied research, and role-specific resumes.";
+const title = `Pooja Kiran | ${resume.headline}`;
+const description = "Technical Program Manager with a software engineering background, focused on security and AI, technical risk management, release readiness and threat modeling.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${siteUrl}/`),
@@ -50,7 +50,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     email: `mailto:${resume.email}`,
     url: resume.links.portfolio,
     sameAs: [resume.links.linkedin, resume.links.github, resume.links.orcid],
-    jobTitle: "Technical Program Manager",
+    jobTitle: resume.headline,
     knowsAbout: ["Technical Program Management", "Software Engineering", "AI Security", "Agent Security", "Application Security", "Cloud IAM Security", "Model Supply-Chain Security", "Security Automation"],
     alumniOf: resume.education.map(item => ({ "@type": "CollegeOrUniversity", name: item.school }))
   };

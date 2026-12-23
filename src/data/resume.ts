@@ -34,14 +34,14 @@ export type ProjectItem = {
 
 export const resume = {
   name: "Pooja Kiran",
-  headline: "Technical Program Manager | AI Governance, Security & Engineering Delivery",
-  positioning: "Technical program manager with experience coordinating software releases and building tools for AI security reviews.",
+  headline: "Technical Program Manager, Security & AI",
+  positioning: "Technical program manager with a software engineering background, focused on technical risk management, release readiness and threat modeling.",
   about: {
-    title: "From software engineering to program delivery",
+    title: "About",
     paragraphs: [
       "I started by writing Python, SQL, and REST API code while coordinating client releases. As a Technical Program Manager, I took on cross-team planning, release risk, and communication with client stakeholders.",
       "I have 5+ years of combined experience in software engineering, program delivery, and applied research, including 3+ years of full-time professional work and one year in a formal Technical Program Manager role.",
-      "I earned my M.S. in Information Technology at Arizona State University and was the first-listed author of an IEEE INDICON paper on reinforcement learning for adaptive education."
+      "My independent engineering work focuses on AI agent authorization, cloud identity and model supply chain security. I use threat modeling and reproducible testing to evaluate security controls."
     ]
   },
 
@@ -55,62 +55,9 @@ export const resume = {
     portfolio: "https://poojakira.github.io/Pooja_Kiran_Portfolio_Website"
   },
   skillGroups: [
-  {
-    "label": "Technical program management",
-    "items": [
-      "Technical strategy & roadmaps",
-      "Agile / Scrum delivery",
-      "Resource allocation",
-      "Dependency management",
-      "Stakeholder alignment",
-      "RAID / RACI governance",
-      "KPI and risk reporting",
-      "Release governance & UAT",
-      "Cross-functional coordination"
-    ]
-  },
-  {
-    "label": "Software & platform engineering",
-    "items": [
-      "Python",
-      "SQL",
-      "REST APIs",
-      "FastAPI",
-      "PostgreSQL",
-      "React",
-      "Docker",
-      "AWS",
-      "GitHub Actions",
-      "CI/CD"
-    ]
-  },
-  {
-    "label": "AI, security & identity",
-    "items": [
-      "MCP/JSON-RPC",
-      "Agent authorization",
-      "Prompt injection",
-      "Cloud IAM",
-      "Application & API security",
-      "Threat modeling",
-      "Model supply-chain security",
-      "Adversarial evaluation"
-    ]
-  },
-  {
-    "label": "Research & engineering assurance",
-    "items": [
-      "Reproducible experiments",
-      "Automated regression testing",
-      "Evidence traceability",
-      "SARIF",
-      "CodeQL",
-      "Elastic Security",
-      "Audit logging",
-      "Incident investigation"
-    ]
-  }
-],
+    { label: "Program management", items: ["Technical Program Management", "Requirements Analysis", "Roadmap Planning", "Stakeholder Management", "Dependency Management"] },
+    { label: "Security and delivery", items: ["Technical Risk Management", "Release Readiness", "Threat Modeling", "Application Security", "Quality Assurance"] }
+  ],
   experience: [
   {
     "role": "Technical Program Manager – Software & Security Delivery",
@@ -119,9 +66,9 @@ export const resume = {
     "detail": "Full-time professional experience · delivery metrics are owner-reported",
     "location": "India (remote)",
     "bullets": [
-      "**Maintained >92% on-time milestone delivery across 3 cross-functional squads (12+ professionals)** by translating software, cloud and API roadmaps into sprint commitments, resource plans and dependency checkpoints.",
-      "**Reduced post-release defect escape rates by 30%** by embedding API security reviews, threat modeling, CI/CD release gates and root-cause analysis into the delivery lifecycle.",
-      "Aligned US and India client stakeholders on phased releases through prioritized backlogs, technical specifications, RAID/RACI ownership and weekly reporting on velocity, capacity and risk."
+      "**Achieved over 92% on-time milestone delivery** through roadmap planning, resource allocation, dependency management and phased release schedules.",
+      "**Reduced post-release defect escapes by 30%** through API security reviews, threat modeling, CI/CD release gates and root-cause analysis.",
+      "Managed technical requirements, stakeholder priorities, delivery risks and release readiness across U.S. and India teams."
     ]
   },
   {
@@ -131,19 +78,9 @@ export const resume = {
     "detail": "Full-time professional experience",
     "location": "India (remote)",
     "bullets": [
-      "**Coordinated 31 months of client web and API delivery** by translating requirements into sprint tasks, UAT sign-offs and release documentation while contributing Python, SQL and REST API code.",
-      "Improved handoff traceability across development, testing and deployment by maintaining dependency trackers, triaging QA issues and standardizing API validation checklists."
-    ]
-  },
-  {
-    "role": "Independent Engineering & AI Security Research",
-    "dates": "Aug 2024 – Present",
-    "organization": "Independent research and engineering projects",
-    "detail": "Independent work; not additional full-time employment",
-    "location": "Tempe, AZ",
-    "bullets": [
-      "**Established 1,755 passing individual tests across four November 18 reviewed candidates** by developing and evaluating agent authorization, IAM analysis, model artifact inspection and synthetic investigation workflows.",
-      "Maintained source-pinned evidence, documented limitations and reproduced a separate hosted regression for Aegis HealthSec on December 1; all four candidate release decisions remain PARTIAL."
+      "Coordinated software development from requirements gathering and sprint planning through user acceptance testing and release.",
+      "Tracked engineering dependencies, triaged QA issues and maintained API validation checklists to improve handoffs.",
+      "Developed backend software components using Python, SQL and REST APIs while coordinating technical requirements with engineering and client stakeholders."
     ]
   },
   {
@@ -153,7 +90,8 @@ export const resume = {
     "detail": "Security integration collaboration",
     "location": "Remote",
     "bullets": [
-      "**Verified attribution across 3 authenticated gateway identities and zero duplicate records in identical test-batch replays** by integrating MCP telemetry and resolving event-schema and connectivity discrepancies."
+      "Integrated MCP security telemetry and resolved event schema and connectivity discrepancies.",
+      "Verified event attribution across three authenticated identities; observed no duplicate records in identical test-batch replays."
     ]
   },
   {
@@ -163,31 +101,8 @@ export const resume = {
     "detail": "Part-time ASU employment · information technology and security coursework",
     "location": "Mesa, AZ",
     "bullets": [
-      "**Delivered structured technical feedback across 3 course areas**: security compliance, configuration management and web programming, applying instructor-defined evaluation criteria to code, configuration and evidence."
-    ]
-  },
-  {
-    "role": "Volunteer Research & Publication Collaborator",
-    "dates": "Sep 2023 – Dec 2023",
-    "organization": "M. S. Ramaiah University of Applied Sciences",
-    "detail": "Volunteer research | IEEE INDICON 2023 publication",
-    "location": "Bengaluru, India",
-    "bullets": [
-      "**Led manuscript preparation as first-listed of 3 authors** for a Q-learning research paper published in the proceedings of **IEEE INDICON 2023**.",
-      "**Documented personalized mathematics quizzes with 3 difficulty levels**, incorporating adaptive question selection and reward-based feedback.",
-      "**Analyzed 3 learner scenarios across 10 episodes each**, communicating Q-value changes and reward trends in conference research materials."
-    ]
-  },
-  {
-    "role": "Volunteer Undergraduate Research & Development Contributor – AI & Software Engineering",
-    "dates": "Aug 2022 – Aug 2023",
-    "organization": "M. S. Ramaiah University of Applied Sciences",
-    "detail": "Supervised by Dr. Jayahar Sivasubramanian | Volunteer research",
-    "location": "Bengaluru, India",
-    "bullets": [
-      "**Independently developed a mathematics-learning application and adaptive AI tutoring functionality** for satellite-supported education research.",
-      "**Contributed educational software to KSCST-funded project 46S_BE_5506**, one of **1,494 funded proposals from 5,961** statewide submissions.",
-      "**Integrated learning software and coordinated research documentation and milestones** within a **3-student team**; CubeSat hardware development was collaborative."
+      "Evaluated web programming, configuration management and security coursework against instructor-defined criteria.",
+      "Identified implementation and documentation gaps and provided structured technical feedback."
     ]
   }
 ] satisfies ExperienceItem[],
@@ -370,8 +285,8 @@ export const resume = {
       }
   ] satisfies ProjectItem[],
   education: [
-    { school: "Arizona State University", location: "Tempe, AZ, USA", degree: "M.S., Information Technology", score: "GPA: 3.87/4.00", dates: "Aug. 2024 - May 2026" },
-    { school: "M. S. Ramaiah University of Applied Sciences", location: "Bengaluru, KA, India", degree: "B.Tech., Computer Science & Engineering", score: "CGPA: 8.44/10", dates: "Aug. 2019 - Aug. 2023" }
+    { school: "Arizona State University", location: "Tempe, AZ, USA", degree: "M.S., Information Technology", dates: "Aug. 2024 - May 2026" },
+    { school: "M. S. Ramaiah University of Applied Sciences", location: "Bengaluru, Karnataka, India", degree: "B.Tech., Computer Science & Engineering", dates: "Aug. 2019 - Aug. 2023" }
   ],
   academicParticipation: {
     title: "Generative AI Learning Assistant Initiative",
