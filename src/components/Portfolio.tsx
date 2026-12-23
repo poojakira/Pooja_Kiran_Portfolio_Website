@@ -22,7 +22,7 @@ const navigation = [
 ] as const;
 
 const leadershipMetrics = [
-  { value: "3 squads", label: "12+ engineering, QA, and design professionals" },
+  { value: "12+", label: "Engineering, QA and design professionals" },
   { value: ">92%", label: "Milestones delivered on time" },
   { value: "30%", label: "Lower post-release defect escape rate" }
 ] as const;
@@ -63,8 +63,8 @@ function Hero() {
       <div className="hero-copy-reference">
         <p className="hero-overline">POOJA KIRAN · TEMPE, ARIZONA</p>
         <h1 className="hero-dual-heading">Technical Program Manager</h1>
-        <p className="hero-role-line">Engineering delivery · AI security and governance</p>
-        <p className="hero-reference-subtitle">I’ve coordinated software delivery across engineering, QA, and design. I also build AI security tools, including a gateway that shows whether an agent’s tool call ran in a test workspace.</p>
+        <p className="hero-role-line">Software delivery · Cross-functional engineering · API security</p>
+        <p className="hero-reference-subtitle">I coordinate software and API releases, translate customer requirements into delivery plans, manage dependencies and release risk, and work directly with engineering and QA. My software engineering background helps me make informed technical trade-offs.</p>
         <div className="hero-reference-actions">
           <a className="hero-primary" href={tpmResumeUrl} target="_blank" rel="noopener noreferrer">View TPM resume <ArrowIcon /></a>
           <a className="hero-secondary" href={`mailto:${resume.email}`}>Email Pooja</a>
@@ -75,7 +75,7 @@ function Hero() {
         </div>
         <div className="hero-proof-strip" id="impact" aria-label="Professional delivery scope and outcomes">
           {leadershipMetrics.map((metric) => <div key={metric.label}><strong>{metric.value}</strong><span>{metric.label}</span></div>)}
-          <small>Scope and outcomes from my TPM role at a confidential employer. Outcomes are self-reported.</small>
+          <small>Professional delivery outcomes from my Aug 2023 to Jul 2024 TPM role (owner-reported).</small>
         </div>
       </div>
       <figure className="hero-photo-reference">
@@ -92,7 +92,7 @@ function DeliveryCase() {
     <section className="delivery-case" id="delivery" tabIndex={-1} aria-labelledby="delivery-case-heading">
       <div className="delivery-case-heading">
         <p className="eyebrow">Professional case study</p>
-        <h2 id="delivery-case-heading">How I coordinated releases across three squads</h2>
+        <h2 id="delivery-case-heading">Coordinating software releases and reducing release risk</h2>
       </div>
       <div className="delivery-case-layout">
         <dl className="delivery-case-facts">
@@ -102,11 +102,11 @@ function DeliveryCase() {
           <div><dt>Stakeholders</dt><dd>Client teams in the U.S. and India</dd></div>
         </dl>
         <div className="delivery-case-copy">
-          <h3>Plan the work across teams</h3>
+          <h3>Planning and stakeholder decisions</h3>
           <p>I turned roadmaps into sprint commitments and resource plans. I tracked dependencies across engineering, QA, and design, and used weekly reports on delivery pace, capacity, and risk to align client teams on phased releases.</p>
-          <h3>Build release checks into the plan</h3>
+          <h3>Release readiness and risk management</h3>
           <p>I added API security reviews, threat modeling, and automated release checks. I also used root-cause analysis to follow up on defects. During this period, over 92% of milestones were delivered on time and the post-release defect escape rate fell by 30%.</p>
-          <p className="delivery-case-note">Professional outcomes are self-reported. Employer name is confidential.</p>
+          <p className="delivery-case-note">Employer name is confidential; outcomes are owner-reported. This describes delivery across the stated role, not a single named product launch.</p>
         </div>
       </div>
     </section>
@@ -130,11 +130,11 @@ function ResumeSection() {
   return (
     <section className="role-chooser" id="explore" tabIndex={-1} aria-labelledby="role-chooser-title">
       <div className="role-chooser-intro" data-reveal>
-        <h2 id="role-chooser-title">Resumes by role</h2>
+        <h2 id="role-chooser-title">Resume</h2><p>Start with my Technical Program Manager resume. Additional versions are available for specialized roles.</p>
       </div>
 
       <div className="role-chooser-grid">
-        {resumeDownloads.map(({ title, filename, className, description }) => (
+        {resumeDownloads.slice(0, 1).map(({ title, filename, className, description }) => (
           <article key={filename} className={`role-option ${className}`} data-reveal>
             <h3>{title}</h3>
             <p>{description}</p><span className="resume-document-meta">2 pages · PDF · December 2026</span>
@@ -145,6 +145,16 @@ function ResumeSection() {
           </article>
         ))}
       </div>
+      <details className="resume-alternatives"><summary>Additional role-specific resumes</summary>
+        <div className="role-chooser-grid">
+          {resumeDownloads.slice(1).map(({ title, filename, className, description }) => (
+            <article key={filename} className={`role-option ${className}`}>
+              <h3>{title}</h3><p>{description}</p><span className="resume-document-meta">2 pages · PDF · December 2026</span>
+              <a className="role-option-action" href={asset(filename)} target="_blank" rel="noopener noreferrer" aria-label={`View the ${title} resume PDF in a new tab`}>View Resume PDF <ArrowIcon /></a>
+            </article>
+          ))}
+        </div>
+      </details>
     </section>
   );
 }
@@ -164,16 +174,17 @@ function ProjectScene({ project }: { project: ProjectItem }) {
           <h3>{project.name}</h3>
           <p className="project-value">{projectValue[project.id]}</p>
           <div className="project-stack">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
-          <div className="project-metrics">{project.metrics.map((metric) => <span key={metric}>{metric}</span>)}</div>
+          <p>Independent engineering candidate · partial release assessment</p>
           <div className="project-quick-links">
             <a href={project.caseStudy} target="_blank" rel="noopener noreferrer">Verification report <ArrowIcon /></a>
             <a href={project.repository} target="_blank" rel="noopener noreferrer">Repository <ArrowIcon /></a>
           </div>
         </div>
-        <ArchitectureExplorer project={project} />
       </div>
       <details className="project-details">
-        <summary>Technical strategy, architecture &amp; verification evidence</summary>
+        <summary>Architecture, test results and limitations</summary>
+        <div className="project-metrics">{project.metrics.map((metric) => <span key={metric}>{metric}</span>)}</div>
+        <ArchitectureExplorer project={project} />
         <div className="project-detail-grid">
           <section className="proof-panel proof-career">
             <h4>Engineering decisions and measured results</h4><p>{project.solution}</p>
@@ -204,12 +215,15 @@ function WorkSection() {
       <div className="section-intro light" data-reveal>
         <h2>Independent security engineering</h2>
         <p>I built tools for reviewing AI agent actions, cloud permissions, model files, and security alerts. Each project includes an architecture walkthrough and a report on what I verified.</p>
-        <p className="work-proof"><strong>1,755 tests passed</strong> across four reviewed project versions. All four release assessments remain partial. <a href="https://github.com/poojakira/Pooja_Kiran_Portfolio_Website/blob/main/docs/ENGINEERING_EVIDENCE.md" target="_blank" rel="noopener noreferrer">See what the tests covered</a>.</p>
+        <p className="work-proof">These are independent engineering candidates, not commercial deployments. All four release assessments remain partial. <a href="https://github.com/poojakira/Pooja_Kiran_Portfolio_Website/blob/main/docs/ENGINEERING_EVIDENCE.md" target="_blank" rel="noopener noreferrer">See what the tests covered</a>.</p>
       </div>
       <div className="project-list">
-        {resume.projects.map((project) => (
+        {resume.projects.filter((project) => project.id === "mcp" || project.id === "supply").map((project) => (
           <ProjectScene project={project} key={project.id} />
         ))}
+        <details className="additional-projects"><summary>Additional engineering projects: IAM policy review and security investigation</summary>
+          {resume.projects.filter((project) => project.id === "iam" || project.id === "automotive").map((project) => <ProjectScene project={project} key={project.id} />)}
+        </details>
       </div>
     </section>
   );
@@ -423,7 +437,7 @@ function ContactSection() {
       <div className="contact-copy recruiter-contact" data-reveal>
         <h2>Contact Pooja</h2>
         <p>
-          I&apos;m seeking U.S. roles in technical or engineering program management, security program management, and research program management. I&apos;m interested in AI governance and engineering delivery, and open to relocating for on-site or hybrid work.
+          I&apos;m seeking full-time U.S. technical program management and technical project management roles, particularly software delivery and security-related programs. Open to relocation for on-site or hybrid work.
         </p>
       </div>
       <div className="contact-actions" data-reveal>
@@ -452,13 +466,13 @@ export default function Portfolio() {
         <DeliveryCase />
         <AboutSection />
         <ExperienceSection />
+        <ResumeSection />
         <WorkSection />
         <div className="technical-deep-dives"><details><summary>Explore two detailed technical case studies and my decision framework</summary><InvestigationCaseStudy /><SecurityReviewCaseStudy /><DecisionPath /></details></div>
         <ResearchSection />
         <SkillsSection />
         <EducationSection />
         <AcademicParticipationSection />
-        <ResumeSection />
         <ContactSection />
       </main>
       <footer className="site-footer">
