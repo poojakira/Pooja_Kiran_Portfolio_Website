@@ -48,7 +48,9 @@ for phrase in (
     if phrase not in active:
         raise SystemExit("Missing current portfolio context: " + phrase)
 
-if re.search(r"\b(?:3|three)\s+(?:cross-functional\s+)?squads\b", active, re.IGNORECASE):
+if re.search(
+    r"\b(?:3|three)\s+(?:cross-functional\s+)?squads\b", active, re.IGNORECASE
+):
     raise SystemExit("Obsolete squad count in active presentation")
 
 if ui.count("leadershipMetrics.map(") != 1:
