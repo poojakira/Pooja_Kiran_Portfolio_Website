@@ -52,8 +52,9 @@ with sync_playwright() as pw:
         require("Technical Program Manager" in heading, f"{width}: stale headline")
         require(page.get_by_role("heading", level=1).count()==1, f"{width}: duplicate H1")
         require(page.locator(".hero-proof-strip").get_by_text(">92%", exact=True).count()==1, f"{width}: delivery outcome missing")
-        require(page.locator(".hero-proof-strip").get_by_text("3 squads", exact=True).count()==1, f"{width}: delivery scope missing")
-        require(page.locator("#work .work-proof").get_by_text("1,755 tests passed", exact=True).count()==1, f"{width}: engineering result missing")
+        require(page.locator(".hero-proof-strip").get_by_text("12+", exact=True).count()==1, f"{width}: delivery scope missing")
+        require("All four release assessments remain partial" in page.locator("#work .work-proof").inner_text(), f"{width}: release boundary missing")
+        require("3 squads" not in page.locator("main").inner_text().lower(), f"{width}: obsolete squad claim")
         require(page.locator(".hero-proof-strip").count()==1, f"{width}: duplicate metric strip")
         require(page.locator(".leadership-highlights-grid").count()==0, f"{width}: duplicate leadership grid")
         if width <= 920:
@@ -95,6 +96,13 @@ with sync_playwright() as pw:
             if locator.count()==1:
                 locator.scroll_into_view_if_needed()
         require(page.locator(".leadership-project .poster-object").count()==0, f"{width}: legacy poster still visible")
+        require(page.locator(".leadership-project:visible").count()==2, f"{width}: featured project count")
+        require(page.locator(".role-option-action:visible").count()==1, f"{width}: primary resume priority")
+        page.locator(".additional-projects > summary").click()
+        disclosures = page.locator(".project-details summary")
+        for disclosure in disclosures.all():
+            disclosure.click()
+            require(disclosure.evaluate("(e) => e.parentElement.open"), f"{width}: project details failed to expand")
         explorers = page.locator(".architecture-explorer")
         require(explorers.count()==4, f"{width}: architecture explorer count")
         for explorer in explorers.all():
@@ -114,10 +122,13 @@ with sync_playwright() as pw:
             nodes.first.click()
             require(explorer.get_by_role("button", name="Previous").is_disabled(), f"{width}: initial state failed")
         page.locator(".architecture-explorer").first.screenshot(path=str(OUT/f"architecture-{width}.png"), animations="disabled")
-        for disclosure in page.locator(".project-details summary").all():
+        for disclosure in disclosures.all():
             disclosure.click()
-            require(disclosure.evaluate("(e) => e.parentElement.open"), f"{width}: project details failed to expand")
-            disclosure.click()
+            require(not disclosure.evaluate("(e) => e.parentElement.open"), f"{width}: project details failed to collapse")
+        page.locator(".additional-projects > summary").click()
+        page.locator(".resume-alternatives > summary").click()
+        require(page.locator(".resume-alternatives .role-option-action:visible").count()==3, f"{width}: alternate resumes inaccessible")
+        page.locator(".resume-alternatives > summary").click()
         page.locator("main img").evaluate_all("(imgs) => imgs.forEach(i => i.loading = 'eager')")
         page.wait_for_function("Array.from(document.querySelectorAll('main img')).every(i=>i.complete && i.naturalWidth>0)")
         page.evaluate("window.scrollTo(0,0)")
