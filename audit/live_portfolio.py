@@ -1,4 +1,4 @@
-"""Browser acceptance for the real public site, not a local preview."""
+"""Browser acceptance for a source-pinned static preview or deployed public site."""
 import hashlib
 import json
 import subprocess
@@ -10,7 +10,7 @@ from urllib.parse import urljoin
 from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
-BASE = "https://poojakira.github.io/Pooja_Kiran_Portfolio_Website/"
+BASE = os.environ.get("PORTFOLIO_BASE_URL", "https://poojakira.github.io/Pooja_Kiran_Portfolio_Website/")
 OUT = ROOT / "audit/live-evidence"
 OUT.mkdir(parents=True, exist_ok=True)
 report = {"url": BASE, "viewports": [], "downloads": [], "findings": []}
@@ -49,7 +49,7 @@ with sync_playwright() as pw:
         require(response is not None and response.ok, f"{width}: homepage HTTP failed")
         page.locator("h1").wait_for()
         heading = page.locator("h1").inner_text()
-        require("Technical Program Manager" in heading, f"{width}: stale headline")
+        require(heading.strip()=="Technical Program Manager, Security & AI", f"{width}: stale headline")
         require(page.get_by_role("heading", level=1).count()==1, f"{width}: duplicate H1")
         require(page.locator(".hero-proof-strip").get_by_text(">92%", exact=True).count()==1, f"{width}: delivery outcome missing")
         require(page.locator(".hero-proof-strip").get_by_text("30%", exact=True).count()==1, f"{width}: defect outcome missing")
@@ -77,6 +77,13 @@ with sync_playwright() as pw:
         require(page.locator("main").get_by_text("Private Company (Confidential Employer)", exact=False).count()>0,
                 f"{width}: Private Company (Confidential Employer) missing")
         require(page.locator(".role-option-action").count()==len(roles), f"{width}: resume count")
+        require(page.locator(".role-option-action:visible").count()==1, f"{width}: primary resume not isolated")
+        resume_disclosure = page.locator("#explore .secondary-resources > summary")
+        resume_disclosure.click()
+        require(page.locator(".role-option-action:visible").count()==len(roles), f"{width}: secondary resumes inaccessible")
+        resume_disclosure.click()
+        require(page.locator("#work .leadership-project:visible").count()==3, f"{width}: featured project selection drift")
+        require(page.locator(".architecture-explorer:visible").count()==0, f"{width}: technical detail should start collapsed")
         anchors = page.locator('a[href^="#"]').evaluate_all(
             "(links) => links.map(a => a.getAttribute('href')).filter(h=>h.length>1)"
         )
@@ -124,6 +131,7 @@ with sync_playwright() as pw:
             require(disclosure.evaluate("(e) => e.parentElement.open"), f"{width}: project details failed to expand")
             disclosure.click()
             require(not disclosure.evaluate("(e) => e.parentElement.open"), f"{width}: project details failed to close")
+        page.locator("#additional-projects > summary").click()
         page.locator("main img").evaluate_all("(imgs) => imgs.forEach(i => i.loading = 'eager')")
         page.wait_for_function("Array.from(document.querySelectorAll('main img')).every(i=>i.complete && i.naturalWidth>0)")
         page.evaluate("window.scrollTo(0,0)")
@@ -162,4 +170,4 @@ with sync_playwright() as pw:
 print(json.dumps(report,indent=2))
 if report["findings"]:
     raise SystemExit("Browser acceptance findings: "+str(len(report["findings"])))
-print("Live browser and exact asset checks passed; screenshots are supplied for visual review.")
+print("Browser and exact asset checks passed; screenshots are supplied for visual review.")
