@@ -54,3 +54,37 @@ jobs:
           name: portfolio-static-${{ github.event.pull_request.head.sha || github.sha }}
           path: out/
           if-no-files-found: error
+
+      - name: Set up Python for browser acceptance
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install browser and PDF inspection tools
+        run: |
+          python -m pip install playwright==1.65.2
+          python -m playwright install --with-deps chromium
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends poppler-utils
+      - name: Verify production export on five desktop and mobile viewports
+        env:
+          PORTFOLIO_BASE_URL: http://127.0.0.1:8765/Pooja_Kiran_Portfolio_Website/
+          EXPECTED_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/portfolio-preview"
+          ln -s "$PWD/out" "$RUNNER_TEMP/portfolio-preview/Pooja_Kiran_Portfolio_Website"
+          python -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/portfolio-preview" > "$RUNNER_TEMP/portfolio-server.log" 2>&1 &
+          server_pid=$!
+          trap 'kill "$server_pid" || true' EXIT
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent "$PORTFOLIO_BASE_URL" > /dev/null; then break; fi
+            sleep 1
+          done
+          curl --fail --silent "$PORTFOLIO_BASE_URL" > /dev/null
+          python audit/live_portfolio.py
+      - name: Upload preview browser evidence
+        if: always()
+        uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808
+        with:
+          name: portfolio-preview-browser-evidence
+          path: audit/live-evidence/
+          if-no-files-found: warn
