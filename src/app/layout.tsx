@@ -5,8 +5,8 @@ import { resume } from "@/data/resume";
 
 const siteUrl = "https://poojakira.github.io/Pooja_Kiran_Portfolio_Website";
 const socialImage = `${siteUrl}/pooja-portrait.webp`;
-const title = "Pooja Kiran | Technical Program Manager | AI Security & Engineering Delivery";
-const description = "Pooja Kiran’s portfolio covers software delivery across three cross-functional squads, independent AI security engineering, applied research, and role-specific resumes.";
+const title = "Pooja Kiran | Technical Program Manager | Software Delivery & API Security";
+const description = "Pooja Kiran coordinates software and API delivery across engineering, QA and design. Explore professional experience, delivery outcomes, selected engineering work and the TPM resume.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${siteUrl}/`),
