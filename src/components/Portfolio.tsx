@@ -5,7 +5,7 @@ import ArchitectureExplorer from "@/components/ArchitectureExplorer";
 
 const basePath = process.env.NODE_ENV === "production" ? "/Pooja_Kiran_Portfolio_Website" : "";
 const asset = (path: string) => `${basePath}/${path.replace(/^\//, "")}`;
-const tpmResumeUrl = asset(resumeDownloads[0].filename);
+const tpmResumeUrl = asset(resumeDownloads[1].filename);
 
 function ArrowIcon() {
   return (
@@ -16,13 +16,11 @@ function ArrowIcon() {
 }
 
 const navigation = [
-  ["#delivery", "Delivery"], ["#experience", "Experience"], ["#work", "Projects"],
-  ["#research", "Research"],
-  ["#explore", "Resumes"], ["#contact", "Contact"]
+  ["#about", "About"], ["#experience", "Experience"], ["#work", "Projects"],
+  ["#education", "Education"], ["#explore", "Resume"], ["#contact", "Contact"]
 ] as const;
 
 const leadershipMetrics = [
-  { value: "3 squads", label: "12+ engineering, QA, and design professionals" },
   { value: ">92%", label: "Milestones delivered on time" },
   { value: "30%", label: "Lower post-release defect escape rate" }
 ] as const;
@@ -62,15 +60,15 @@ function Hero() {
     <section className="hero hero-reference leadership-hero" id="home" tabIndex={-1}>
       <div className="hero-copy-reference">
         <p className="hero-overline">POOJA KIRAN · TEMPE, ARIZONA</p>
-        <h1 className="hero-dual-heading">Technical Program Manager</h1>
-        <p className="hero-role-line">Engineering delivery · AI security and governance</p>
-        <p className="hero-reference-subtitle">I’ve coordinated software delivery across engineering, QA, and design. I also build AI security tools, including a gateway that shows whether an agent’s tool call ran in a test workspace.</p>
+        <h1 className="hero-dual-heading">{resume.headline}</h1>
+        <p className="hero-role-line">Technical Risk Management · Release Readiness · Threat Modeling</p>
+        <p className="hero-reference-subtitle">Software engineering background with 3+ years of full-time industry experience in software development and technical program delivery. My independent work focuses on AI security and technical assurance.</p>
         <div className="hero-reference-actions">
-          <a className="hero-primary" href={tpmResumeUrl} target="_blank" rel="noopener noreferrer">View TPM resume <ArrowIcon /></a>
+          <a className="hero-primary" href={tpmResumeUrl} target="_blank" rel="noopener noreferrer">View primary resume <ArrowIcon /></a>
           <a className="hero-secondary" href={`mailto:${resume.email}`}>Email Pooja</a>
         </div>
         <div className="hero-role-links">
-          <a href="#explore">Resumes by role</a>
+          <a href="#explore">Resume</a>
           <a href="#delivery">Delivery case study</a>
         </div>
         <div className="hero-proof-strip" id="impact" aria-label="Professional delivery scope and outcomes">
@@ -92,7 +90,7 @@ function DeliveryCase() {
     <section className="delivery-case" id="delivery" tabIndex={-1} aria-labelledby="delivery-case-heading">
       <div className="delivery-case-heading">
         <p className="eyebrow">Professional case study</p>
-        <h2 id="delivery-case-heading">How I coordinated releases across three squads</h2>
+        <h2 id="delivery-case-heading">Software delivery and release risk</h2>
       </div>
       <div className="delivery-case-layout">
         <dl className="delivery-case-facts">
@@ -127,24 +125,23 @@ function AboutSection() {
 }
 
 function ResumeSection() {
+  const primary = resumeDownloads[1];
+  const renderResume = ({ title, filename, className, description }: (typeof resumeDownloads)[number]) => (
+    <article key={filename} className={`role-option ${className}`}>
+      <h3>{title}</h3>
+      <p>{description}</p><span className="resume-document-meta">2 pages · PDF · December 2026</span>
+      <a className="role-option-action" href={asset(filename)} target="_blank" rel="noopener noreferrer"
+         aria-label={`View the ${title} resume PDF in a new tab`}>View Resume PDF <ArrowIcon /></a>
+    </article>
+  );
   return (
     <section className="role-chooser" id="explore" tabIndex={-1} aria-labelledby="role-chooser-title">
-      <div className="role-chooser-intro" data-reveal>
-        <h2 id="role-chooser-title">Resumes by role</h2>
-      </div>
-
-      <div className="role-chooser-grid">
-        {resumeDownloads.map(({ title, filename, className, description }) => (
-          <article key={filename} className={`role-option ${className}`} data-reveal>
-            <h3>{title}</h3>
-            <p>{description}</p><span className="resume-document-meta">2 pages · PDF · December 2026</span>
-            <a className="role-option-action" href={asset(filename)} target="_blank" rel="noopener noreferrer"
-               aria-label={`View the ${title} resume PDF in a new tab`}>
-              View Resume PDF <ArrowIcon />
-            </a>
-          </article>
-        ))}
-      </div>
+      <div className="role-chooser-intro"><h2 id="role-chooser-title">Resume</h2></div>
+      <div className="role-chooser-grid primary-resume-grid">{renderResume(primary)}</div>
+      <details className="secondary-resources">
+        <summary>Additional resume versions</summary>
+        <div className="role-chooser-grid">{resumeDownloads.filter(item => item.filename !== primary.filename).map(renderResume)}</div>
+      </details>
     </section>
   );
 }
@@ -163,17 +160,18 @@ function ProjectScene({ project }: { project: ProjectItem }) {
         <div className="project-title-block">
           <h3>{project.name}</h3>
           <p className="project-value">{projectValue[project.id]}</p>
-          <div className="project-stack">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
-          <div className="project-metrics">{project.metrics.map((metric) => <span key={metric}>{metric}</span>)}</div>
+          <p className="project-status">Independent engineering · PARTIAL release assessment</p>
           <div className="project-quick-links">
             <a href={project.caseStudy} target="_blank" rel="noopener noreferrer">Verification report <ArrowIcon /></a>
             <a href={project.repository} target="_blank" rel="noopener noreferrer">Repository <ArrowIcon /></a>
           </div>
         </div>
-        <ArchitectureExplorer project={project} />
       </div>
       <details className="project-details">
         <summary>Technical strategy, architecture &amp; verification evidence</summary>
+        <ArchitectureExplorer project={project} />
+        <div className="project-stack">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
+        <div className="project-metrics">{project.metrics.map((metric) => <span key={metric}>{metric}</span>)}</div>
         <div className="project-detail-grid">
           <section className="proof-panel proof-career">
             <h4>Engineering decisions and measured results</h4><p>{project.solution}</p>
@@ -202,15 +200,20 @@ function WorkSection() {
   return (
     <section className="work-section" id="work" tabIndex={-1}>
       <div className="section-intro light" data-reveal>
-        <h2>Independent security engineering</h2>
-        <p>I built tools for reviewing AI agent actions, cloud permissions, model files, and security alerts. Each project includes an architecture walkthrough and a report on what I verified.</p>
-        <p className="work-proof"><strong>1,755 tests passed</strong> across four reviewed project versions. All four release assessments remain partial. <a href="https://github.com/poojakira/Pooja_Kiran_Portfolio_Website/blob/main/docs/ENGINEERING_EVIDENCE.md" target="_blank" rel="noopener noreferrer">See what the tests covered</a>.</p>
+        <h2>Selected security engineering projects</h2>
+        <p>Independent projects focused on AI agent authorization, cloud identity and model supply chain security. Expand each case study to review architecture, tests and limitations.</p>
+
       </div>
       <div className="project-list">
-        {resume.projects.map((project) => (
+        {resume.projects.filter(project => project.id !== "automotive").map((project) => (
           <ProjectScene project={project} key={project.id} />
         ))}
       </div>
+      <details className="secondary-resources" id="additional-projects">
+        <summary>Additional engineering work and verification evidence</summary>
+        <p className="work-proof"><strong>1,755 tests passed</strong> across four November 18, 2026 reviewed candidates; all four release assessments remain partial. <a href="https://github.com/poojakira/Pooja_Kiran_Portfolio_Website/blob/main/docs/ENGINEERING_EVIDENCE.md" target="_blank" rel="noopener noreferrer">Review the evidence register</a>.</p>
+        {resume.projects.filter(project => project.id === "automotive").map(project => <ProjectScene project={project} key={project.id} />)}
+      </details>
     </section>
   );
 }
@@ -356,7 +359,6 @@ function EducationSection() {
             <h3>{item.school}</h3>
             <p>{item.degree}</p>
             <span>{item.location}</span>
-            <strong>{item.score}</strong>
           </article>
         ))}
       </div>
@@ -408,7 +410,7 @@ function ResearchSection() {
         <aside className="academic-credentials" data-reveal>
           <span className="panel-label">Sponsored undergraduate research</span>
           <h3>KSCST 46th Series · 2023</h3>
-          <p>Contributed adaptive learning software to KSCST-funded project 46S_BE_5506 and coordinated research documentation within a three-student team.</p>
+          <p>Contributed adaptive learning software to Karnataka State Council for Science and Technology (KSCST) funded project 46S_BE_5506 and coordinated research documentation under Dr. Jayahar Sivasubramanian.</p>
           <a href={resume.links.orcid} target="_blank" rel="noopener noreferrer">Research record on ORCID ↗</a>
         </aside>
         <article className="academic-card"><span className="panel-label">IOSR-JCE · 2023 · Co-author</span><h3>Smart Charge Pro</h3><p>Research on electric vehicle charging infrastructure.</p><a href={resume.links.orcid} target="_blank" rel="noopener noreferrer">Research profile on ORCID ↗</a></article>
@@ -423,12 +425,12 @@ function ContactSection() {
       <div className="contact-copy recruiter-contact" data-reveal>
         <h2>Contact Pooja</h2>
         <p>
-          I&apos;m seeking U.S. roles in technical or engineering program management, security program management, and research program management. I&apos;m interested in AI governance and engineering delivery, and open to relocating for on-site or hybrid work.
+          I&apos;m seeking full-time Technical Program Management opportunities in software, security and AI. Based in Arizona, I&apos;m open to nationwide relocation for on-site or hybrid work.
         </p>
       </div>
       <div className="contact-actions" data-reveal>
         <a className="button button-dark" href={`mailto:${resume.email}`}>Email Pooja <ArrowIcon /></a>
-        <a className="button button-light" href="#explore">View Resumes</a>
+        <a className="button button-light" href="#explore">View Resume</a>
         <a href={resume.links.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a href={resume.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         <a href={resume.links.orcid} target="_blank" rel="noopener noreferrer">ORCID ↗</a>
@@ -449,14 +451,14 @@ export default function Portfolio() {
       <Header />
       <main id="main" tabIndex={-1}>
         <Hero />
-        <DeliveryCase />
         <AboutSection />
+        <SkillsSection />
         <ExperienceSection />
+        <DeliveryCase />
         <WorkSection />
         <div className="technical-deep-dives"><details><summary>Explore two detailed technical case studies and my decision framework</summary><InvestigationCaseStudy /><SecurityReviewCaseStudy /><DecisionPath /></details></div>
-        <ResearchSection />
-        <SkillsSection />
         <EducationSection />
+        <ResearchSection />
         <AcademicParticipationSection />
         <ResumeSection />
         <ContactSection />
