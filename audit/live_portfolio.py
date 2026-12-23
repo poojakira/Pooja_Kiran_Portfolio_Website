@@ -52,8 +52,11 @@ with sync_playwright() as pw:
         require("Technical Program Manager" in heading, f"{width}: stale headline")
         require(page.get_by_role("heading", level=1).count()==1, f"{width}: duplicate H1")
         require(page.locator(".hero-proof-strip").get_by_text(">92%", exact=True).count()==1, f"{width}: delivery outcome missing")
-        require(page.locator(".hero-proof-strip").get_by_text("3 squads", exact=True).count()==1, f"{width}: delivery scope missing")
-        require(page.locator("#work .work-proof").get_by_text("1,755 tests passed", exact=True).count()==1, f"{width}: engineering result missing")
+        require(page.locator(".hero-proof-strip").get_by_text("30%", exact=True).count()==1, f"{width}: defect outcome missing")
+        require(page.locator(".hero-proof-strip").get_by_text("3 squads", exact=True).count()==0, f"{width}: retired scope visible")
+        require(page.locator("#work .work-proof").get_by_text("1,755 tests passed", exact=True).count()==1, f"{width}: engineering evidence missing")
+        require(page.locator(".experience-row").count()==4, f"{width}: experience selection drift")
+        require(page.locator("#education").get_by_text("GPA:", exact=False).count()==0, f"{width}: grade visible")
         require(page.locator(".hero-proof-strip").count()==1, f"{width}: duplicate metric strip")
         require(page.locator(".leadership-highlights-grid").count()==0, f"{width}: duplicate leadership grid")
         if width <= 920:
@@ -79,13 +82,13 @@ with sync_playwright() as pw:
         )
         for target in set(anchors):
             require(page.locator(target).count()==1, f"{width}: missing or duplicate {target}")
-        primary_resume = page.get_by_role("link", name="View TPM resume", exact=True)
+        primary_resume = page.get_by_role("link", name="View primary resume", exact=True)
         require(primary_resume.is_visible() and
-                urljoin(BASE, primary_resume.get_attribute("href") or "") == urljoin(BASE, "Pooja_Kiran_TPM_Resume.pdf"),
+                urljoin(BASE, primary_resume.get_attribute("href") or "") == urljoin(BASE, "Pooja_Kiran_Security_TPM_Resume.pdf"),
                 f"{width}: direct TPM resume link failed")
         page.get_by_role("link", name="Delivery case study", exact=True).click()
         require(page.evaluate("location.hash")=="#delivery", f"{width}: delivery case navigation failed")
-        page.get_by_role("link", name="Resumes by role", exact=True).click()
+        page.locator(".hero-role-links").get_by_role("link", name="Resume", exact=True).click()
         page.locator("#explore").scroll_into_view_if_needed()
         require(page.locator("#explore").is_visible(), f"{width}: resume navigation failed")
         page.screenshot(path=str(OUT/f"resumes-{width}.png"), animations="disabled")
@@ -95,6 +98,9 @@ with sync_playwright() as pw:
             if locator.count()==1:
                 locator.scroll_into_view_if_needed()
         require(page.locator(".leadership-project .poster-object").count()==0, f"{width}: legacy poster still visible")
+        page.locator("#additional-projects > summary").click()
+        for disclosure in page.locator(".project-details > summary").all():
+            disclosure.click()
         explorers = page.locator(".architecture-explorer")
         require(explorers.count()==4, f"{width}: architecture explorer count")
         for explorer in explorers.all():
@@ -115,9 +121,9 @@ with sync_playwright() as pw:
             require(explorer.get_by_role("button", name="Previous").is_disabled(), f"{width}: initial state failed")
         page.locator(".architecture-explorer").first.screenshot(path=str(OUT/f"architecture-{width}.png"), animations="disabled")
         for disclosure in page.locator(".project-details summary").all():
-            disclosure.click()
             require(disclosure.evaluate("(e) => e.parentElement.open"), f"{width}: project details failed to expand")
             disclosure.click()
+            require(not disclosure.evaluate("(e) => e.parentElement.open"), f"{width}: project details failed to close")
         page.locator("main img").evaluate_all("(imgs) => imgs.forEach(i => i.loading = 'eager')")
         page.wait_for_function("Array.from(document.querySelectorAll('main img')).every(i=>i.complete && i.naturalWidth>0)")
         page.evaluate("window.scrollTo(0,0)")
