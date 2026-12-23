@@ -24,17 +24,19 @@ for pattern in (
         raise SystemExit("Excluded or unsupported active claim: " + pattern)
 
 for phrase in (
-    "5+ years of combined",
-    "3+ years of full-time",
+    "January 2021 to July 2024",
+    "one year in a formal Technical Program Manager role",
     "Private Company (Confidential Employer)",
     "Student Worker III – IT Grader",
     "M.S., Information Technology",
     "Cloud Architecting",
     "Cloud Security Foundations",
-    "1,755",
     ">92%",
     "30%",
     "owner-reported",
+    "12+",
+    "Additional role-specific resumes",
+    "All four release assessments remain partial",
     "absent legacy TestRulesModule",
     "hosted regression passed Dec 1",
     "hosted Colab execution remains unverified",
@@ -45,6 +47,9 @@ for phrase in (
 ):
     if phrase not in active:
         raise SystemExit("Missing current portfolio context: " + phrase)
+
+if re.search(r"\b(?:3|three)\s+(?:cross-functional\s+)?squads\b", active, re.IGNORECASE):
+    raise SystemExit("Obsolete squad count in active presentation")
 
 if ui.count("leadershipMetrics.map(") != 1:
     raise SystemExit("Leadership metrics must be rendered exactly once")
