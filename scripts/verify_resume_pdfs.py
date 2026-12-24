@@ -56,6 +56,13 @@ def main() -> None:
                 raise SystemExit(f"Missing {phrase}: {name}")
         if re.search(r"Information Technology\s*\(Security\)", body):
             raise SystemExit(f"Incorrect degree title: {name}")
+        if re.search(
+            r"\b(?:3|three)\s+(?:distributed\s+)?(?:cross-functional\s+)?"
+            r"(?:engineering\s+)?squads?\b",
+            body,
+            re.IGNORECASE,
+        ):
+            raise SystemExit(f"Unsupported squad count in approved PDF: {name}")
         if re.search(r"Honeywell|AEROSEC|Project MAX", body, re.IGNORECASE):
             raise SystemExit(f"Excluded experience: {name}")
         urls = subprocess.check_output(["pdfinfo", "-url", str(pdf)], text=True)
