@@ -6,7 +6,7 @@ import { resume } from "@/data/resume";
 const siteUrl = "https://poojakira.github.io/Pooja_Kiran_Portfolio_Website";
 const socialImage = `${siteUrl}/pooja-portrait.webp`;
 const title = `Pooja Kiran | ${resume.headline}`;
-const description = "Technical Program Manager with a software engineering background, focused on security and AI, technical risk management, release readiness and threat modeling.";
+const description = "Technical Program Manager with a software engineering background, coordinating software and API delivery across engineering, QA and design. Explore delivery outcomes, experience and the TPM resume.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${siteUrl}/`),

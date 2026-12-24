@@ -60,8 +60,8 @@ function Hero() {
     <section className="hero hero-reference leadership-hero" id="home" tabIndex={-1}>
       <div className="hero-copy-reference">
         <p className="hero-overline">POOJA KIRAN · TEMPE, ARIZONA</p>
-        <h1 className="hero-dual-heading">{resume.headline}</h1>
-        <p className="hero-role-line">Technical Risk Management · Release Readiness · Threat Modeling</p>
+        <h1 className="hero-dual-heading">Technical Program Manager</h1>
+        <p className="hero-role-line">Software Delivery · Cross-Functional Engineering · API Security</p>
         <p className="hero-reference-subtitle">Software engineering background with 3+ years of full-time industry experience in software development and technical program delivery. My independent work focuses on AI security and technical assurance.</p>
         <div className="hero-reference-actions">
           <a className="hero-primary" href={tpmResumeUrl} target="_blank" rel="noopener noreferrer">View primary resume <ArrowIcon /></a>

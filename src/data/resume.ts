@@ -34,8 +34,8 @@ export type ProjectItem = {
 
 export const resume = {
   name: "Pooja Kiran",
-  headline: "Technical Program Manager, Security & AI",
-  positioning: "Technical program manager with a software engineering background, focused on technical risk management, release readiness and threat modeling.",
+  headline: "Technical Program Manager | Software Delivery, Cross-Functional Engineering & API Security",
+  positioning: "Technical program manager with a software engineering background, coordinating software and API releases, managing dependencies and improving release readiness across engineering and QA.",
   about: {
     title: "About",
     paragraphs: [
