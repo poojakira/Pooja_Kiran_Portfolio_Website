@@ -62,7 +62,7 @@ function Hero() {
         <p className="hero-overline">POOJA KIRAN · TEMPE, ARIZONA</p>
         <h1 className="hero-dual-heading">Technical Program Manager</h1>
         <p className="hero-role-line">Software Delivery · Cross-Functional Engineering · API Security</p>
-        <p className="hero-reference-subtitle">Software engineering background with 3+ years of full-time industry experience in software development and technical program delivery. My independent work focuses on AI security and technical assurance.</p>
+        <p className="hero-reference-subtitle">3+ years of full-time industry experience across technical program delivery and software engineering. My approach prioritizes scope, schedule, resource planning, stakeholder alignment and release readiness, supported by cost estimation experience from an academic externship.</p>
         <div className="hero-reference-actions">
           <a className="hero-primary" href={tpmResumeUrl} target="_blank" rel="noopener noreferrer">View primary resume <ArrowIcon /></a>
           <a className="hero-secondary" href={`mailto:${resume.email}`}>Email Pooja</a>
@@ -73,7 +73,7 @@ function Hero() {
         </div>
         <div className="hero-proof-strip" id="impact" aria-label="Professional delivery scope and outcomes">
           {leadershipMetrics.map((metric) => <div key={metric.label}><strong>{metric.value}</strong><span>{metric.label}</span></div>)}
-          <small>Scope and outcomes from my TPM role at a confidential employer. Outcomes are self-reported.</small>
+          <small>Schedule and quality outcomes from my TPM role at a confidential employer (self-reported). Cost planning evidence from a separate academic externship is documented below.</small>
         </div>
       </div>
       <figure className="hero-photo-reference">
@@ -89,8 +89,8 @@ function DeliveryCase() {
   return (
     <section className="delivery-case" id="delivery" tabIndex={-1} aria-labelledby="delivery-case-heading">
       <div className="delivery-case-heading">
-        <p className="eyebrow">Professional case study</p>
-        <h2 id="delivery-case-heading">Software delivery and release risk</h2>
+        <p className="eyebrow">Program management evidence</p>
+        <h2 id="delivery-case-heading">Scope, cost and schedule</h2>
       </div>
       <div className="delivery-case-layout">
         <dl className="delivery-case-facts">
@@ -100,11 +100,13 @@ function DeliveryCase() {
           <div><dt>Stakeholders</dt><dd>Client teams in the U.S. and India</dd></div>
         </dl>
         <div className="delivery-case-copy">
-          <h3>Plan the work across teams</h3>
-          <p>I turned roadmaps into sprint commitments and resource plans. I tracked dependencies across engineering, QA, and design, and used weekly reports on delivery pace, capacity, and risk to align client teams on phased releases.</p>
-          <h3>Build release checks into the plan</h3>
+          <h3>Scope and resource planning | Full-time TPM</h3>
+          <p>I turned requirements and roadmaps into sprint commitments and resource plans. I tracked dependencies across engineering, QA, and design, and used weekly reports on delivery pace, capacity, and risk to align client teams on phased releases.</p>
+          <h3>Schedule and delivery governance | Full-time TPM</h3>
           <p>I added API security reviews, threat modeling, and automated release checks. I also used root-cause analysis to follow up on defects. During this period, over 92% of milestones were delivered on time and the post-release defect escape rate fell by 30%.</p>
           <p className="delivery-case-note">Professional outcomes are self-reported. Employer name is confidential.</p>
+          <h3>Scope, cost and schedule trade-offs | Separate academic externship</h3>
+          <p>As Business &amp; Compliance Lead in the Honeywell Aerospace × ASU Technology Innovation Lab externship (Aug–Dec 2025), I developed a $120,000 proposed implementation plan for the first year and a phased 12-month roadmap. I evaluated four enterprise platforms against security and compliance requirements and presented costs, platform alternatives and implementation risks in three evaluator presentations. This was a proposed plan, not an approved budget or actual expenditure.</p>
         </div>
       </div>
     </section>
