@@ -59,6 +59,8 @@ with sync_playwright() as pw:
         require(page.locator(".experience-row").count()==5, f"{width}: experience selection drift")
         require(page.locator("#experience").get_by_text("Honeywell Aerospace × Arizona State University", exact=True).count()==1, f"{width}: externship missing")
         require(page.locator("#delivery").get_by_text("not an approved budget or actual expenditure", exact=False).is_visible(), f"{width}: cost boundary missing")
+        require(page.locator("#experience").get_by_text("12-month implementation roadmap", exact=False).count()==1, f"{width}: roadmap missing")
+        require(page.locator("#experience").get_by_text("Scope management:", exact=True).count()==2, f"{width}: scope evidence missing")
         require(page.locator("#education").get_by_text("GPA:", exact=False).count()==0, f"{width}: grade visible")
         require(page.locator(".hero-proof-strip").count()==1, f"{width}: duplicate metric strip")
         require(page.locator(".leadership-highlights-grid").count()==0, f"{width}: duplicate leadership grid")
