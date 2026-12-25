@@ -35,11 +35,11 @@ export type ProjectItem = {
 export const resume = {
   name: "Pooja Kiran",
   headline: "Technical Program Manager | Software Delivery, Cross-Functional Engineering & API Security",
-  positioning: "Technical program manager with a software engineering background, coordinating software and API releases, managing dependencies and improving release readiness across engineering and QA.",
+  positioning: "Technical program manager with a software engineering background, coordinating program scope, schedules, dependencies, resource planning and release readiness across engineering and QA.",
   about: {
     title: "About",
     paragraphs: [
-      "I started by writing Python, SQL, and REST API code while coordinating client releases. As a Technical Program Manager, I took on cross-team planning, release risk, and communication with client stakeholders.",
+      "I started by writing Python, SQL, and REST API code while coordinating client releases. As a Technical Program Manager, I took on scope definition, cross-team scheduling, resource planning, release risk, and communication with client stakeholders. During my ASU Technology Innovation Lab externship, I also developed a proposed implementation plan and evaluated cost and technical trade-offs.",
       "I have 5+ years of combined experience in software engineering, program delivery, and applied research, including 3+ years of full-time professional work and one year in a formal Technical Program Manager role.",
       "My independent engineering work focuses on AI agent authorization, cloud identity and model supply chain security. I use threat modeling and reproducible testing to evaluate security controls."
     ]
@@ -55,7 +55,7 @@ export const resume = {
     portfolio: "https://poojakira.github.io/Pooja_Kiran_Portfolio_Website"
   },
   skillGroups: [
-    { label: "Program management", items: ["Technical Program Management", "Requirements Analysis", "Roadmap Planning", "Stakeholder Management", "Dependency Management"] },
+    { label: "Program management", items: ["Technical Program Management", "Scope Management", "Cost Estimation", "Resource Planning", "Schedule Management", "Requirements Analysis", "Roadmap Planning", "Stakeholder Management", "Dependency Management"] },
     { label: "Security and delivery", items: ["Technical Risk Management", "Release Readiness", "Threat Modeling", "Application Security", "Quality Assurance"] }
   ],
   experience: [
@@ -81,6 +81,18 @@ export const resume = {
       "Coordinated software development from requirements gathering and sprint planning through user acceptance testing and release.",
       "Tracked engineering dependencies, triaged QA issues and maintained API validation checklists to improve handoffs.",
       "Developed backend software components using Python, SQL and REST APIs while coordinating technical requirements with engineering and client stakeholders."
+    ]
+  },
+  {
+    "role": "Business & Compliance Lead",
+    "dates": "Aug 2025 – Dec 2025",
+    "organization": "Honeywell Aerospace × Arizona State University",
+    "detail": "Technology Innovation Lab externship · proposed implementation, not an approved or managed budget",
+    "location": "Tempe, AZ",
+    "bullets": [
+      "Developed a $120,000 proposed implementation plan, evaluating business, technical and compliance trade-offs.",
+      "Evaluated four enterprise platforms and defined API authorization, encryption, audit logging and vendor-risk requirements.",
+      "Presented the proposed implementation and trade-offs across three evaluator presentations."
     ]
   },
   {
