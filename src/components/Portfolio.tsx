@@ -89,8 +89,8 @@ function DeliveryCase() {
   return (
     <section className="delivery-case" id="delivery" tabIndex={-1} aria-labelledby="delivery-case-heading">
       <div className="delivery-case-heading">
-        <p className="eyebrow">Professional case study</p>
-        <h2 id="delivery-case-heading">Software delivery and release risk</h2>
+        <p className="eyebrow">Program management evidence</p>
+        <h2 id="delivery-case-heading">Scope, cost and schedule</h2>
       </div>
       <div className="delivery-case-layout">
         <dl className="delivery-case-facts">
@@ -100,13 +100,13 @@ function DeliveryCase() {
           <div><dt>Stakeholders</dt><dd>Client teams in the U.S. and India</dd></div>
         </dl>
         <div className="delivery-case-copy">
-          <h3>Plan the work across teams</h3>
-          <p>I turned roadmaps into sprint commitments and resource plans. I tracked dependencies across engineering, QA, and design, and used weekly reports on delivery pace, capacity, and risk to align client teams on phased releases.</p>
-          <h3>Build release checks into the plan</h3>
+          <h3>Scope and resource planning | Full-time TPM</h3>
+          <p>I turned requirements and roadmaps into sprint commitments and resource plans. I tracked dependencies across engineering, QA, and design, and used weekly reports on delivery pace, capacity, and risk to align client teams on phased releases.</p>
+          <h3>Schedule and delivery governance | Full-time TPM</h3>
           <p>I added API security reviews, threat modeling, and automated release checks. I also used root-cause analysis to follow up on defects. During this period, over 92% of milestones were delivered on time and the post-release defect escape rate fell by 30%.</p>
           <p className="delivery-case-note">Professional outcomes are self-reported. Employer name is confidential.</p>
-          <h3>Cost planning: separate academic externship</h3>
-          <p>As Business &amp; Compliance Lead in the Honeywell Aerospace × ASU Technology Innovation Lab externship (Aug–Dec 2025), I developed a $120,000 proposed implementation plan, evaluated four enterprise platforms and presented business, technical and compliance trade-offs. This was a proposed plan, not an approved budget or actual expenditure.</p>
+          <h3>Scope, cost and schedule trade-offs | Separate academic externship</h3>
+          <p>As Business &amp; Compliance Lead in the Honeywell Aerospace × ASU Technology Innovation Lab externship (Aug–Dec 2025), I developed a $120,000 proposed implementation plan for the first year and a phased 12-month roadmap. I evaluated four enterprise platforms against security and compliance requirements and presented costs, platform alternatives and implementation risks in three evaluator presentations. This was a proposed plan, not an approved budget or actual expenditure.</p>
         </div>
       </div>
     </section>
