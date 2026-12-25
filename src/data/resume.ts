@@ -66,9 +66,10 @@ export const resume = {
     "detail": "Full-time professional experience · delivery metrics are owner-reported",
     "location": "India (remote)",
     "bullets": [
-      "**Achieved over 92% on-time milestone delivery** through roadmap planning, resource allocation, dependency management and phased release schedules.",
-      "**Reduced post-release defect escapes by 30%** through API security reviews, threat modeling, CI/CD release gates and root-cause analysis.",
-      "Managed technical requirements, stakeholder priorities, delivery risks and release readiness across U.S. and India teams."
+      "**Scope management:** Managed technical requirements, deliverables, backlog priorities and dependencies across U.S. and India client and engineering teams.",
+      "**Resource planning:** Coordinated engineering, QA and design resource allocation and monitored capacity through weekly delivery and risk reporting.",
+      "**Schedule management:** Achieved over 92% on-time milestone delivery through roadmap planning, sprint commitments, dependency tracking and phased releases.",
+      "**Delivery governance:** Reduced post-release defect escapes by 30% through release readiness reviews, API security checks, CI/CD release gates and root-cause analysis."
     ]
   },
   {
@@ -90,9 +91,10 @@ export const resume = {
     "detail": "Technology Innovation Lab externship · proposed implementation, not an approved or managed budget",
     "location": "Tempe, AZ",
     "bullets": [
-      "Developed a $120,000 proposed implementation plan, evaluating business, technical and compliance trade-offs.",
-      "Evaluated four enterprise platforms and defined API authorization, encryption, audit logging and vendor-risk requirements.",
-      "Presented the proposed implementation and trade-offs across three evaluator presentations."
+      "**Scope management:** Defined proposed API authorization, encryption, audit logging and vendor-risk requirements for the AEROSEC project.",
+      "**Cost estimation:** Developed a $120,000 proposed implementation plan for the first year; evaluated four enterprise platforms against technical and compliance requirements.",
+      "**Schedule planning:** Developed a phased 12-month implementation roadmap aligned with proposed costs and requirements.",
+      "**Trade-off analysis:** Presented platform alternatives, proposed costs and implementation risks in three evaluator presentations."
     ]
   },
   {
