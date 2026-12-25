@@ -73,7 +73,11 @@ if (
     or "AEROSEC" not in " ".join(externship["bullets"])
     or active.count("AEROSEC") != 1
     or "12-month roadmap" not in ui
-    or any("$120,000" in " ".join(item["bullets"]) for item in experience if item is not externship)
+    or any(
+        "$120,000" in " ".join(item["bullets"])
+        for item in experience
+        if item is not externship
+    )
 ):
     raise SystemExit("Externship cost claim or provenance boundary drift")
 if ui.count("leadershipMetrics.map(") != 1:
