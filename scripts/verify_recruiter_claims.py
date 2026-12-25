@@ -16,9 +16,9 @@ projects = json.JSONDecoder().raw_decode(data.split("projects: ", 1)[1])[0]
 resumes = json.loads((ROOT / "resume/public-resumes.json").read_text())
 
 for pattern in (
-    r"Honeywell|AEROSEC|Project MAX|Technical Project Assistant \| MAX",
+    r"AEROSEC|Project MAX|Technical Project Assistant \| MAX",
     r"Information Technology\s*\(Security\)",
-    r"96\.15|40% reduction|60% detection|100% secure|\$120,000|\$120K",
+    r"96\.15|40% reduction|60% detection|100% secure|\$120K",
 ):
     if re.search(pattern, active, re.IGNORECASE):
         raise SystemExit("Excluded or unsupported active claim: " + pattern)
@@ -54,8 +54,21 @@ if (
 if any(phrase in ui for phrase in ("3 squads", "item.score")):
     raise SystemExit("Retired recruiter-facing content")
 experience = json.JSONDecoder().raw_decode(data.split("experience: ", 1)[1])[0]
-if len(experience) != 4:
-    raise SystemExit("Expected four selected experience entries")
+if len(experience) != 5:
+    raise SystemExit("Expected five selected experience entries")
+externships = [item for item in experience if item["role"] == "Business & Compliance Lead"]
+if len(externships) != 1:
+    raise SystemExit("Expected one explicitly identified externship")
+externship = externships[0]
+if (
+    externship["organization"] != "Honeywell Aerospace × Arizona State University"
+    or externship["dates"] != "Aug 2025 – Dec 2025"
+    or "not an approved or managed budget" not in externship["detail"]
+    or "$120,000 proposed implementation plan" not in " ".join(externship["bullets"])
+    or "not an approved budget or actual expenditure" not in ui
+    or active.count("$120,000") != 2
+):
+    raise SystemExit("Externship cost claim or provenance boundary drift")
 if ui.count("leadershipMetrics.map(") != 1:
     raise SystemExit("Leadership metrics must be rendered exactly once")
 
