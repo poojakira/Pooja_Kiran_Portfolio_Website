@@ -56,7 +56,9 @@ if any(phrase in ui for phrase in ("3 squads", "item.score")):
 experience = json.JSONDecoder().raw_decode(data.split("experience: ", 1)[1])[0]
 if len(experience) != 5:
     raise SystemExit("Expected five selected experience entries")
-externships = [item for item in experience if item["role"] == "Business & Compliance Lead"]
+externships = [
+    item for item in experience if item["role"] == "Business & Compliance Lead"
+]
 if len(externships) != 1:
     raise SystemExit("Expected one explicitly identified externship")
 externship = externships[0]
