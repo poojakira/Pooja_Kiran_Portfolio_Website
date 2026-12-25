@@ -16,7 +16,7 @@ projects = json.JSONDecoder().raw_decode(data.split("projects: ", 1)[1])[0]
 resumes = json.loads((ROOT / "resume/public-resumes.json").read_text())
 
 for pattern in (
-    r"AEROSEC|Project MAX|Technical Project Assistant \| MAX",
+    r"Project MAX|Technical Project Assistant \| MAX",
     r"Information Technology\s*\(Security\)",
     r"96\.15|40% reduction|60% detection|100% secure|\$120K",
 ):
@@ -69,6 +69,11 @@ if (
     or "$120,000 proposed implementation plan" not in " ".join(externship["bullets"])
     or "not an approved budget or actual expenditure" not in ui
     or active.count("$120,000") != 2
+    or "12-month implementation roadmap" not in " ".join(externship["bullets"])
+    or "AEROSEC" not in " ".join(externship["bullets"])
+    or active.count("AEROSEC") != 1
+    or "12-month roadmap" not in ui
+    or any("$120,000" in " ".join(item["bullets"]) for item in experience if item is not externship)
 ):
     raise SystemExit("Externship cost claim or provenance boundary drift")
 if ui.count("leadershipMetrics.map(") != 1:
