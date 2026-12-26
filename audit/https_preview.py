@@ -9,7 +9,8 @@ import ssl
 
 if __name__ == "__main__":
     temp = Path(os.environ["RUNNER_TEMP"])
-    tls = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+    tls = ssl.create_default_context(ssl.Purpose.CLIENT_AUTH)
+    tls.minimum_version = ssl.TLSVersion.TLSv1_2
     tls.load_cert_chain(temp / "preview.crt", temp / "key.pem")
     handler = partial(SimpleHTTPRequestHandler, directory=str(temp / "portfolio-preview"))
     with ThreadingHTTPServer(("127.0.0.1", 8766), handler) as server:
