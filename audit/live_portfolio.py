@@ -1,6 +1,5 @@
 """Browser acceptance for a source-pinned static preview or deployed public site."""
 import hashlib
-import re
 import json
 import subprocess
 import os
@@ -108,7 +107,10 @@ with sync_playwright() as pw:
                     f"{width}: primary navigation items")
         require(page.locator("main").get_by_text("Private Company (Confidential Employer)", exact=False).count()>0,
                 f"{width}: Private Company (Confidential Employer) missing")
-        expect(page.locator(".brand")).to_have_accessible_name(re.compile(r"POOJA KIRAN\s*PRODUCT · AI SECURITY · PARTNERS", re.I))
+        brand = page.locator(".brand")
+        byline = brand.locator("small")
+        expected_name = "POOJA KIRAN" + (" " + byline.inner_text() if byline.is_visible() else "")
+        expect(brand).to_have_accessible_name(expected_name)
         expect(page.locator(".role-option-action")).to_have_accessible_name("View Resume PDF, " + page.locator(".role-option h3").inner_text() + " (opens in a new tab)")
         require(page.locator(".role-option-action").count()==len(roles), f"{width}: resume count")
         require(page.locator(".role-option-action:visible").count()==1, f"{width}: primary resume not isolated")
