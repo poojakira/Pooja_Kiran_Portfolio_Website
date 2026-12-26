@@ -26,6 +26,7 @@ def fail(message: str) -> None:
 
 
 for pattern in (
+    r"main is unchanged|decide what ships first|I own final approval",
     r"Project MAX|Technical Project Assistant \| MAX",
     r"Information Technology\s*\(Security\)",
     r"\bM\.S\.,?\s+(?:in\s+)?Information Technology",
@@ -106,8 +107,8 @@ if len(outcomes) != 6 or outcomes.count("Partner-verified") != 1:
 if "Engineering verification" in outcomes:
     fail("Test counts must not be presented as professional outcomes")
 case_ids = re.findall(r'^    id: "(\w+)",$', data, re.MULTILINE)
-if case_ids[:4] != ["partner", "discovery", "governance", "delivery"]:
-    fail("Expected the four approved case studies in order")
+if case_ids[:5] != ["partner", "delivery", "gateway", "discovery", "governance"]:
+    fail("Check the five featured case studies and order")
 
 if len(projects) != 4 or len(evidence["projects"]) != 4:
     fail("Expected four source-scoped project records")
@@ -132,8 +133,8 @@ if "BLOCKED" not in projects[2]["limitations"]:
 if sum(pin["passed"] for pin in evidence["projects"]) != 1755:
     fail("Aggregate reviewed-candidate count drift")
 
-if [r["role"] for r in resumes] != ["primary", "secondary"]:
-    fail("Expected one primary and one secondary approved resume")
+if [r["role"] for r in resumes] != ["primary"]:
+    fail("Expected only the approved primary resume")
 if resumes[0]["title"] != HEADLINE:
     fail("Primary resume headline differs from site identity")
 if "resumeDownloads[0].filename" not in ui:

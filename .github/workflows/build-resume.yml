@@ -1,5 +1,9 @@
 name: Verify Portfolio Resume PDFs
 on:
+  workflow_call:
+    secrets:
+      CONFIDENTIAL_TERMS:
+        required: false
   pull_request:
     branches: [main]
   push:

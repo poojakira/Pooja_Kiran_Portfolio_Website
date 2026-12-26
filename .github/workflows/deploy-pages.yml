@@ -13,7 +13,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  hygiene:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/security-hygiene.yml
+  resume:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/build-resume.yml
+    secrets:
+      CONFIDENTIAL_TERMS: ${{ secrets.CONFIDENTIAL_TERMS }}
+  docs:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/production-policy.yml
+  posters:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/poster-source-sync.yml
   build:
+    needs: [hygiene, resume, docs, posters]
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -27,6 +42,12 @@ jobs:
           node-version: 22
       - name: Install
         run: npm ci
+      - name: Check dependency advisories
+        run: npm audit --audit-level=moderate
+      - name: Verify recruiter claims on the deployment commit
+        env:
+          CONFIDENTIAL_TERMS: ${{ secrets.CONFIDENTIAL_TERMS }}
+        run: python3 scripts/verify_recruiter_claims.py
       - name: Type-check
         run: npm run typecheck
       - name: Build static site
@@ -34,6 +55,16 @@ jobs:
       - name: Record exact deployed source
         run: |
           python3 -c 'import json,os; from pathlib import Path; Path("out/build-provenance.json").write_text(json.dumps({"source_commit": os.environ["GITHUB_SHA"]}))'
+      - name: Check the exported resume set and exact bytes
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, json
+          manifest = json.loads(Path("resume/public-resumes.json").read_text())
+          actual = {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in Path("out").glob("*.pdf")}
+          if actual != {item["filename"]: item["sha256"] for item in manifest}:
+              raise SystemExit("Exported PDFs differ from the verified manifest")
+          PY
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
@@ -68,13 +99,16 @@ jobs:
       - name: Install browser and PDF verification tools
         run: |
           python -m pip install playwright==1.65.2
-          python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps chromium firefox webkit
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends poppler-utils
-      - name: Verify deployed version, four viewports and exact PDF bytes
+      - name: Verify deployed version, seven viewports and exact PDF bytes
         env:
           EXPECTED_SOURCE_COMMIT: ${{ github.sha }}
-        run: python audit/live_portfolio.py
+        run: |
+          for engine in chromium firefox webkit; do
+            PORTFOLIO_BROWSER="$engine" PORTFOLIO_EVIDENCE="audit/live-evidence/$engine" python audit/live_portfolio.py
+          done
       - name: Upload browser evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

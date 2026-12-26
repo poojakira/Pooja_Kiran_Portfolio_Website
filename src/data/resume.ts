@@ -20,7 +20,7 @@ export type Outcome = {
 };
 
 export type CaseStudy = {
-  id: "partner" | "discovery" | "governance" | "delivery";
+  id: "partner" | "discovery" | "governance" | "delivery" | "gateway";
   label: string;
   title: string;
   organization: string;
@@ -79,12 +79,59 @@ export const caseStudies: CaseStudy[] = [
       ["Results", "Attribution verified for three authenticated gateway identities. Resending the same test batch created no duplicate records. Setup verified for three persistent identities."],
       ["Onboarding notes", "Agree on fingerprint encoding with a shared test vector before sending live events. Keep the credential set fixed across restarts. Treat a rejected field as a schema mismatch to fix, not an error to suppress."],
       ["Limitations", "This verified test-event delivery and identity mapping only. The partner's detector was not evaluated because the environment lacked enough source diversity. Cerberus was not a paying customer, and this was not a production deployment."],
-      ["Lessons learned", "The salt-encoding mismatch surfaced only after events were flowing. A shared fingerprint test vector at the start of an integration would have caught it before the first test run."]
+      ["Lessons learned", "The salt-encoding mismatch surfaced only after events were flowing. A shared fingerprint test vector at the start of an integration would have caught it before the first test run."],
+      ["Next step", "Run an onboarding session with a second integrator. Record the time to a matching fingerprint and check whether the setup guide resolves an encoding mismatch without assistance."]
     ],
     evidence: [
       { label: "Fingerprint parity fix (PR #111)", href: gateway + "/pull/111" },
       { label: "Telemetry adapter source", href: gateway + "/blob/ab944059ec13bd78e49321407220131d6b237689/src/mcp_monitor/production/identity_telemetry.py" },
       { label: "External collaboration verification available upon request." }
+    ]
+  },
+  {
+    id: "delivery",
+    label: "Product execution and delivery",
+    title: "Shipping client web and API releases on schedule",
+    organization: "Private Company (Confidential Employer)",
+    role: "Technical Program Manager · Associate Technical Project Coordinator & Software Engineer",
+    dates: "Jan 2021 – Jul 2024",
+    summary: "Over three and a half years at one company, I moved from writing Python and SQL for client APIs to running delivery for client-facing web, cloud and API applications. As Technical Program Manager, I managed roadmap priorities, scope and release schedules with U.S. and India stakeholders across 12+ engineering, QA and design professionals. I report that over 92% of milestones shipped on time and post-release defects fell by 30%.",
+    evidenceStatus: "Candidate-reported. The employer is confidential and no internal records are published. Employment verification is available during an authorized background check.",
+    sections: [
+      ["Context", "A services company building web, cloud and API applications for clients. I worked there full-time from January 2021 to July 2024, first as Associate Technical Project Coordinator & Software Engineer, then as Technical Program Manager."],
+      ["Customer problem", "Clients wanted features added while releases were already planned. Engineering capacity was fixed, integrations had dependencies, and some requests carried security risk."],
+      ["My responsibility", "Requirements, backlog coordination, schedules, dependency tracking, user acceptance testing and release readiness. In the earlier role I also wrote backend code."],
+      ["Decisions", "When customer requests competed with planned work, I negotiated phased rollouts and recommended what to ship first using engineering capacity, integration dependencies and security risk. I recommended release order; I do not claim final approval authority over client priorities."],
+      ["Quality", "I added API security reviews, root-cause analysis and CI/CD release gates, and worked with QA and engineering on release readiness."],
+      ["Results", "Over 92% of milestones delivered on time and a 30% reduction in reported post-release defects during my time as Technical Program Manager. Both figures are self-reported. The baseline and calculation records are not available for publication."],
+      ["Limitations", "No client names, contract values or internal reports can be shared. These outcomes should be discussed and verified in interview, not taken as independently established."],
+      ["Retrospective recommendation", "For the next release I would compare deferring a request with splitting it into two milestones. I would ask engineering to estimate capacity and QA to identify release risks before recommending a date to the client."]
+    ],
+    evidence: [
+      { label: "Employer name and verification provided during an authorized background check." }
+    ]
+  },
+  {
+    id: "gateway",
+    label: "AI agent security",
+    title: "Can an integration team prove a blocked action never ran?",
+    organization: "Independent product and simulated integration",
+    role: "Developer of MCP Agent Security Gateway",
+    dates: "December 2026",
+    summary: "An agent can discover a sensitive tool without permission to use it. I built a local gateway and a simulated connector so an engineer can test a permitted lookup, a denied action and an approved retry against the connector’s own records.",
+    evidenceStatus: "Synthetic demonstration only. No Microsoft affiliation, tenant deployment, endorsement or production approval.",
+    sections: [
+      ["Intended users", "Integration engineers need to distinguish a denied request from a failed connector and decide who owns the fix."],
+      ["My responsibility", "I implemented the gateway and an onboarding lab with synthetic incident data. I defined the allowed tools and the checks for replay and self-approval."],
+      ["Acceptance criteria", "A denied request must leave no downstream receipt. An approved action must match its original arguments and cannot reuse its ticket."],
+      ["Trade-off, retrospective", "A live tenant would exercise real permissions but require credentials and tenant access. A local connector lets reviewers repeat the denial and inspect the receipts without either dependency."],
+      ["Results", "In the local partner demo the connector recorded both permitted calls and received zero of the one denied call. This measures the fixture’s behavior."],
+      ["Limitations", "Sentinel, Graph and Security Copilot scenarios are simulations. Approvers are actor labels. An authenticated approval service and independent custody of the logs remain open."],
+      ["Next step", "Ask an integration engineer to run the lab unassisted. Measure setup time and record which policy errors require help."]
+    ],
+    evidence: [
+      { label: "Simulated partner lab", href: gateway + "/tree/ff2072a4608cd524b51ff15da849ef38efd9a05d/labs/partner_enablement" },
+      { label: "Reproduce the routing test", href: gateway + "/blob/ff2072a4608cd524b51ff15da849ef38efd9a05d/scripts/partner_demo.py" }
     ]
   },
   {
@@ -128,32 +175,12 @@ export const caseStudies: CaseStudy[] = [
       ["Prioritization", "When several implementation issues compete, I recommend an order based on security risk and feasibility. The principal investigator decides."],
       ["Confidentiality", "Findings, experimental methods, metrics and internal discussions are unpublished. They are not summarized here and will not be until EPS Research approves publication."],
       ["Limitations", "This is a contributor role in an ongoing research collaboration, not employment or a leadership position. A reviewer can confirm the role on the EPS Research site, but cannot inspect the work itself until it is published."],
-      ["Lessons learned", "Agreeing on how a result will be measured before engineering starts keeps a later finding from being explained away by a change in the test. I now write the acceptance criteria and the measurement plan together."]
+      ["Lessons learned", "Agreeing on how a result will be measured before engineering starts keeps a later finding from being explained away by a change in the test. I now write the acceptance criteria and the measurement plan together."],
+      ["Public outcome", "The contributor listing is public. There is no approved result or adoption metric to report."],
+      ["Retrospective recommendation", "Before expanding scope, I would ask the principal investigator to choose between an additional requirement and stronger verification of the current one. Publication requires separate approval."]
     ],
     evidence: [
       { label: "EPS Research contributor listing", href: "https://www.eps-research.com/about/" }
-    ]
-  },
-  {
-    id: "delivery",
-    label: "Product execution and delivery",
-    title: "Shipping client web and API releases on schedule",
-    organization: "Private Company (Confidential Employer)",
-    role: "Technical Program Manager · Associate Technical Project Coordinator & Software Engineer",
-    dates: "Jan 2021 – Jul 2024",
-    summary: "Over three and a half years at one company, I moved from writing Python and SQL for client APIs to running delivery for client-facing web, cloud and API applications. As Technical Program Manager, I managed roadmap priorities, scope and release schedules with U.S. and India stakeholders across 12+ engineering, QA and design professionals. I report that over 92% of milestones shipped on time and post-release defects fell by 30%.",
-    evidenceStatus: "Candidate-reported. The employer is confidential and no internal records are published. Employment verification is available during an authorized background check.",
-    sections: [
-      ["Context", "A services company building web, cloud and API applications for clients. I worked there full-time from January 2021 to July 2024, first as Associate Technical Project Coordinator & Software Engineer, then as Technical Program Manager."],
-      ["Customer problem", "Clients wanted features added while releases were already planned. Engineering capacity was fixed, integrations had dependencies, and some requests carried security risk."],
-      ["My responsibility", "Requirements, backlog coordination, schedules, dependency tracking, user acceptance testing and release readiness. In the earlier role I also wrote backend code."],
-      ["Decisions", "When customer requests competed with planned work, I negotiated phased rollouts and recommended what to ship first using engineering capacity, integration dependencies and security risk. I recommended release order; I do not claim final approval authority over client priorities."],
-      ["Quality", "I added API security reviews, root-cause analysis and CI/CD release gates, and worked with QA and engineering on release readiness."],
-      ["Results", "Over 92% of milestones delivered on time and a 30% reduction in reported post-release defects during my time as Technical Program Manager. Both figures are self-reported. The baseline and calculation records are not available for publication."],
-      ["Limitations", "No client names, contract values or internal reports can be shared. These outcomes should be discussed and verified in interview, not taken as independently established."]
-    ],
-    evidence: [
-      { label: "Employer name and verification provided during an authorized background check." }
     ]
   }
 ];
@@ -171,7 +198,7 @@ export const resume = {
   name: "Pooja Kiran",
   headline: "Technical Program Manager | Product Management, AI Security & Partner Enablement",
   positioning: "Technical program manager with 3+ years of industry experience delivering client web, cloud and API applications, now focused on product and partner work for AI agent security.",
-  intro: "I have 3+ years of industry experience delivering client-facing web, cloud and API applications, first as a software engineer and coordinator and then as a Technical Program Manager. I gather requirements with customers, decide what ships first when requests compete, and get releases ready with engineering and QA. Since 2024 I have built AI agent security tools and tested one of them in an integration with a security startup.",
+  intro: "I translate customer needs into release priorities and work with engineering and QA to ship secure APIs. I have 3+ years of industry experience. In a startup collaboration, I helped verify that three agent identities stayed distinct when test events were replayed.",
   location: "Tempe, AZ, USA",
   phone: "+1 480-776-7745",
   email: "poojakiranbhardwaj@gmail.com",
@@ -213,7 +240,7 @@ export const resume = {
     "detail": "Full-time · outcomes are candidate-reported",
     "location": "India (remote)",
     "bullets": [
-      "Led delivery of client-facing web, cloud and API applications. Managed roadmap priorities, scope and release schedules with U.S. and India stakeholders, delivering **over 92% of milestones on time**.",
+      "Led delivery of client-facing web, cloud and API applications. Coordinated roadmap priorities, scope and release schedules with U.S. and India stakeholders, with **over 92% of milestones on time** by my estimate.",
       "Negotiated phased rollouts when customer requests competed with planned work. Used engineering capacity, integration dependencies and security risks to recommend what to ship first.",
       "Reduced reported post-release defects by **30%** through API security reviews, root-cause analysis and CI/CD release gates; worked with QA and engineering on release readiness."
     ]
@@ -298,7 +325,7 @@ export const resume = {
           "sourceCommit": "d2e7b6ea7c1a1f9cb0fb71f73d0a692d8fa0410c",
           "verificationDate": "2026-11-18",
           "releaseStatus": "PARTIAL",
-          "history": "Original project period: Oct 2025 - Oct 2026. Verification snapshot: November 18, 2026, reviewed candidate d2e7b6ea7c1a; main is unchanged."
+          "history": "Original project period: Oct 2025 - Oct 2026. Verification snapshot: November 18, 2026, reviewed candidate d2e7b6ea7c1a. This candidate was not merged into main."
       },
       {
           "id": "iam",
@@ -342,7 +369,7 @@ export const resume = {
           "sourceCommit": "abe1c0a1e5953b18eae762a5c41f400ff677adb2",
           "verificationDate": "2026-11-18",
           "releaseStatus": "PARTIAL",
-          "history": "Original project period: Apr 2025 - Oct 2026. Verification snapshot: November 18, 2026, reviewed candidate abe1c0a1e595; main is unchanged."
+          "history": "Original project period: Apr 2025 - Oct 2026. Verification snapshot: November 18, 2026, reviewed candidate abe1c0a1e595. This candidate was not merged into main."
       },
       {
           "id": "supply",
@@ -386,7 +413,7 @@ export const resume = {
           "sourceCommit": "ab26ad5cd6fe28ae1b0986e20da46be9ebb2f27a",
           "verificationDate": "2026-11-18",
           "releaseStatus": "PARTIAL",
-          "history": "Original project period: Nov 2024 - Oct 2026. Verification snapshot: November 18, 2026, reviewed candidate ab26ad5cd6fe; main is unchanged."
+          "history": "Original project period: Nov 2024 - Oct 2026. Verification snapshot: November 18, 2026, reviewed candidate ab26ad5cd6fe. This candidate was not merged into main."
       },
       {
           "id": "automotive",
@@ -459,11 +486,5 @@ export const resumeDownloads = [
     "filename": "Pooja_Kiran_Product_Manager_Resume.pdf",
     "className": "role-option-security",
     "description": "Primary resume · customer discovery, partner integration, delivery and AI security"
-  },
-  {
-    "title": "Technical Program Manager",
-    "filename": "Pooja_Kiran_TPM_Resume.pdf",
-    "className": "role-option-engineering",
-    "description": "Program delivery focus · includes dated engineering verification results"
   }
 ] as const;
