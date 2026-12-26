@@ -1,4 +1,4 @@
-﻿import type { Metadata, Viewport } from "next";
+import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./leadership.css";
 import { resume } from "@/data/resume";
@@ -6,7 +6,7 @@ import { resume } from "@/data/resume";
 const siteUrl = "https://poojakira.github.io/Pooja_Kiran_Portfolio_Website";
 const socialImage = `${siteUrl}/pooja-portrait.webp`;
 const title = `Pooja Kiran | ${resume.headline}`;
-const description = "Technical Program Manager with a software engineering background, coordinating software and API delivery across engineering, QA and design. Explore delivery outcomes, experience and the TPM resume.";
+const description = "Technical Program Manager with 3+ years of industry experience in client software delivery. Case studies on partner integration, customer discovery, security governance and release delivery, plus AI agent security products.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${siteUrl}/`),
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     description,
     images: [socialImage]
   },
-  icons: { icon: `${siteUrl}/favicon.svg` }
+  icons: { icon: "/Pooja_Kiran_Portfolio_Website/favicon.svg" }
 };
 
 export const viewport: Viewport = {
@@ -51,8 +51,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     url: resume.links.portfolio,
     sameAs: [resume.links.linkedin, resume.links.github, resume.links.orcid],
     jobTitle: resume.headline,
-    knowsAbout: ["Technical Program Management", "Software Engineering", "AI Security", "Agent Security", "Application Security", "Cloud IAM Security", "Model Supply-Chain Security", "Security Automation"],
-    alumniOf: resume.education.map(item => ({ "@type": "CollegeOrUniversity", name: item.school }))
+    knowsAbout: ["Technical Program Management", "Product Management", "Customer Discovery", "Partner Enablement", "AI Agent Security", "Identity and Access Management", "API Security", "Release Readiness"],
+    alumniOf: resume.education.map(item => ({ "@type": "CollegeOrUniversity", name: item.school })),
+    hasCredential: resume.education.map(item => ({ "@type": "EducationalOccupationalCredential", credentialCategory: "degree", name: item.degree, recognizedBy: { "@type": "CollegeOrUniversity", name: item.school } }))
   };
 
   return (

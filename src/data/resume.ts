@@ -1,4 +1,5 @@
-// Project outcomes cite exact reviewed candidates and immutable test evidence; all four release decisions remain PARTIAL.
+// Single source for public professional claims. Every outcome carries an evidence class.
+// Project records cite exact reviewed candidates and immutable test evidence; all four release decisions remain PARTIAL.
 export type ExperienceItem = {
   role: string;
   detail?: string;
@@ -6,6 +7,29 @@ export type ExperienceItem = {
   organization: string;
   location: string;
   bullets: string[];
+};
+
+export type EvidenceClass = "Partner-verified" | "Candidate-reported" | "Engineering verification";
+
+export type Outcome = {
+  value: string;
+  label: string;
+  evidence: EvidenceClass;
+  note: string;
+  caseStudy: CaseStudy["id"];
+};
+
+export type CaseStudy = {
+  id: "partner" | "discovery" | "governance" | "delivery";
+  label: string;
+  title: string;
+  organization: string;
+  role: string;
+  dates: string;
+  summary: string;
+  evidenceStatus: string;
+  sections: [string, string][];
+  evidence: { label: string; href?: string }[];
 };
 
 export type ProjectItem = {
@@ -32,19 +56,122 @@ export type ProjectItem = {
   releaseStatus: "PARTIAL";
 };
 
-export const resume = {
-  name: "Pooja Kiran",
-  headline: "Technical Program Manager | Software Delivery, Cross-Functional Engineering & API Security",
-  positioning: "Technical program manager with a software engineering background, coordinating program scope, schedules, dependencies, resource planning and release readiness across engineering and QA.",
-  about: {
-    title: "About",
-    paragraphs: [
-      "I started by writing Python, SQL, and REST API code while coordinating client releases. As a Technical Program Manager, I took on scope definition, cross-team scheduling, resource planning, release risk, and communication with client stakeholders. During my ASU Technology Innovation Lab externship, I also developed a proposed implementation plan and evaluated cost and technical trade-offs.",
-      "I have 5+ years of combined experience in software engineering, program delivery, and applied research, including 3+ years of full-time professional work and one year in a formal Technical Program Manager role.",
-      "My independent engineering work focuses on AI agent authorization, cloud identity and model supply chain security. I use threat modeling and reproducible testing to evaluate security controls."
+const gateway = "https://github.com/poojakira/mcp-agent-security-gateway";
+
+export const caseStudies: CaseStudy[] = [
+  {
+    id: "partner",
+    label: "Partner co-development",
+    title: "Connecting an AI agent gateway to a partner's detection service",
+    organization: "Cerberus × MCP Agent Security Gateway",
+    role: "Technical Collaborator",
+    dates: "Sep 29 – Oct 9, 2026",
+    summary: "A security startup wanted per-identity telemetry from AI agent traffic without receiving raw API keys or IP addresses. I mapped the gateway's events to the partner's schema, fixed the issues that blocked delivery, and tested that each event was attributed to the right identity and that resending a batch did not create duplicates. The founder confirmed these results in writing. The work did not test whether the partner's detector finds real attacks.",
+    evidenceStatus: "Partner-verified: identity attribution, replay behavior and setup. Not assessed: detector effectiveness, production deployment.",
+    sections: [
+      ["Context", "Cerberus is an early-stage company that analyzes how API credentials behave after they authenticate. The MCP Agent Security Gateway sits between AI agents and the tools they call. The founder and I tested whether the gateway could act as a telemetry source for Cerberus."],
+      ["Partner problem", "Cerberus accepts a closed event schema and rejects unknown fields. It needs a stable identity for each credential and fingerprints of the source address, but it must never receive the raw key or raw address."],
+      ["Intended users", "Security teams that route AI agents through the gateway and want a second system to watch how each agent credential behaves over time."],
+      ["My responsibility", "I mapped gateway telemetry to the partner schema, configured the gateway to send events, troubleshot connectivity, ran the attribution and replay tests, and wrote setup notes and limitations. Cerberus owned its ingestion service, schema and detector."],
+      ["Constraints", "Credentials and addresses had to be fingerprinted with HMAC-SHA256 under a salt held by the customer. The identity set had to stay the same across gateway restarts so the partner could build a per-credential history. The test environment had little source diversity."],
+      ["Decisions", "I kept the telemetry adapter vendor-neutral instead of writing a Cerberus-only module, so another partner could reuse the same contract. When the partner's SDK and the gateway produced different fingerprints, I changed the gateway to decode the partner's canonical hex salt and kept the earlier behavior for development salts (PR #111)."],
+      ["Implementation", "Privacy-preserving fingerprints for credentials and source networks, a stable event identifier for safe retries, and a fixed three-credential identity set that persists across restarts."],
+      ["Results", "Attribution verified for three authenticated gateway identities. Resending the same test batch created no duplicate records. Setup verified for three persistent identities."],
+      ["Onboarding notes", "Agree on fingerprint encoding with a shared test vector before sending live events. Keep the credential set fixed across restarts. Treat a rejected field as a schema mismatch to fix, not an error to suppress."],
+      ["Limitations", "This verified test-event delivery and identity mapping only. The partner's detector was not evaluated because the environment lacked enough source diversity. Cerberus was not a paying customer, and this was not a production deployment."],
+      ["Lessons learned", "The salt-encoding mismatch surfaced only after events were flowing. A shared fingerprint test vector at the start of an integration would have caught it before the first test run."]
+    ],
+    evidence: [
+      { label: "Fingerprint parity fix (PR #111)", href: gateway + "/pull/111" },
+      { label: "Telemetry adapter source", href: gateway + "/blob/ab944059ec13bd78e49321407220131d6b237689/src/mcp_monitor/production/identity_telemetry.py" },
+      { label: "External collaboration verification available upon request." }
     ]
   },
+  {
+    id: "discovery",
+    label: "Customer discovery and product strategy",
+    title: "Turning aviation security interviews into a proposed product plan",
+    organization: "Honeywell Aerospace × Arizona State University",
+    role: "Business & Compliance Lead",
+    dates: "Aug 2025 – Dec 2025",
+    summary: "In an ASU Technology Innovation Lab externship with Honeywell Aerospace as the industry client, my four-person team worked on protecting connected aviation systems from outside attackers. I interviewed four of the twelve industry participants, turned their concerns into proposed requirements, compared four commercial platforms, and built a $120,000 proposed first-year implementation plan. We presented to industry evaluators three times. This was a proposal; nothing was implemented or funded.",
+    evidenceStatus: "Candidate-reported: interviews, platform comparison, cost plan. Course structure (four-person teams, three presentations) matches the course syllabus. Original decks and models not yet located.",
+    sections: [
+      ["Context", "The externship ran as a semester course with Honeywell Aerospace acting as the client. Teams chose a problem statement from the client. Ours was cybersecurity for connected commercial aviation: booking systems, mobile apps, in-flight connectivity and ground-to-air links."],
+      ["Problem", "Airlines depend on connected software, and public-facing systems can become a route into more sensitive networks. Any solution had to align with aviation security standards such as DO-326A and DO-355, as well as NIST guidance or ISO/IEC 27001."],
+      ["Intended stakeholders", "Airline and aviation IT security teams, compliance owners, and the vendors whose systems connect to them."],
+      ["My responsibility", "As Business & Compliance Lead, I owned the stakeholder interviews I conducted, the requirements that came out of them, the platform comparison and the cost plan. Teammates owned other parts of the solution design."],
+      ["Discovery method", "I interviewed four of the twelve industry participants about their security needs. I grouped what they said into four requirement areas: API authorization, encryption, audit logging and vendor risk."],
+      ["Options considered", "I compared four commercial platforms against the security, technical and cost requirements. The platform names and scoring sheet are not published here."],
+      ["Proposed plan", "A $120,000 proposed first-year implementation plan with a phased 12-month roadmap. This is a planning estimate. It is not an approved budget, actual spending, funding received or savings."],
+      ["Presentations", "We presented business, security and implementation recommendations to industry evaluators in three presentations."],
+      ["Limitations", "This was an academic proposal. Honeywell did not adopt or fund it, and nothing was built. The interview, platform and cost figures are self-reported because the original records have not been located."],
+      ["Lessons learned", "Four interviews cover a third of the participant group. Before treating these requirements as validated, the next step would be to test them with the remaining participants and with an airline security owner."]
+    ],
+    evidence: [
+      { label: "Course syllabus confirms team size, client role and three presentations (available on request)." },
+      { label: "Interview notes, platform comparison and cost model: not yet located." }
+    ]
+  },
+  {
+    id: "governance",
+    label: "Product direction and security governance",
+    title: "Writing acceptance criteria for AI agent governance research",
+    organization: "EPS Research",
+    role: "AI Security & Governance (Contributor)",
+    dates: "Nov 2026 – Present",
+    summary: "EPS Research is an independent research group. As a contributor, I turn AI agent governance requirements into security features and acceptance criteria, recommend which implementation issues to address first based on risk and feasibility, and report test results and unresolved risks to the principal investigator. The research itself is unpublished, so this summary describes my role and method only.",
+    evidenceStatus: "Role listed publicly on the EPS Research site. Responsibilities candidate-reported. Results, methods and data are unpublished and not described.",
+    sections: [
+      ["Context", "EPS Research studies how AI agents can be governed and secured. I joined as a contributor in November 2026."],
+      ["My responsibility", "Translate governance requirements into security features and acceptance criteria that engineering work can be checked against. Review design alternatives with research and governance colleagues. Verify engineering deliverables and report results, open risks and limitations."],
+      ["Prioritization", "When several implementation issues compete, I recommend an order based on security risk and feasibility. The principal investigator decides."],
+      ["Confidentiality", "Findings, experimental methods, metrics and internal discussions are unpublished. They are not summarized here and will not be until EPS Research approves publication."],
+      ["Limitations", "This is a contributor role in an ongoing research collaboration, not employment or a leadership position. A reviewer can confirm the role on the EPS Research site, but cannot inspect the work itself until it is published."],
+      ["Lessons learned", "Agreeing on how a result will be measured before engineering starts keeps a later finding from being explained away by a change in the test. I now write the acceptance criteria and the measurement plan together."]
+    ],
+    evidence: [
+      { label: "EPS Research contributor listing", href: "https://www.eps-research.com/about/" }
+    ]
+  },
+  {
+    id: "delivery",
+    label: "Product execution and delivery",
+    title: "Shipping client web and API releases on schedule",
+    organization: "Private Company (Confidential Employer)",
+    role: "Technical Program Manager · Associate Technical Project Coordinator & Software Engineer",
+    dates: "Jan 2021 – Jul 2024",
+    summary: "Over three and a half years at one company, I moved from writing Python and SQL for client APIs to running delivery for client-facing web, cloud and API applications. As Technical Program Manager, I managed roadmap priorities, scope and release schedules with U.S. and India stakeholders across 12+ engineering, QA and design professionals. I report that over 92% of milestones shipped on time and post-release defects fell by 30%.",
+    evidenceStatus: "Candidate-reported. The employer is confidential and no internal records are published. Employment verification is available during an authorized background check.",
+    sections: [
+      ["Context", "A services company building web, cloud and API applications for clients. I worked there full-time from January 2021 to July 2024, first as Associate Technical Project Coordinator & Software Engineer, then as Technical Program Manager."],
+      ["Customer problem", "Clients wanted features added while releases were already planned. Engineering capacity was fixed, integrations had dependencies, and some requests carried security risk."],
+      ["My responsibility", "Requirements, backlog coordination, schedules, dependency tracking, user acceptance testing and release readiness. In the earlier role I also wrote backend code."],
+      ["Decisions", "When customer requests competed with planned work, I negotiated phased rollouts and recommended what to ship first using engineering capacity, integration dependencies and security risk. I recommended release order; I do not claim final approval authority over client priorities."],
+      ["Quality", "I added API security reviews, root-cause analysis and CI/CD release gates, and worked with QA and engineering on release readiness."],
+      ["Results", "Over 92% of milestones delivered on time and a 30% reduction in reported post-release defects during my time as Technical Program Manager. Both figures are self-reported. The baseline and calculation records are not available for publication."],
+      ["Limitations", "No client names, contract values or internal reports can be shared. These outcomes should be discussed and verified in interview, not taken as independently established."]
+    ],
+    evidence: [
+      { label: "Employer name and verification provided during an authorized background check." }
+    ]
+  }
+];
 
+export const outcomes: Outcome[] = [
+  { value: "3", label: "Authenticated identities verified in a partner integration", evidence: "Partner-verified", note: "Confirmed in writing by the Cerberus founder. No duplicate records on replay.", caseStudy: "partner" },
+  { value: ">92%", label: "Milestones delivered on time as TPM", evidence: "Candidate-reported", note: "Confidential employer, Aug 2023 – Jul 2024.", caseStudy: "delivery" },
+  { value: "30%", label: "Fewer reported post-release defects", evidence: "Candidate-reported", note: "Same role and period.", caseStudy: "delivery" },
+  { value: "4 of 12", label: "Industry participants I interviewed", evidence: "Candidate-reported", note: "Honeywell Aerospace × ASU externship.", caseStudy: "discovery" },
+  { value: "4", label: "Commercial platforms compared", evidence: "Candidate-reported", note: "Against security, technical and cost requirements.", caseStudy: "discovery" },
+  { value: "$120,000", label: "Proposed first-year implementation plan", evidence: "Candidate-reported", note: "A proposal only. Not a budget, spending, funding or savings.", caseStudy: "discovery" }
+];
+
+export const resume = {
+  name: "Pooja Kiran",
+  headline: "Technical Program Manager | Product Management, AI Security & Partner Enablement",
+  positioning: "Technical program manager with 3+ years of industry experience delivering client web, cloud and API applications, now focused on product and partner work for AI agent security.",
+  intro: "I have 3+ years of industry experience delivering client-facing web, cloud and API applications, first as a software engineer and coordinator and then as a Technical Program Manager. I gather requirements with customers, decide what ships first when requests compete, and get releases ready with engineering and QA. Since 2024 I have built AI agent security tools and tested one of them in an integration with a security startup.",
   location: "Tempe, AZ, USA",
   phone: "+1 480-776-7745",
   email: "poojakiranbhardwaj@gmail.com",
@@ -54,69 +181,77 @@ export const resume = {
     orcid: "https://orcid.org/0009-0004-2010-9350",
     portfolio: "https://poojakira.github.io/Pooja_Kiran_Portfolio_Website"
   },
-  skillGroups: [
-    { label: "Program management", items: ["Technical Program Management", "Scope Management", "Cost Estimation", "Resource Planning", "Schedule Management", "Requirements Analysis", "Roadmap Planning", "Stakeholder Management", "Dependency Management"] },
-    { label: "Security and delivery", items: ["Technical Risk Management", "Release Readiness", "Threat Modeling", "Application Security", "Quality Assurance"] }
-  ],
   experience: [
+  {
+    "role": "AI Security & Governance (Contributor)",
+    "dates": "Nov 2026 – Present",
+    "organization": "EPS Research",
+    "detail": "Research collaboration",
+    "location": "Remote",
+    "bullets": [
+      "Turn AI agent governance requirements into security features and **acceptance criteria** for research engineering.",
+      "Review design alternatives with research and governance colleagues; recommend which implementation issues to address first based on security risk and feasibility.",
+      "Verify engineering deliverables and report test results, unresolved risks and limitations to the principal investigator."
+    ]
+  },
+  {
+    "role": "Technical Collaborator",
+    "dates": "Sep 2026 – Oct 2026",
+    "organization": "Cerberus",
+    "detail": "Short-term technical collaboration · partner-verified",
+    "location": "Remote",
+    "bullets": [
+      "Worked directly with a cybersecurity startup founder to integrate an AI agent security gateway with Cerberus, mapping gateway telemetry to the partner's event schema.",
+      "Resolved connectivity and event ingestion issues, verified attribution for **3 authenticated identities**, and confirmed that replaying the same test batch created no duplicate records.",
+      "Documented setup instructions, test results and deployment limitations to help the partner configure and validate the integration."
+    ]
+  },
   {
     "role": "Technical Program Manager – Software & Security Delivery",
     "dates": "Aug 2023 – Jul 2024",
     "organization": "Private Company (Confidential Employer)",
-    "detail": "Full-time professional experience · delivery metrics are owner-reported",
+    "detail": "Full-time · outcomes are candidate-reported",
     "location": "India (remote)",
     "bullets": [
-      "**Scope management:** Managed technical requirements, deliverables, backlog priorities and dependencies across U.S. and India client and engineering teams.",
-      "**Resource planning:** Coordinated engineering, QA and design resource allocation and monitored capacity through weekly delivery and risk reporting.",
-      "**Schedule management:** Achieved over 92% on-time milestone delivery through roadmap planning, sprint commitments, dependency tracking and phased releases.",
-      "**Delivery governance:** Reduced post-release defect escapes by 30% through release readiness reviews, API security checks, CI/CD release gates and root-cause analysis."
+      "Led delivery of client-facing web, cloud and API applications. Managed roadmap priorities, scope and release schedules with U.S. and India stakeholders, delivering **over 92% of milestones on time**.",
+      "Negotiated phased rollouts when customer requests competed with planned work. Used engineering capacity, integration dependencies and security risks to recommend what to ship first.",
+      "Reduced reported post-release defects by **30%** through API security reviews, root-cause analysis and CI/CD release gates; worked with QA and engineering on release readiness."
     ]
   },
   {
     "role": "Associate Technical Project Coordinator & Software Engineer",
     "dates": "Jan 2021 – Jul 2023",
     "organization": "Private Company (Confidential Employer)",
-    "detail": "Full-time professional experience",
+    "detail": "Full-time",
     "location": "India (remote)",
     "bullets": [
-      "Coordinated software development from requirements gathering and sprint planning through user acceptance testing and release.",
-      "Tracked engineering dependencies, triaged QA issues and maintained API validation checklists to improve handoffs.",
-      "Developed backend software components using Python, SQL and REST APIs while coordinating technical requirements with engineering and client stakeholders."
+      "Gathered client requirements, mapped requests to sprint tasks, coordinated **user acceptance testing** and documented release sign-offs for web and API applications.",
+      "Built Python services and SQL queries for REST APIs; clarified functional requirements and tracked defects from testing through deployment.",
+      "Standardized project trackers, onboarding guides and API checklists to clarify task ownership, outstanding issues and QA handoffs."
     ]
   },
   {
     "role": "Business & Compliance Lead",
     "dates": "Aug 2025 – Dec 2025",
     "organization": "Honeywell Aerospace × Arizona State University",
-    "detail": "Technology Innovation Lab externship · proposed implementation, not an approved or managed budget",
+    "detail": "Technology Innovation Lab externship · proposal, not an approved or managed budget",
     "location": "Tempe, AZ",
     "bullets": [
-      "**Scope management:** Defined proposed API authorization, encryption, audit logging and vendor-risk requirements for the AEROSEC project.",
-      "**Cost estimation:** Developed a $120,000 proposed implementation plan for the first year; evaluated four enterprise platforms against technical and compliance requirements.",
-      "**Schedule planning:** Developed a phased 12-month implementation roadmap aligned with proposed costs and requirements.",
-      "**Trade-off analysis:** Presented platform alternatives, proposed costs and implementation risks in three evaluator presentations."
-    ]
-  },
-  {
-    "role": "Technical Collaborator",
-    "dates": "Sep 29 – Oct 9, 2026",
-    "organization": "Cerberus",
-    "detail": "Security integration collaboration",
-    "location": "Remote",
-    "bullets": [
-      "Integrated MCP security telemetry and resolved event schema and connectivity discrepancies.",
-      "Verified event attribution across three authenticated identities; observed no duplicate records in identical test-batch replays."
+      "Interviewed **4 of 12 industry participants** about aviation security needs and turned findings into proposed requirements for API authorization, encryption, audit logging and vendor risk.",
+      "Compared **4 commercial platforms** against security, technical and cost requirements; developed a **$120,000 proposed first-year implementation plan**.",
+      "Coordinated a 4-member team and presented business, security and implementation recommendations to industry evaluators in **3 presentations**."
     ]
   },
   {
     "role": "Student Worker III – IT Grader",
     "dates": "Jan 2025 – May 2026",
     "organization": "Arizona State University",
-    "detail": "Part-time ASU employment · information technology and security coursework",
+    "detail": "Part-time",
     "location": "Mesa, AZ",
     "bullets": [
-      "Evaluated web programming, configuration management and security coursework against instructor-defined criteria.",
-      "Identified implementation and documentation gaps and provided structured technical feedback."
+      "Reviewed code and project submissions for approximately 85 undergraduate students per semester, assessing work against course requirements.",
+      "Evaluated 52 graduate cybersecurity assignments, identifying weaknesses in risk assessment, compliance and infrastructure security.",
+      "Explained technical issues in grading feedback, clarified requirements with instructors and escalated exceptions for review."
     ]
   }
 ] satisfies ExperienceItem[],
@@ -299,48 +434,36 @@ export const resume = {
       }
   ] satisfies ProjectItem[],
   education: [
-    { school: "Arizona State University", location: "Tempe, AZ, USA", degree: "M.S., Information Technology", dates: "Aug. 2024 - May 2026" },
-    { school: "M. S. Ramaiah University of Applied Sciences", location: "Bengaluru, Karnataka, India", degree: "B.Tech., Computer Science & Engineering", dates: "Aug. 2019 - Aug. 2023" }
+    { school: "Arizona State University", location: "Tempe, AZ, USA", degree: "Master of Science in Information Technology", dates: "Aug 2024 – May 2026" },
+    { school: "M. S. Ramaiah University of Applied Sciences", location: "Bengaluru, Karnataka, India", degree: "B.Tech., Computer Science & Engineering", dates: "Aug 2019 – Aug 2023" }
   ],
+  securityLearning: "Security-related academic work, listed separately from the degree title: AWS Academy Cloud Security Foundations; graduate cybersecurity grading at ASU; and the Honeywell Aerospace × ASU aviation cybersecurity externship.",
   academicParticipation: {
     title: "Generative AI Learning Assistant Initiative",
     role: "Student Participant",
     dates: "2025",
     organization: "Arizona State University · Principled Innovation-Infused Learning Engineering",
     description: "Participated in an ASU Principled Innovation-infused Learning Engineering initiative involving a Generative AI learning assistant designed to support personalized education.",
-    scope: "Educational participation; separate from professional employment, internship, and research-service appointments.",
-    tags: ["Generative AI", "Learning Engineering", "Personalized Education"]
+    scope: "Educational participation; separate from professional employment, internship, and research-service appointments."
   },
   certifications: [
-    "AWS Academy Graduate - Cloud Architecting (Apr. 2025)",
-    "AWS Academy Graduate - Cloud Security Foundations (Nov. 2025)"
+    "AWS Academy Graduate - Cloud Architecting (Apr 2025)",
+    "AWS Academy Graduate - Cloud Security Foundations (Nov 2025)"
   ]
 } as const;
 
 export const trustChain = ["IDENTITY", "CAPABILITY", "AUTHORIZATION", "EXECUTION", "TELEMETRY", "EVIDENCE"] as const;
 export const resumeDownloads = [
   {
+    "title": "Product Management, AI Security & Partner Enablement",
+    "filename": "Pooja_Kiran_Product_Manager_Resume.pdf",
+    "className": "role-option-security",
+    "description": "Primary resume · customer discovery, partner integration, delivery and AI security"
+  },
+  {
     "title": "Technical Program Manager",
     "filename": "Pooja_Kiran_TPM_Resume.pdf",
     "className": "role-option-engineering",
-    "description": "Technical and engineering program management"
-  },
-  {
-    "title": "Security Technical Program Manager",
-    "filename": "Pooja_Kiran_Security_TPM_Resume.pdf",
-    "className": "role-option-security",
-    "description": "AI security, risk, and release reviews"
-  },
-  {
-    "title": "Research Program Manager",
-    "filename": "Pooja_Kiran_Research_Program_Manager_Resume.pdf",
-    "className": "role-option-research",
-    "description": "Applied AI research, evaluation, and project coordination"
-  },
-  {
-    "title": "Technical Program Manager — Detailed",
-    "filename": "Pooja_Kiran_TPM_Expanded_Resume.pdf",
-    "className": "role-option-engineering",
-    "description": "AI governance · security delivery · expanded experience and research"
+    "description": "Program delivery focus · includes dated engineering verification results"
   }
 ] as const;

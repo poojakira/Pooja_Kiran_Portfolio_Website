@@ -6,7 +6,7 @@ import { createHash } from "node:crypto";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const resumes = JSON.parse(fs.readFileSync(path.join(root, "resume/public-resumes.json"), "utf8"));
-if (resumes.length !== 4) throw new Error("Expected four approved PDFs");
+if (resumes.length !== 2) throw new Error("Expected two approved PDFs");
 for (const resume of resumes) {
   const bytes = fs.readFileSync(path.join(root, "public", resume.filename));
   const sha = createHash("sha256").update(bytes).digest("hex");

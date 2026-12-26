@@ -38,7 +38,7 @@ with sync_playwright() as pw:
         else:
             raise SystemExit("Live deployment does not match the expected commit")
     browser = pw.chromium.launch()
-    for width, height in [(1440, 900), (1024, 768), (768, 1024), (390, 844), (320, 568)]:
+    for width, height in [(1920, 1080), (1440, 900), (1280, 720), (768, 1024), (390, 844), (375, 667)]:
         context = browser.new_context(viewport={"width": width, "height": height},
                                       device_scale_factor=1, reduced_motion="reduce",
                                       is_mobile=width<500, has_touch=width<500)
@@ -50,19 +50,36 @@ with sync_playwright() as pw:
         page.locator("h1").wait_for()
         heading = page.locator("h1").inner_text()
         require(heading.strip()=="Technical Program Manager", f"{width}: stale headline")
-        require(page.locator(".hero-role-line").inner_text().strip()=="Software Delivery · Cross-Functional Engineering · API Security", f"{width}: stale role line")
+        require(page.locator(".hero-role-line").inner_text().strip()=="Product Management · AI Security · Partner Enablement", f"{width}: stale role line")
+        require(page.title()=="Pooja Kiran | Technical Program Manager | Product Management, AI Security & Partner Enablement", f"{width}: title drift")
         require(page.get_by_role("heading", level=1).count()==1, f"{width}: duplicate H1")
-        require(page.locator(".hero-proof-strip").get_by_text(">92%", exact=True).count()==1, f"{width}: delivery outcome missing")
-        require(page.locator(".hero-proof-strip").get_by_text("30%", exact=True).count()==1, f"{width}: defect outcome missing")
-        require(page.locator(".hero-proof-strip").get_by_text("3 squads", exact=True).count()==0, f"{width}: retired scope visible")
-        require(page.locator("#work .work-proof").get_by_text("1,755 tests passed", exact=True).count()==1, f"{width}: engineering evidence missing")
-        require(page.locator(".experience-row").count()==5, f"{width}: experience selection drift")
+        levels = page.locator("main h1, main h2, main h3, main h4").evaluate_all("(hs) => hs.filter(h => h.offsetParent !== null).map(h => Number(h.tagName[1]))")
+        require(all(b - a <= 1 for a, b in zip(levels, levels[1:])), f"{width}: skipped heading level {levels}")
+        outcomes = page.locator("#outcomes .outcomes-grid > li")
+        require(outcomes.count()==6, f"{width}: outcome count")
+        require(page.locator("#outcomes .evidence-tag").get_by_text("Partner-verified", exact=True).count()==1, f"{width}: verified outcome label")
+        require(page.locator("#outcomes .evidence-tag").get_by_text("Candidate-reported", exact=True).count()==5, f"{width}: reported outcome labels")
+        require(page.locator("#outcomes").get_by_text("tests passed", exact=False).count()==0, f"{width}: test count shown as outcome")
+        require(page.locator("#outcomes").get_by_text("Not a budget, spending, funding or savings", exact=False).is_visible(), f"{width}: cost boundary missing")
+        studies = page.locator("#case-studies .case-study")
+        require(studies.count()==4, f"{width}: case study count")
+        for sid in ["partner", "discovery", "governance", "delivery"]:
+            card = page.locator(f"#case-{sid}")
+            require(card.count()==1 and card.locator(".delivery-case-note").is_visible(), f"{width}: case {sid} evidence status")
+            disclosure = card.locator(".case-study-details > summary")
+            disclosure.focus()
+            disclosure.press("Enter")
+            require(card.locator(".case-study-sections").is_visible(), f"{width}: case {sid} did not open by keyboard")
+            require(card.locator(".case-study-sections dt").get_by_text("Limitations", exact=True).count()==1, f"{width}: case {sid} limitations missing")
+            disclosure.press("Enter")
+        require(page.locator("#case-partner").get_by_text("External collaboration verification available upon request.", exact=True).count()==1, f"{width}: verification statement")
+        require(page.locator("main").get_by_text("@cerberushq", exact=False).count()==0, f"{width}: partner contact exposed")
+        require(page.locator(".experience-row").count()==6, f"{width}: experience selection drift")
         require(page.locator("#experience").get_by_text("Honeywell Aerospace × Arizona State University", exact=True).count()==1, f"{width}: externship missing")
-        require(page.locator("#delivery").get_by_text("not an approved budget or actual expenditure", exact=False).is_visible(), f"{width}: cost boundary missing")
-        require(page.locator("#experience").get_by_text("12-month implementation roadmap", exact=False).count()==1, f"{width}: roadmap missing")
-        require(page.locator("#experience").get_by_text("Scope management:", exact=True).count()==2, f"{width}: scope evidence missing")
+        require(page.locator("#experience").get_by_text("AI Security & Governance (Contributor)", exact=True).count()==1, f"{width}: EPS designation")
+        require(page.locator("#education").get_by_text("Master of Science in Information Technology", exact=True).count()==1, f"{width}: degree title")
+        require(page.locator("main").get_by_text("(Security)", exact=False).count()==0, f"{width}: unsupported degree wording")
         require(page.locator("#education").get_by_text("GPA:", exact=False).count()==0, f"{width}: grade visible")
-        require(page.locator(".hero-proof-strip").count()==1, f"{width}: duplicate metric strip")
         require(page.locator(".leadership-highlights-grid").count()==0, f"{width}: duplicate leadership grid")
         if width <= 920:
             menu = page.locator(".mobile-navigation summary")
@@ -79,11 +96,15 @@ with sync_playwright() as pw:
         else:
             require(page.get_by_role("navigation", name="Primary navigation").is_visible(),
                     f"{width}: desktop navigation missing")
+            nav_links = page.get_by_role("navigation", name="Primary navigation").get_by_role("link")
+            require([nav_links.nth(i).inner_text() for i in range(nav_links.count()) if nav_links.nth(i).is_visible()]
+                    == ["Case Studies", "Security Products", "Experience", "Research", "Resume", "Contact"],
+                    f"{width}: primary navigation items")
         require(page.locator("main").get_by_text("Private Company (Confidential Employer)", exact=False).count()>0,
                 f"{width}: Private Company (Confidential Employer) missing")
         require(page.locator(".role-option-action").count()==len(roles), f"{width}: resume count")
         require(page.locator(".role-option-action:visible").count()==1, f"{width}: primary resume not isolated")
-        resume_disclosure = page.locator("#explore .secondary-resources > summary")
+        resume_disclosure = page.locator("#resume .secondary-resources > summary")
         resume_disclosure.click()
         require(page.locator(".role-option-action:visible").count()==len(roles), f"{width}: secondary resumes inaccessible")
         resume_disclosure.click()
@@ -96,15 +117,14 @@ with sync_playwright() as pw:
             require(page.locator(target).count()==1, f"{width}: missing or duplicate {target}")
         primary_resume = page.get_by_role("link", name="View primary resume", exact=True)
         require(primary_resume.is_visible() and
-                urljoin(BASE, primary_resume.get_attribute("href") or "") == urljoin(BASE, "Pooja_Kiran_Security_TPM_Resume.pdf"),
-                f"{width}: direct TPM resume link failed")
-        page.get_by_role("link", name="Delivery case study", exact=True).click()
-        require(page.evaluate("location.hash")=="#delivery", f"{width}: delivery case navigation failed")
-        page.locator(".hero-role-links").get_by_role("link", name="Resume", exact=True).click()
-        page.locator("#explore").scroll_into_view_if_needed()
-        require(page.locator("#explore").is_visible(), f"{width}: resume navigation failed")
+                urljoin(BASE, primary_resume.get_attribute("href") or "") == urljoin(BASE, roles[0]["filename"]),
+                f"{width}: primary resume link failed")
+        page.locator(".hero-role-links").get_by_role("link", name="Partner co-development", exact=True).click()
+        require(page.evaluate("location.hash")=="#case-partner", f"{width}: case study navigation failed")
+        page.locator("#resume").scroll_into_view_if_needed()
+        require(page.locator("#resume").is_visible(), f"{width}: resume navigation failed")
         page.screenshot(path=str(OUT/f"resumes-{width}.png"), animations="disabled")
-        for section in ["#work","#experience","#research","#contact"]:
+        for section in ["#outcomes","#case-studies","#work","#experience","#research","#resume","#contact"]:
             locator=page.locator(section)
             require(locator.count()==1, f"{width}: section missing {section}")
             if locator.count()==1:

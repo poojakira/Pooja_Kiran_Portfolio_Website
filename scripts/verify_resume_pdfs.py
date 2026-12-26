@@ -1,78 +1,70 @@
-"""Verify the four owner-approved PDFs without regenerating their contents."""
+"""Verify the owner-approved PDFs without regenerating their contents."""
 
 import hashlib
 import json
+import os
 import re
 import subprocess
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+FORBIDDEN = (
+    (r"Information Technology\s*\(Security\)", "Incorrect degree title"),
+    (r"\bM\.S\.,?\s+(?:in\s+)?Information Technology", "Abbreviated degree title"),
+    (
+        r"\b(?:3|three)\s+(?:distributed\s+)?(?:cross-functional\s+)?"
+        r"(?:engineering\s+)?squads?\b",
+        "Unsupported squad count",
+    ),
+    (r"Project MAX|AEROSEC", "Excluded experience"),
+    (r"Bharadwaj\b", "Displayed name must be Pooja Kiran"),
+    (r"\$120,?000(?![^.]*\bproposed\b)(?<!proposed \$120,000)", "Unbounded cost"),
+    (r"\b(?:budget|revenue|savings)\b", "Cost claim beyond a proposal"),
+)
+
+
+def text(pdf: Path) -> str:
+    out = subprocess.check_output(["pdftotext", "-layout", str(pdf), "-"], text=True)
+    return " ".join(out.split())
 
 
 def main() -> None:
     roles = json.loads((ROOT / "resume/public-resumes.json").read_text())
     pins = json.loads((ROOT / "docs/project_evidence.json").read_text())
-    assert len(roles) == 4
-    assert len({role["filename"] for role in roles}) == 4
+    assert len(roles) == 2, "Expected one primary and one secondary resume"
+    assert [role["role"] for role in roles] == ["primary", "secondary"]
+    # Confidential terms come from a CI secret so they are never committed.
+    private_employer = [
+        t for t in os.environ.get("CONFIDENTIAL_TERMS", "").split("|") if t.strip()
+    ]
+    if not private_employer:
+        print("CONFIDENTIAL_TERMS not set: employer disclosure check skipped")
     for role in roles:
         name = role["filename"]
         pdf = ROOT / "public" / name
         if hashlib.sha256(pdf.read_bytes()).hexdigest() != role["sha256"]:
             raise SystemExit(f"Approved PDF byte mismatch: {name}")
         info = subprocess.check_output(["pdfinfo", str(pdf)], text=True)
-        pages = role["pages"]
-        if pages != 2 or not re.search(rf"^Pages:\s+{pages}$", info, re.MULTILINE):
+        if role["pages"] != 2 or not re.search(r"^Pages:\s+2$", info, re.MULTILINE):
             raise SystemExit(f"Unexpected resume page count: {name}")
-        body = " ".join(
-            subprocess.check_output(
-                ["pdftotext", "-layout", str(pdf), "-"], text=True
-            ).split()
-        )
-        required = [
-            role["title"],
-            "Private Company (Confidential Employer)",
-            "Aug 2023 – Jul 2024",
-            "Jan 2021 – Jul 2023",
-            "5+ years of combined",
-            "3+ years full-time",
-            "Student Worker III – IT Grader",
-            "M.S., Information Technology",
-            "3.87/4.00",
-            ">92%",
-            "30%",
-            "PARTIAL",
-            "Nov 18, 2026",
-            "Cloud Architecting",
-            "Cloud Security Foundations",
-            "independent closure blocked",
-            "Aegis hosted regression reproduced Dec 1",
-            "No production-release claim",
-        ]
-        for pin in pins["projects"]:
-            required.extend([str(pin["passed"]), f"{pin['coverage_percent']:.2f}%"])
+        body = text(pdf)
+        required = [role["title"], *role["required_phrases"]]
+        if role.get("required_project_pins"):
+            for pin in pins["projects"]:
+                required.extend([str(pin["passed"]), f"{pin['coverage_percent']:.2f}%"])
         for phrase in required:
             if phrase not in body:
                 raise SystemExit(f"Missing {phrase}: {name}")
-        if re.search(r"Information Technology\s*\(Security\)", body):
-            raise SystemExit(f"Incorrect degree title: {name}")
-        if re.search(
-            r"\b(?:3|three)\s+(?:distributed\s+)?(?:cross-functional\s+)?"
-            r"(?:engineering\s+)?squads?\b",
-            body,
-            re.IGNORECASE,
-        ):
-            raise SystemExit(f"Unsupported squad count in approved PDF: {name}")
-        if re.search(r"Honeywell|AEROSEC|Project MAX", body, re.IGNORECASE):
-            raise SystemExit(f"Excluded experience: {name}")
+        for pattern, message in FORBIDDEN:
+            if re.search(pattern, body, re.IGNORECASE):
+                raise SystemExit(f"{message}: {name}")
+        if any(term.lower() in body.lower() for term in private_employer):
+            raise SystemExit(f"Confidential employer disclosed: {name}")
         urls = subprocess.check_output(["pdfinfo", "-url", str(pdf)], text=True)
-        expected = [
-            "https://www.linkedin.com/in/poojakiran/",
-            "https://github.com/poojakira",
-            "https://poojakira.github.io/Pooja_Kiran_Portfolio_Website/",
-            "https://orcid.org/0009-0004-2010-9350",
-            *(pin["assessment_url"] for pin in pins["projects"]),
-        ]
+        expected = list(role["required_urls"])
+        if role.get("required_project_pins"):
+            expected.extend(pin["assessment_url"] for pin in pins["projects"])
         for url in expected:
             if url not in urls:
                 raise SystemExit(f"Missing clickable PDF URL: {name}: {url}")
@@ -85,7 +77,7 @@ def main() -> None:
                 or float(word.attrib["yMax"]) > 780
             ):
                 raise SystemExit(f"PDF word exceeds safe page margins: {name}")
-        print(f"{name}: exact bytes, evidence, history, links and layout verified")
+        print(f"{name}: exact bytes, claims, links and layout verified")
 
 
 if __name__ == "__main__":

@@ -151,7 +151,7 @@ section[id],article[id]{scroll-margin-top:82px}
 .builder-sequence{display:grid;grid-template-columns:1fr 1fr}
 .builder-sequence div{min-height:65px;padding:9px;border-top:1px solid rgba(255,255,255,.12)}
 .builder-sequence div:nth-child(odd){border-right:1px solid rgba(255,255,255,.12)}
-.builder-sequence span{display:block;font:700 8px/1 var(--mono);color:#847c75}
+.builder-sequence span{display:block;font:700 11px/1 var(--mono);color:#b9c7d4}
 .builder-sequence strong{display:block;margin-top:8px;font-size:10px;line-height:1.4;font-weight:650;color:#d3cac1}
 
 .metrics-strip{grid-column:1/4;grid-row:3;display:flex;flex-wrap:wrap;border-block:1px solid rgba(255,255,255,.13)}
@@ -171,7 +171,7 @@ section[id],article[id]{scroll-margin-top:82px}
 .decision-track{margin-top:70px;display:grid;grid-template-columns:repeat(6,1fr);border-block:1px solid rgba(43,34,28,.24)}
 .decision-track div{min-height:130px;padding:17px;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid rgba(43,34,28,.24)}
 .decision-track div:last-child{border-right:0}
-.decision-track span{font:700 9px/1 var(--mono);color:#948778}
+.decision-track span{font:700 11px/1 var(--mono);color:#6b5f52}
 .decision-track strong{font-size:11px;letter-spacing:.08em}
 
 .experience-section,.skills-section,.education-section,.academic-section,.contact-section{padding:140px 0;background:var(--cream)}
