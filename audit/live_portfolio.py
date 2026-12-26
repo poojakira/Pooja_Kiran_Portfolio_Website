@@ -38,7 +38,7 @@ with sync_playwright() as pw:
         else:
             raise SystemExit("Live deployment does not match the expected commit")
     browser = pw.chromium.launch()
-    for width, height in [(1920, 1080), (1440, 900), (1280, 720), (768, 1024), (390, 844), (375, 667)]:
+    for width, height in [(1920, 1080), (1440, 900), (1280, 800), (768, 1024), (390, 844), (375, 667), (320, 568)]:
         context = browser.new_context(viewport={"width": width, "height": height},
                                       device_scale_factor=1, reduced_motion="reduce",
                                       is_mobile=width<500, has_touch=width<500)
@@ -62,8 +62,8 @@ with sync_playwright() as pw:
         require(page.locator("#outcomes").get_by_text("tests passed", exact=False).count()==0, f"{width}: test count shown as outcome")
         require(page.locator("#outcomes").get_by_text("Not a budget, spending, funding or savings", exact=False).is_visible(), f"{width}: cost boundary missing")
         studies = page.locator("#case-studies .case-study")
-        require(studies.count()==4, f"{width}: case study count")
-        for sid in ["partner", "discovery", "governance", "delivery"]:
+        require(studies.count()==5, f"{width}: case study count")
+        for sid in ["partner", "delivery", "gateway", "discovery", "governance"]:
             card = page.locator(f"#case-{sid}")
             require(card.count()==1 and card.locator(".delivery-case-note").is_visible(), f"{width}: case {sid} evidence status")
             disclosure = card.locator(".case-study-details > summary")
@@ -104,10 +104,6 @@ with sync_playwright() as pw:
                 f"{width}: Private Company (Confidential Employer) missing")
         require(page.locator(".role-option-action").count()==len(roles), f"{width}: resume count")
         require(page.locator(".role-option-action:visible").count()==1, f"{width}: primary resume not isolated")
-        resume_disclosure = page.locator("#resume .secondary-resources > summary")
-        resume_disclosure.click()
-        require(page.locator(".role-option-action:visible").count()==len(roles), f"{width}: secondary resumes inaccessible")
-        resume_disclosure.click()
         require(page.locator("#work .leadership-project:visible").count()==3, f"{width}: featured project selection drift")
         require(page.locator(".architecture-explorer:visible").count()==0, f"{width}: technical detail should start collapsed")
         anchors = page.locator('a[href^="#"]').evaluate_all(
@@ -180,9 +176,9 @@ with sync_playwright() as pw:
         (OUT/name).write_bytes(data)
         subprocess.run(["pdftoppm","-r","110","-png",str(OUT/name),str(OUT/name[:-4])],check=True)
         report["downloads"].append({"file":name,"status":response.status,"sha256":hashlib.sha256(data).hexdigest()})
-    for retired in ["Pooja_Kiran_Security_Engineer_Resume.pdf", "Pooja_Kiran_Software_Engineer_Resume.pdf"]:
+    for retired in ["Pooja_Kiran_TPM_Resume.pdf", "Pooja_Kiran_Security_Engineer_Resume.pdf", "Pooja_Kiran_Software_Engineer_Resume.pdf"]:
         response = request.get(urljoin(BASE, retired) + "?retired=20261201", timeout=30000)
-        require(not response.ok, f"Retired PDF still served: {retired}")
+        require(response.status in (404,410), f"Retired PDF still served: {retired}")
     for poster in posters:
         name=poster["file"]
         response=pw.request.new_context().get(urljoin(BASE,name),timeout=30000)

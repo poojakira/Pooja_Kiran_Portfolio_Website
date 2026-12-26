@@ -67,7 +67,7 @@ jobs:
           python -m playwright install --with-deps chromium
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends poppler-utils
-      - name: Verify production export on five desktop and mobile viewports
+      - name: Verify production export on seven desktop and mobile viewports
         env:
           PORTFOLIO_BASE_URL: http://127.0.0.1:8765/Pooja_Kiran_Portfolio_Website/
           EXPECTED_SOURCE_COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}

@@ -101,7 +101,7 @@ function CaseStudiesSection() {
     <section className="delivery-case case-studies" id="case-studies" tabIndex={-1} aria-labelledby="case-studies-heading">
       <div className="delivery-case-heading">
         <h2 id="case-studies-heading">Product case studies</h2>
-        <p className="outcomes-intro">Each one starts with a short summary. Open the details for context, decisions, results, limitations and evidence.</p>
+        <p className="outcomes-intro">Explore the customer problem, my role, the decisions and the evidence behind each result.</p>
       </div>
       {caseStudies.map((study) => (
         <article className="delivery-case-layout case-study" id={`case-${study.id}`} key={study.id} tabIndex={-1} aria-labelledby={`case-${study.id}-title`}>
@@ -132,7 +132,7 @@ function CaseStudiesSection() {
 }
 
 function ResumeSection() {
-  const [primary, ...secondary] = resumeDownloads;
+  const [primary] = resumeDownloads;
   const renderResume = ({ title, filename, className, description }: (typeof resumeDownloads)[number]) => (
     <article key={filename} className={`role-option ${className}`}>
       <h3>{title}</h3>
@@ -145,10 +145,6 @@ function ResumeSection() {
     <section className="role-chooser" id="resume" tabIndex={-1} aria-labelledby="role-chooser-title">
       <div className="role-chooser-intro"><h2 id="role-chooser-title">Resume</h2></div>
       <div className="role-chooser-grid primary-resume-grid">{renderResume(primary)}</div>
-      <details className="secondary-resources">
-        <summary>Technical Program Manager version</summary>
-        <div className="role-chooser-grid">{secondary.map(renderResume)}</div>
-      </details>
     </section>
   );
 }

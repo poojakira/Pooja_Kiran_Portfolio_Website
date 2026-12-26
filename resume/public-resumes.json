@@ -29,39 +29,5 @@
       "https://orcid.org/0009-0004-2010-9350"
     ],
     "metrics_scope": "Employment and externship outcomes are candidate-reported; Cerberus results are partner-verified."
-  },
-  {
-    "filename": "Pooja_Kiran_TPM_Resume.pdf",
-    "role": "secondary",
-    "title": "TECHNICAL PROGRAM MANAGER | ENGINEERING & TECHNOLOGY",
-    "pages": 2,
-    "git_blob": "0f982b4e09f6787dfe71c094080170204e990332",
-    "sha256": "b186cb3eeb4169ca7c0acb438eca26dbbc04f56b74dcb802aad665188490f3b8",
-    "source": "Owner-selected leadership resume PDF, December 1, 2026; employer label anonymized December 12, 2026; squad count removed December 23, 2026; official degree title and dates December 25, 2026",
-    "required_phrases": [
-      "Private Company (Confidential Employer)",
-      "Master of Science in Information Technology",
-      "Aug 2024",
-      "May 2026",
-      "Cloud Security Foundations",
-      "Student Worker III",
-      "Cerberus",
-      "5+ years of combined",
-      "3+ years full-time",
-      ">92%",
-      "30%",
-      "PARTIAL",
-      "Nov 18, 2026",
-      "No production-release claim",
-      "independent closure blocked"
-    ],
-    "required_urls": [
-      "https://www.linkedin.com/in/poojakiran/",
-      "https://github.com/poojakira",
-      "https://poojakira.github.io/Pooja_Kiran_Portfolio_Website/",
-      "https://orcid.org/0009-0004-2010-9350"
-    ],
-    "required_project_pins": true,
-    "metrics_scope": "Employment outcome metrics are candidate-reported; engineering verification is candidate-scoped."
   }
 ]

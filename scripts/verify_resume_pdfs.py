@@ -32,8 +32,10 @@ def text(pdf: Path) -> str:
 def main() -> None:
     roles = json.loads((ROOT / "resume/public-resumes.json").read_text())
     pins = json.loads((ROOT / "docs/project_evidence.json").read_text())
-    assert len(roles) == 2, "Expected one primary and one secondary resume"
-    assert [role["role"] for role in roles] == ["primary", "secondary"]
+    if [role["role"] for role in roles] != ["primary"]:
+        raise SystemExit("Expected one approved primary resume")
+    if {p.name for p in (ROOT / "public").glob("*.pdf")} != {roles[0]["filename"]}:
+        raise SystemExit("Unexpected public PDF set")
     # Confidential terms come from a CI secret so they are never committed.
     private_employer = [
         t for t in os.environ.get("CONFIDENTIAL_TERMS", "").split("|") if t.strip()
