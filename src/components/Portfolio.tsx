@@ -23,7 +23,7 @@ const navigation = [
 function Header() {
   return (
     <header className="site-header hero-header leadership-header">
-      <a className="brand" href="#home" aria-label="Pooja Kiran home">
+      <a className="brand" href="#home" aria-label="Pooja Kiran Product · AI Security · Partners, home">
         <span className="brand-mark" aria-hidden="true">PK</span>
         <span><strong>POOJA KIRAN</strong><small>PRODUCT · AI SECURITY · PARTNERS</small></span>
       </a>
@@ -138,7 +138,7 @@ function ResumeSection() {
       <h3>{title}</h3>
       <p>{description}</p><span className="resume-document-meta">2 pages · PDF · December 2026</span>
       <a className="role-option-action" href={asset(filename)} target="_blank" rel="noopener noreferrer"
-         aria-label={`View the ${title} resume PDF in a new tab`}>View Resume PDF <ArrowIcon /></a>
+         aria-label={`View Resume PDF, ${title} (opens in a new tab)`}>View Resume PDF <ArrowIcon /></a>
     </article>
   );
   return (

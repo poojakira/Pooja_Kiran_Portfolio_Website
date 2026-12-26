@@ -7,7 +7,7 @@ import time
 from pathlib import Path
 from urllib.parse import urljoin
 
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = os.environ.get("PORTFOLIO_BASE_URL", "https://poojakira.github.io/Pooja_Kiran_Portfolio_Website/")
@@ -47,6 +47,8 @@ with sync_playwright() as pw:
                                       is_mobile=width<500 and engine!="firefox", has_touch=width<500)
         page = context.new_page()
         errors = []
+        page.on("pageerror", lambda error: print("Page error:", error.name))
+        page.on("requestfailed", lambda r: print("Failed resource:", r.resource_type))
         page.on("pageerror", lambda error: errors.append(str(error)))
         response = page.goto(BASE, wait_until="networkidle", timeout=60000)
         require(response is not None and response.ok, f"{width}: homepage HTTP failed")
@@ -94,7 +96,7 @@ with sync_playwright() as pw:
             require(not page.locator(".mobile-navigation").get_attribute("open"), f"{width}: Escape failed")
             menu.click()
             page.get_by_role("navigation", name="Mobile navigation").get_by_role("link", name="Experience", exact=True).click()
-            require(page.evaluate("location.hash")=="#experience", f"{width}: mobile nav link failed")
+            page.wait_for_function("location.hash === '#experience'")
             require(page.locator(".mobile-navigation").get_attribute("open") is None, f"{width}: menu did not close")
         else:
             require(page.get_by_role("navigation", name="Primary navigation").is_visible(),
@@ -105,6 +107,8 @@ with sync_playwright() as pw:
                     f"{width}: primary navigation items")
         require(page.locator("main").get_by_text("Private Company (Confidential Employer)", exact=False).count()>0,
                 f"{width}: Private Company (Confidential Employer) missing")
+        expect(page.locator(".brand")).to_have_accessible_name("Pooja Kiran Product · AI Security · Partners, home")
+        expect(page.locator(".role-option-action")).to_have_accessible_name("View Resume PDF, " + page.locator(".role-option h3").inner_text() + " (opens in a new tab)")
         require(page.locator(".role-option-action").count()==len(roles), f"{width}: resume count")
         require(page.locator(".role-option-action:visible").count()==1, f"{width}: primary resume not isolated")
         require(page.locator("#work .leadership-project:visible").count()==3, f"{width}: featured project selection drift")
@@ -119,7 +123,7 @@ with sync_playwright() as pw:
                 urljoin(BASE, primary_resume.get_attribute("href") or "") == urljoin(BASE, roles[0]["filename"]),
                 f"{width}: primary resume link failed")
         page.locator(".hero-role-links").get_by_role("link", name="Partner co-development", exact=True).click()
-        require(page.evaluate("location.hash")=="#case-partner", f"{width}: case study navigation failed")
+        page.wait_for_function("location.hash === '#case-partner'")
         page.locator("#resume").scroll_into_view_if_needed()
         require(page.locator("#resume").is_visible(), f"{width}: resume navigation failed")
         page.screenshot(path=str(OUT/f"resumes-{width}.png"), animations="disabled")
@@ -138,14 +142,16 @@ with sync_playwright() as pw:
             nodes = explorer.locator(".architecture-nodes button")
             require(nodes.count()==6, f"{width}: incorrect architecture stage count")
             initial = explorer.locator(".architecture-detail h5").inner_text()
+            nodes.nth(2).scroll_into_view_if_needed()
             nodes.nth(2).focus()
+            expect(nodes.nth(2)).to_be_focused()
             nodes.nth(2).press("Enter")
-            require(nodes.nth(2).get_attribute("aria-pressed")=="true", f"{width}: stage selection failed")
+            expect(nodes.nth(2)).to_have_attribute("aria-pressed", "true")
             require(explorer.locator(".architecture-detail h5").inner_text()!=initial, f"{width}: stage details did not change")
             explorer.get_by_role("button", name="Next stage").click()
-            require(nodes.nth(3).get_attribute("aria-pressed")=="true", f"{width}: next stage failed")
+            expect(nodes.nth(3)).to_have_attribute("aria-pressed", "true")
             explorer.get_by_role("button", name="Previous").click()
-            require(nodes.nth(2).get_attribute("aria-pressed")=="true", f"{width}: previous stage failed")
+            expect(nodes.nth(2)).to_have_attribute("aria-pressed", "true")
             nodes.last.click()
             require(explorer.get_by_role("button", name="Next stage").is_disabled(), f"{width}: end state failed")
             nodes.first.click()
