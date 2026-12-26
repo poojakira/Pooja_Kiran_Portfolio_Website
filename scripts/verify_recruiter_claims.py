@@ -37,6 +37,8 @@ for pattern in (
     if re.search(pattern, active, re.IGNORECASE):
         fail("Excluded or unsupported active claim: " + pattern)
 terms = [t for t in os.environ.get("CONFIDENTIAL_TERMS", "").split("|") if t.strip()]
+if not terms:
+    print("CONFIDENTIAL_TERMS not set: employer disclosure check skipped")
 if any(term.lower() in active.lower() for term in terms):
     fail("Confidential employer disclosed in active content")
 
