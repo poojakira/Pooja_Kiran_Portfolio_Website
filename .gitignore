@@ -46,3 +46,5 @@ terraform.tfvars
 
 # TypeScript incremental build cache
 *.tsbuildinfo
+audit/live-evidence/
+__pycache__/

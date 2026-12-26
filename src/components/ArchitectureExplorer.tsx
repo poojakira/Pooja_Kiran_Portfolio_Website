@@ -50,7 +50,7 @@ export default function ArchitectureExplorer({ project }: { project: ProjectItem
       <div className="architecture-heading">
         <div>
           <p className="architecture-kicker">SYSTEM DESIGN / {project.id === "automotive" ? "AEGIS" : project.id.toUpperCase()}</p>
-          <h4 id={project.id + "-architecture-heading"}>Explore the architecture</h4>
+          <h4 id={project.id + "-architecture-heading"}>Explore the {project.name} architecture</h4>
         </div>
         <span className="architecture-scope">Guided walkthrough</span>
       </div>

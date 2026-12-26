@@ -1,11 +1,11 @@
 "use client";
 
-import { resume, resumeDownloads, trustChain, type ProjectItem } from "@/data/resume";
+import { caseStudies, outcomes, resume, resumeDownloads, trustChain, type ProjectItem } from "@/data/resume";
 import ArchitectureExplorer from "@/components/ArchitectureExplorer";
 
 const basePath = process.env.NODE_ENV === "production" ? "/Pooja_Kiran_Portfolio_Website" : "";
 const asset = (path: string) => `${basePath}/${path.replace(/^\//, "")}`;
-const tpmResumeUrl = asset(resumeDownloads[1].filename);
+const primaryResumeUrl = asset(resumeDownloads[0].filename);
 
 function ArrowIcon() {
   return (
@@ -16,13 +16,8 @@ function ArrowIcon() {
 }
 
 const navigation = [
-  ["#about", "About"], ["#experience", "Experience"], ["#work", "Projects"],
-  ["#education", "Education"], ["#explore", "Resume"], ["#contact", "Contact"]
-] as const;
-
-const leadershipMetrics = [
-  { value: ">92%", label: "Milestones delivered on time" },
-  { value: "30%", label: "Lower post-release defect escape rate" }
+  ["#case-studies", "Case Studies"], ["#work", "Security Products"], ["#experience", "Experience"],
+  ["#research", "Research"], ["#resume", "Resume"], ["#contact", "Contact"]
 ] as const;
 
 function Header() {
@@ -30,12 +25,12 @@ function Header() {
     <header className="site-header hero-header leadership-header">
       <a className="brand" href="#home" aria-label="Pooja Kiran home">
         <span className="brand-mark" aria-hidden="true">PK</span>
-        <span><strong>POOJA KIRAN</strong><small>TECHNICAL PROGRAM MANAGEMENT</small></span>
+        <span><strong>POOJA KIRAN</strong><small>PRODUCT · AI SECURITY · PARTNERS</small></span>
       </a>
       <nav className="site-nav" aria-label="Primary navigation">
         {navigation.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
       </nav>
-      <a className="resume-pill hero-talk" href="#contact">Contact</a>
+      <a className="resume-pill hero-talk" href={primaryResumeUrl} target="_blank" rel="noopener noreferrer">Resume</a>
       <details className="mobile-navigation" onKeyDown={(event) => {
         if (event.key === "Escape") {
           event.currentTarget.open = false;
@@ -61,19 +56,14 @@ function Hero() {
       <div className="hero-copy-reference">
         <p className="hero-overline">POOJA KIRAN · TEMPE, ARIZONA</p>
         <h1 className="hero-dual-heading">Technical Program Manager</h1>
-        <p className="hero-role-line">Software Delivery · Cross-Functional Engineering · API Security</p>
-        <p className="hero-reference-subtitle">3+ years of full-time industry experience across technical program delivery and software engineering. My approach prioritizes scope, schedule, resource planning, stakeholder alignment and release readiness, supported by cost estimation experience from an academic externship.</p>
+        <p className="hero-role-line">Product Management · AI Security · Partner Enablement</p>
+        <p className="hero-reference-subtitle">{resume.intro}</p>
         <div className="hero-reference-actions">
-          <a className="hero-primary" href={tpmResumeUrl} target="_blank" rel="noopener noreferrer">View primary resume <ArrowIcon /></a>
+          <a className="hero-primary" href={primaryResumeUrl} target="_blank" rel="noopener noreferrer">View primary resume <ArrowIcon /></a>
           <a className="hero-secondary" href={`mailto:${resume.email}`}>Email Pooja</a>
         </div>
-        <div className="hero-role-links">
-          <a href="#explore">Resume</a>
-          <a href="#delivery">Delivery case study</a>
-        </div>
-        <div className="hero-proof-strip" id="impact" aria-label="Professional delivery scope and outcomes">
-          {leadershipMetrics.map((metric) => <div key={metric.label}><strong>{metric.value}</strong><span>{metric.label}</span></div>)}
-          <small>Schedule and quality outcomes from my TPM role at a confidential employer (self-reported). Cost planning evidence from a separate academic externship is documented below.</small>
+        <div className="hero-role-links" aria-label="Selected case studies">
+          {caseStudies.map((study) => <a key={study.id} href={`#case-${study.id}`}>{study.label}</a>)}
         </div>
       </div>
       <figure className="hero-photo-reference">
@@ -85,49 +75,64 @@ function Hero() {
   );
 }
 
-function DeliveryCase() {
+function OutcomesSection() {
   return (
-    <section className="delivery-case" id="delivery" tabIndex={-1} aria-labelledby="delivery-case-heading">
+    <section className="outcomes-section" id="outcomes" tabIndex={-1} aria-labelledby="outcomes-heading">
       <div className="delivery-case-heading">
-        <p className="eyebrow">Program management evidence</p>
-        <h2 id="delivery-case-heading">Scope, cost and schedule</h2>
+        <h2 id="outcomes-heading">Outcomes and how they are supported</h2>
+        <p className="outcomes-intro">Each figure is labeled by its source. Only the partner result has outside confirmation. Engineering test results are listed with each product, not here.</p>
       </div>
-      <div className="delivery-case-layout">
-        <dl className="delivery-case-facts">
-          <div><dt>Role</dt><dd>Technical Program Manager</dd></div>
-          <div><dt>When</dt><dd>Aug 2023 – Jul 2024</dd></div>
-          <div><dt>Scope</dt><dd>Software, cloud, and API delivery</dd></div>
-          <div><dt>Stakeholders</dt><dd>Client teams in the U.S. and India</dd></div>
-        </dl>
-        <div className="delivery-case-copy">
-          <h3>Scope and resource planning | Full-time TPM</h3>
-          <p>I turned requirements and roadmaps into sprint commitments and resource plans. I tracked dependencies across engineering, QA, and design, and used weekly reports on delivery pace, capacity, and risk to align client teams on phased releases.</p>
-          <h3>Schedule and delivery governance | Full-time TPM</h3>
-          <p>I added API security reviews, threat modeling, and automated release checks. I also used root-cause analysis to follow up on defects. During this period, over 92% of milestones were delivered on time and the post-release defect escape rate fell by 30%.</p>
-          <p className="delivery-case-note">Professional outcomes are self-reported. Employer name is confidential.</p>
-          <h3>Scope, cost and schedule trade-offs | Separate academic externship</h3>
-          <p>As Business &amp; Compliance Lead in the Honeywell Aerospace × ASU Technology Innovation Lab externship (Aug–Dec 2025), I developed a $120,000 proposed implementation plan for the first year and a phased 12-month roadmap. I evaluated four enterprise platforms against security and compliance requirements and presented costs, platform alternatives and implementation risks in three evaluator presentations. This was a proposed plan, not an approved budget or actual expenditure.</p>
-        </div>
-      </div>
+      <ul className="outcomes-grid">
+        {outcomes.map((item) => (
+          <li key={item.label}>
+            <strong>{item.value}</strong>
+            <span className="outcome-label">{item.label}</span>
+            <span className={`evidence-tag evidence-${item.evidence === "Partner-verified" ? "verified" : "reported"}`}>{item.evidence}</span>
+            <span className="outcome-note">{item.note} <a href={`#case-${item.caseStudy}`}>Case study</a></span>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
 
-function AboutSection() {
+function CaseStudiesSection() {
   return (
-    <section className="about-section" id="about" tabIndex={-1} aria-labelledby="about-heading">
-      <div className="about-intro" data-reveal>
-        <h2 id="about-heading">{resume.about.title}</h2>
+    <section className="delivery-case case-studies" id="case-studies" tabIndex={-1} aria-labelledby="case-studies-heading">
+      <div className="delivery-case-heading">
+        <h2 id="case-studies-heading">Product case studies</h2>
+        <p className="outcomes-intro">Each one starts with a short summary. Open the details for context, decisions, results, limitations and evidence.</p>
       </div>
-      <div className="about-copy" data-reveal>
-        {resume.about.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
-      </div>
+      {caseStudies.map((study) => (
+        <article className="delivery-case-layout case-study" id={`case-${study.id}`} key={study.id} tabIndex={-1} aria-labelledby={`case-${study.id}-title`}>
+          <dl className="delivery-case-facts">
+            <div><dt>Focus</dt><dd>{study.label}</dd></div>
+            <div><dt>Organization</dt><dd>{study.organization}</dd></div>
+            <div><dt>Role</dt><dd>{study.role}</dd></div>
+            <div><dt>When</dt><dd>{study.dates}</dd></div>
+          </dl>
+          <div className="delivery-case-copy">
+            <h3 id={`case-${study.id}-title`} className="case-study-title">{study.title}</h3>
+            <p>{study.summary}</p>
+            <p className="delivery-case-note"><strong>Evidence status:</strong> {study.evidenceStatus}</p>
+            <details className="case-study-details">
+              <summary>Context, decisions, results and limitations</summary>
+              <dl className="case-study-sections">
+                {study.sections.map(([term, text]) => <div key={term}><dt>{term}</dt><dd>{text}</dd></div>)}
+              </dl>
+              <ul className="case-study-evidence" aria-label="Supporting evidence">
+                {study.evidence.map((item) => <li key={item.label}>{item.href ? <a href={item.href} target="_blank" rel="noopener noreferrer">{item.label} ↗</a> : item.label}</li>)}
+              </ul>
+            </details>
+          </div>
+        </article>
+      ))}
     </section>
   );
 }
 
 function ResumeSection() {
-  const primary = resumeDownloads[1];
+  const [primary, ...secondary] = resumeDownloads;
   const renderResume = ({ title, filename, className, description }: (typeof resumeDownloads)[number]) => (
     <article key={filename} className={`role-option ${className}`}>
       <h3>{title}</h3>
@@ -137,12 +142,12 @@ function ResumeSection() {
     </article>
   );
   return (
-    <section className="role-chooser" id="explore" tabIndex={-1} aria-labelledby="role-chooser-title">
+    <section className="role-chooser" id="resume" tabIndex={-1} aria-labelledby="role-chooser-title">
       <div className="role-chooser-intro"><h2 id="role-chooser-title">Resume</h2></div>
       <div className="role-chooser-grid primary-resume-grid">{renderResume(primary)}</div>
       <details className="secondary-resources">
-        <summary>Additional resume versions</summary>
-        <div className="role-chooser-grid">{resumeDownloads.filter(item => item.filename !== primary.filename).map(renderResume)}</div>
+        <summary>Technical Program Manager version</summary>
+        <div className="role-chooser-grid">{secondary.map(renderResume)}</div>
       </details>
     </section>
   );
@@ -162,7 +167,7 @@ function ProjectScene({ project }: { project: ProjectItem }) {
         <div className="project-title-block">
           <h3>{project.name}</h3>
           <p className="project-value">{projectValue[project.id]}</p>
-          <p className="project-status">Independent engineering · PARTIAL release assessment</p>
+          <p className="project-status">Independent product · not commercially released · PARTIAL release assessment</p>
           <div className="project-quick-links">
             <a href={project.caseStudy} target="_blank" rel="noopener noreferrer">Verification report <ArrowIcon /></a>
             <a href={project.repository} target="_blank" rel="noopener noreferrer">Repository <ArrowIcon /></a>
@@ -202,8 +207,8 @@ function WorkSection() {
   return (
     <section className="work-section" id="work" tabIndex={-1}>
       <div className="section-intro light" data-reveal>
-        <h2>Selected security engineering projects</h2>
-        <p>Independent projects focused on AI agent authorization, cloud identity and model supply chain security. Expand each case study to review architecture, tests and limitations.</p>
+        <h2>Security products</h2>
+        <p>Independent products I built for AI agent developers and security reviewers. None is commercially released or used by paying customers. Each release assessment remains PARTIAL, and the limitations are listed with the evidence.</p>
 
       </div>
       <div className="project-list">
@@ -330,24 +335,6 @@ function ExperienceSection() {
   );
 }
 
-function SkillsSection() {
-  return (
-    <section className="skills-section" id="skills" tabIndex={-1}>
-      <div className="section-intro" data-reveal>
-        <h2>Skills</h2>
-      </div>
-      <div className="skills-grid">
-        {resume.skillGroups.map((group) => (
-          <article key={group.label} data-reveal>
-            <h3>{group.label}</h3>
-            <div>{group.items.map((item) => <span key={item}>{item}</span>)}</div>
-          </article>
-        ))}
-      </div>
-    </section>
-  );
-}
-
 function EducationSection() {
   return (
     <section className="education-section" id="education" tabIndex={-1}>
@@ -364,34 +351,11 @@ function EducationSection() {
           </article>
         ))}
       </div>
-    </section>
-  );
-}
-
-function AcademicParticipationSection() {
-  const item = resume.academicParticipation;
-
-  return (
-    <section className="academic-section" id="academic-participation">
-      <div className="section-intro" data-reveal>
-        <h2>Academic projects and credentials</h2>
-      </div>
-      <div className="academic-layout">
-        <article className="academic-card" data-reveal>
-          <span className="panel-label">{item.role} · {item.dates}</span>
-          <h3>{item.title}</h3>
-          <p className="academic-org">{item.organization}</p>
-          <p>{item.description}</p>
-          <p className="academic-scope"><strong>Participation scope:</strong> {item.scope}</p>
-          <div className="academic-tags" aria-label="Academic participation focus areas">
-            {item.tags.map((tag) => <span key={tag}>{tag}</span>)}
-          </div>
-        </article>
-        <aside className="academic-credentials" data-reveal>
-          <span className="panel-label">Credentials</span>
-          {resume.certifications.map((cert) => <p key={cert}>{cert}</p>)}
-        </aside>
-      </div>
+      <p className="education-note">{resume.securityLearning}</p>
+      <ul className="education-credentials">
+        {resume.certifications.map((cert) => <li key={cert}>{cert}</li>)}
+        <li>{resume.academicParticipation.role}, {resume.academicParticipation.title} ({resume.academicParticipation.dates}). {resume.academicParticipation.scope}</li>
+      </ul>
     </section>
   );
 }
@@ -404,17 +368,23 @@ function ResearchSection() {
       </div>
       <div className="academic-layout">
         <article className="academic-card" data-reveal>
+          <span className="panel-label">EPS Research · Nov 2026 – Present · Contributor</span>
+          <h3>AI agent security and governance</h3>
+          <p>I write security requirements and acceptance criteria for governance research on AI agents, and report test results and open risks. The work is unpublished. <a href="#case-governance">Read the role summary</a>.</p>
+          <a href="https://www.eps-research.com/about/" target="_blank" rel="noopener noreferrer">EPS Research contributors ↗</a>
+        </article>
+        <article className="academic-card" data-reveal>
           <span className="panel-label">IEEE INDICON 2023 · First-listed author</span>
           <h3>A Personalized E-Learning System Using Reinforcement Learning Through Satellite</h3>
           <p>Adaptive mathematics learning using Q-learning, evaluated across three learner scenarios and ten episodes each.</p>
           <a href="https://ieeexplore.ieee.org/document/10440852" target="_blank" rel="noopener noreferrer">IEEE publication ↗</a>
         </article>
-        <aside className="academic-credentials" data-reveal>
+        <div className="academic-credentials" data-reveal>
           <span className="panel-label">Sponsored undergraduate research</span>
           <h3>KSCST 46th Series · 2023</h3>
           <p>Contributed adaptive learning software to Karnataka State Council for Science and Technology (KSCST) funded project 46S_BE_5506 and coordinated research documentation under Dr. Jayahar Sivasubramanian.</p>
           <a href={resume.links.orcid} target="_blank" rel="noopener noreferrer">Research record on ORCID ↗</a>
-        </aside>
+        </div>
         <article className="academic-card"><span className="panel-label">IOSR-JCE · 2023 · Co-author</span><h3>Smart Charge Pro</h3><p>Research on electric vehicle charging infrastructure.</p><a href={resume.links.orcid} target="_blank" rel="noopener noreferrer">Research profile on ORCID ↗</a></article>
       </div>
     </section>
@@ -427,12 +397,12 @@ function ContactSection() {
       <div className="contact-copy recruiter-contact" data-reveal>
         <h2>Contact Pooja</h2>
         <p>
-          I&apos;m seeking full-time Technical Program Management opportunities in software, security and AI. Based in Arizona, I&apos;m open to nationwide relocation for on-site or hybrid work.
+          I&apos;m looking for full-time technical program and product management roles in security and AI, including partner-facing work. I&apos;m based in Arizona and open to relocating for on-site or hybrid roles.
         </p>
       </div>
       <div className="contact-actions" data-reveal>
         <a className="button button-dark" href={`mailto:${resume.email}`}>Email Pooja <ArrowIcon /></a>
-        <a className="button button-light" href="#explore">View Resume</a>
+        <a className="button button-light" href="#resume">View Resume</a>
         <a href={resume.links.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         <a href={resume.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         <a href={resume.links.orcid} target="_blank" rel="noopener noreferrer">ORCID ↗</a>
@@ -453,15 +423,13 @@ export default function Portfolio() {
       <Header />
       <main id="main" tabIndex={-1}>
         <Hero />
-        <AboutSection />
-        <SkillsSection />
-        <ExperienceSection />
-        <DeliveryCase />
+        <OutcomesSection />
+        <CaseStudiesSection />
         <WorkSection />
-        <div className="technical-deep-dives"><details><summary>Explore two detailed technical case studies and my decision framework</summary><InvestigationCaseStudy /><SecurityReviewCaseStudy /><DecisionPath /></details></div>
+        <div className="technical-deep-dives"><details><summary>Two detailed technical walkthroughs and my security review framework</summary><InvestigationCaseStudy /><SecurityReviewCaseStudy /><DecisionPath /></details></div>
+        <ExperienceSection />
         <EducationSection />
         <ResearchSection />
-        <AcademicParticipationSection />
         <ResumeSection />
         <ContactSection />
       </main>

@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import os
 import re
 from pathlib import Path
 
@@ -13,111 +14,140 @@ explorer_path = ROOT / "src/components/ArchitectureExplorer.tsx"
 active = data + ui + layout + explorer_path.read_text(encoding="utf-8")
 evidence = json.loads((ROOT / "docs/project_evidence.json").read_text())
 projects = json.JSONDecoder().raw_decode(data.split("projects: ", 1)[1])[0]
+experience = json.JSONDecoder().raw_decode(data.split("experience: ", 1)[1])[0]
 resumes = json.loads((ROOT / "resume/public-resumes.json").read_text())
+HEADLINE = (
+    "Technical Program Manager | Product Management, AI Security & Partner Enablement"
+)
+
+
+def fail(message: str) -> None:
+    raise SystemExit(message)
+
 
 for pattern in (
     r"Project MAX|Technical Project Assistant \| MAX",
     r"Information Technology\s*\(Security\)",
+    r"\bM\.S\.,?\s+(?:in\s+)?Information Technology",
     r"96\.15|40% reduction|60% detection|100% secure|\$120K",
+    r"Bharadwaj\b",
+    r"\u2014",
+    r"enterprise-scale|market leader|proven track record",
 ):
     if re.search(pattern, active, re.IGNORECASE):
-        raise SystemExit("Excluded or unsupported active claim: " + pattern)
+        fail("Excluded or unsupported active claim: " + pattern)
+terms = [t for t in os.environ.get("CONFIDENTIAL_TERMS", "").split("|") if t.strip()]
+if not terms:
+    print("CONFIDENTIAL_TERMS not set: employer disclosure check skipped")
+if any(term.lower() in active.lower() for term in terms):
+    fail("Confidential employer disclosed in active content")
 
 for phrase in (
-    "5+ years of combined",
-    "3+ years of full-time",
+    "3+ years of industry experience",
     "Private Company (Confidential Employer)",
     "Student Worker III – IT Grader",
-    "M.S., Information Technology",
+    "AI Security & Governance (Contributor)",
+    "Master of Science in Information Technology",
+    "Aug 2024 – May 2026",
     "Cloud Architecting",
     "Cloud Security Foundations",
     "1,755",
     ">92%",
     "30%",
-    "owner-reported",
+    "Candidate-reported",
+    "Partner-verified",
+    "External collaboration verification available upon request.",
+    "did not test whether the partner's detector finds real attacks",
+    "was not a production deployment",
+    "not an approved budget, actual spending, funding received or savings",
+    "unpublished",
+    "I do not claim final approval authority",
     "absent legacy TestRulesModule",
     "hosted regression passed Dec 1",
     "hosted Colab execution remains unverified",
-    "November 18, 2026 reviewed candidate",
     "Dr. Jayahar Sivasubramanian",
     "Smart Charge Pro",
     "<ArchitectureExplorer project={project} />",
 ):
     if phrase not in active:
-        raise SystemExit("Missing current portfolio context: " + phrase)
+        fail("Missing current portfolio context: " + phrase)
 
-if (
-    "Technical Program Manager | Software Delivery, Cross-Functional Engineering"
-    " & API Security"
-) not in data:
-    raise SystemExit("Primary identity drift")
+if f'headline: "{HEADLINE}"' not in data:
+    fail("Primary identity drift")
+if "Product Manager" in " ".join(item["role"] for item in experience):
+    fail("Experience must not list a Product Manager employment title")
 if any(phrase in ui for phrase in ("3 squads", "item.score")):
-    raise SystemExit("Retired recruiter-facing content")
-experience = json.JSONDecoder().raw_decode(data.split("experience: ", 1)[1])[0]
-if len(experience) != 5:
-    raise SystemExit("Expected five selected experience entries")
-externships = [
-    item for item in experience if item["role"] == "Business & Compliance Lead"
-]
-if len(externships) != 1:
-    raise SystemExit("Expected one explicitly identified externship")
-externship = externships[0]
+    fail("Retired recruiter-facing content")
+if len(experience) != 6:
+    fail("Expected six experience entries matching the primary resume")
+for item in experience:
+    if len(item["bullets"]) != 3:
+        fail("Each experience entry must have three bullets: " + item["role"])
+eps = [item for item in experience if item["organization"] == "EPS Research"]
+if len(eps) != 1 or eps[0]["role"] != "AI Security & Governance (Contributor)":
+    fail("EPS Research designation drift")
+externship = [i for i in experience if i["role"] == "Business & Compliance Lead"]
 if (
-    externship["organization"] != "Honeywell Aerospace × Arizona State University"
-    or externship["dates"] != "Aug 2025 – Dec 2025"
-    or "not an approved or managed budget" not in externship["detail"]
-    or "$120,000 proposed implementation plan" not in " ".join(externship["bullets"])
-    or "not an approved budget or actual expenditure" not in ui
-    or active.count("$120,000") != 2
-    or "12-month implementation roadmap" not in " ".join(externship["bullets"])
-    or "AEROSEC" not in " ".join(externship["bullets"])
-    or active.count("AEROSEC") != 1
-    or "12-month roadmap" not in ui
-    or any(
-        "$120,000" in " ".join(item["bullets"])
-        for item in experience
-        if item is not externship
-    )
+    len(externship) != 1
+    or externship[0]["organization"] != "Honeywell Aerospace × Arizona State University"
+    or "not an approved or managed budget" not in externship[0]["detail"]
+    or "$120,000 proposed first-year implementation plan"
+    not in " ".join(externship[0]["bullets"])
 ):
-    raise SystemExit("Externship cost claim or provenance boundary drift")
-if ui.count("leadershipMetrics.map(") != 1:
-    raise SystemExit("Leadership metrics must be rendered exactly once")
+    fail("Externship cost claim or provenance boundary drift")
+for match in re.finditer(r"\$120,000", data):
+    window = data[max(0, match.start() - 80) : match.end() + 80].lower()
+    if "propos" not in window:
+        fail("$120,000 appears without proposal context")
+
+outcomes = re.findall(r'evidence: "([^"]+)"', data.split("export const outcomes", 1)[1])
+if len(outcomes) != 6 or outcomes.count("Partner-verified") != 1:
+    fail("Outcome attribution drift: exactly one partner-verified outcome expected")
+if "Engineering verification" in outcomes:
+    fail("Test counts must not be presented as professional outcomes")
+case_ids = re.findall(r'^    id: "(\w+)",$', data, re.MULTILINE)
+if case_ids[:4] != ["partner", "discovery", "governance", "delivery"]:
+    fail("Expected the four approved case studies in order")
 
 if len(projects) != 4 or len(evidence["projects"]) != 4:
-    raise SystemExit("Expected four source-scoped project records")
+    fail("Expected four source-scoped project records")
 for project, pin in zip(projects, evidence["projects"], strict=True):
     if project["sourceCommit"] != pin["source_commit"]:
-        raise SystemExit("Project source drift: " + project["name"])
+        fail("Project source drift: " + project["name"])
     if project["caseStudy"] != pin["assessment_url"]:
-        raise SystemExit("Project evidence drift: " + project["name"])
+        fail("Project evidence drift: " + project["name"])
     if project["releaseStatus"] != pin["release_decision"]:
-        raise SystemExit("Project release decision drift")
+        fail("Project release decision drift")
     if project["releaseStatus"] != "PARTIAL":
-        raise SystemExit("Unverified release status")
+        fail("Unverified release status")
     if project["verificationDate"] != evidence["verification_date"]:
-        raise SystemExit("Project verification date drift")
+        fail("Project verification date drift")
     metrics = " ".join(project["metrics"])
     if str(pin["passed"]) not in metrics:
-        raise SystemExit("Project passing-test drift: " + project["name"])
+        fail("Project passing-test drift: " + project["name"])
     if f"{pin['coverage_percent']:.2f}%" not in metrics:
-        raise SystemExit("Project coverage drift: " + project["name"])
-
+        fail("Project coverage drift: " + project["name"])
 if "BLOCKED" not in projects[2]["limitations"]:
-    raise SystemExit("Independent security review blocker missing")
+    fail("Independent security review blocker missing")
 if sum(pin["passed"] for pin in evidence["projects"]) != 1755:
-    raise SystemExit("Aggregate reviewed-candidate count drift")
-if len(resumes) != 4:
-    raise SystemExit("Expected four approved public resumes")
+    fail("Aggregate reviewed-candidate count drift")
+
+if [r["role"] for r in resumes] != ["primary", "secondary"]:
+    fail("Expected one primary and one secondary approved resume")
+if resumes[0]["title"] != HEADLINE:
+    fail("Primary resume headline differs from site identity")
+if "resumeDownloads[0].filename" not in ui:
+    fail("Primary resume link must use the first approved download")
+downloads = re.findall(r'"filename": "([^"]+)"', data.split("resumeDownloads", 1)[1])
+if downloads != [r["filename"] for r in resumes]:
+    fail("Resume download order differs from the approved manifest")
 expected = {item["filename"] for item in resumes}
 actual = {path.name for path in (ROOT / "public").glob("*.pdf")}
 if actual != expected:
-    raise SystemExit("Public PDF set differs from the approved manifest")
+    fail("Public PDF set differs from the approved manifest")
 for item in resumes:
-    name = item["filename"]
-    if name not in data:
-        raise SystemExit("Resume is not linked: " + name)
-    body = (ROOT / "public" / name).read_bytes()
+    body = (ROOT / "public" / item["filename"]).read_bytes()
     if hashlib.sha256(body).hexdigest() != item["sha256"]:
-        raise SystemExit("Approved PDF bytes changed: " + name)
+        fail("Approved PDF bytes changed: " + item["filename"])
 
 print("Active portfolio evidence, release boundaries and approved PDFs verified")

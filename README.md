@@ -2,32 +2,43 @@
 
 # Pooja Kiran Portfolio Website
 
-Pooja Kiran's canonical technical program management, engineering and AI research portfolio, built with Next.js, React, TypeScript, and an on-demand Three.js environment. The canonical public URL is [GitHub Pages](https://poojakira.github.io/Pooja_Kiran_Portfolio_Website/); other dashboard or preview sites are supporting evidence surfaces, not alternate professional homepages.
+Pooja Kiran's professional portfolio, built with Next.js, React and TypeScript and published on [GitHub Pages](https://poojakira.github.io/Pooja_Kiran_Portfolio_Website/).
 
 ## Content and identity
 
-Experience spans 5+ years of combined software engineering, technical program delivery and applied research since January 2021, including 3+ years of full-time professional experience and one year as a Technical Program Manager. Overlapping roles are not added together. The homepage presents Technical Program Manager, Security & AI as the primary professional identity, links directly to the approved Security TPM resume, and highlights the owner's reported >92% on-time milestone delivery and 30% defect-escape reduction at a private company (confidential employer). A professional case study explains the scope and the owner's contributions. The independent engineering section features three selected projects and retains the fourth project and 1,755 passing individual tests across four reviewed candidates in an expandable evidence section. The [engineering evidence register](docs/ENGINEERING_EVIDENCE.md) distinguishes reviewed candidate metrics from hosted default-branch verification.
+The public headline is **Technical Program Manager | Product Management, AI Security & Partner Enablement**. It describes competencies; the employment titles shown are the ones actually held, and none is a Product Manager title.
 
-The master's degree is **M.S. in Information Technology**, without a security specialization. The Experience section presents two full-time roles at a private company (confidential employer), part-time ASU employment, short-term collaboration, and a separately labeled Honeywell Aerospace × ASU Technology Innovation Lab externship. The externship supplies cost-planning evidence through a $120,000 proposed implementation plan, not an approved budget or actual expenditure. Independent engineering and volunteer research are presented separately from employment. Grades are omitted from the web education cards; approved resume PDFs remain unchanged.
+All professional claims live in `src/data/resume.ts`, and the page, metadata and checks read from that file. The homepage leads with six outcomes, each labeled by its source. One outcome is partner-verified: the Cerberus founder confirmed it in writing. Five are candidate-reported and have no published records behind them. Test counts are kept with each product's evidence and are not presented as professional outcomes.
 
-The public resume choices are [Technical Program Manager](https://poojakira.github.io/Pooja_Kiran_Portfolio_Website/Pooja_Kiran_TPM_Resume.pdf), [Security Technical Program Manager](https://poojakira.github.io/Pooja_Kiran_Portfolio_Website/Pooja_Kiran_Security_TPM_Resume.pdf), [Research Program Manager](https://poojakira.github.io/Pooja_Kiran_Portfolio_Website/Pooja_Kiran_Research_Program_Manager_Resume.pdf), and [Detailed Technical Program Manager](https://poojakira.github.io/Pooja_Kiran_Portfolio_Website/Pooja_Kiran_TPM_Expanded_Resume.pdf). The two superseded PDFs have been removed from the deployed public directory; historical Git records remain intact. The four owner-selected two-page leadership PDFs use the anonymized employer label Private Company (Confidential Employer); `resume/public-resumes.json` pins their SHA-256 digests and `src/data/resume.ts` preserves their download links.
+There are four case studies:
 
-The four independent project records cover **Agent → Tool**, **Identity → Authority**, **Artifact → Runtime**, and **Telemetry → Investigation**. Their November 18, 2026 verification records identify exact reviewed candidates, immutable manifests and limitations in [the evidence pins](docs/project_evidence.json). The reviewed local candidate results are MCP 834 passed, IAM 272 passed / 3 skipped, HF 317 passed / 3 skipped plus 6 separate native subtests, and Aegis 332 passed. Each candidate remains **PARTIAL**; none is represented as merged main, a production release or a public hosted full application. HF independent security closure remains blocked; Aegis hosted CI was unverified in the original November record; the separate [December 1 hosted regression](https://github.com/poojakira/Pooja_Kiran_Portfolio_Website/actions/runs/46730578320) reproduced 332 passing tests at 82.47% coverage.
+| Case study | Evidence status |
+| --- | --- |
+| Partner co-development: Cerberus × MCP Agent Security Gateway | Partner-verified identity attribution and replay results; detector effectiveness and production use not assessed |
+| Customer discovery: Honeywell Aerospace × ASU externship | Candidate-reported; course structure matches the syllabus; the $120,000 figure is a proposal only |
+| Security governance: EPS Research | Role is public; research is unpublished and not described |
+| Delivery: Private Company (Confidential Employer) | Candidate-reported; employer kept confidential |
 
-Project descriptions combine Google XYZ's concrete outcome/measurement/action structure with STAR's engineering challenge and action context. Tests and coverage measure repository verification scope, not field effectiveness, customer adoption or business impact. Existing project development dates and release boundaries are preserved; professional experience is aligned with the owner's current resume. The project presentation preserves four interactive, keyboard-accessible architecture explorers with six documented stages each inside expandable technical case studies. The November 18 reviewed-candidate SVGs remain archived evidence assets and are not displayed in the project cards. Their byte identity is still checked against the source manifest. Free-CPU notebooks run constrained actual-engine fixtures; committed cells executed locally, while hosted Colab execution remains unverified.
+The degree is shown as **Master of Science in Information Technology**, Arizona State University, Aug 2024 – May 2026. Security coursework and credentials are listed separately from the degree title.
 
-`public/pooja-portrait.webp` is the supplied portrait and the current social-share image. The obsolete role-labelled share cards and their automatic rendering workflow have been retired. The scene does not replace Pooja's identity with an invented character.
+## Resumes
 
-## Two ways to explore
+| Resume | Role |
+| --- | --- |
+| [Product Management, AI Security & Partner Enablement](https://poojakira.github.io/Pooja_Kiran_Portfolio_Website/Pooja_Kiran_Product_Manager_Resume.pdf) | Primary |
+| [Technical Program Manager](https://poojakira.github.io/Pooja_Kiran_Portfolio_Website/Pooja_Kiran_TPM_Resume.pdf) | Secondary |
 
-- **Recruiter view:** direct Security TPM resume and contact links, a professional delivery case study, five selected experience entries, and concise education and research. Other approved resumes remain available in a disclosure.
-- **Architecture explorers:** select documented input, decision, execution and evidence stages with native controls. These are educational walkthroughs of the actual documented designs, not running backend engines or fabricated telemetry.
+The Security TPM, Research Program Manager and Detailed TPM PDFs were retired on December 25, 2026 to cut overlapping versions; Git history keeps them. `resume/public-resumes.json` pins each approved PDF by SHA-256 and lists the phrases and links it must contain. `scripts/verify_resume_pdfs.py` rejects a security-specialization degree title, an abbreviated degree, the retired squad count, a cost figure without proposal context, budget/revenue/savings wording, and (through the `CONFIDENTIAL_TERMS` repository secret) the confidential employer name.
 
-Interactive gateway, identity, artifact and investigation architecture walkthroughs run locally in the browser. They do not call project backends, inspect uploaded artifacts, run live security scans or report live security events. Source architecture and verification reports are linked for actual implementation details.
+## Security products
+
+The four independent product records cover agent tool authorization, cloud identity review, model artifact inspection and synthetic investigation. Their November 18, 2026 verification records identify exact reviewed candidates, immutable manifests and limitations in [the evidence pins](docs/project_evidence.json): MCP 834 passed, IAM 272 passed / 3 skipped, HF 317 passed / 3 skipped plus 6 separate native subtests, and Aegis 332 passed. Each remains **PARTIAL**. None is represented as merged main, a commercial release or a hosted application. Tests and coverage measure repository verification scope, not customer adoption or business impact.
+
+Interactive architecture walkthroughs run locally in the browser. They do not call project backends or report live security events.
 
 ## Development and verification
 
-Use Node.js 22, matching the GitHub Actions workflows, and Python 3 for the repository security scan.
+Use Node.js 22, matching the GitHub Actions workflows, and Python 3 for the repository checks. `verify_resume_pdfs.py` also needs poppler (`pdftotext`, `pdfinfo`).
 
 ```bash
 npm ci
@@ -41,6 +52,7 @@ npm run typecheck
 npm run build
 python3 scripts/security_scan.py
 python3 scripts/verify_recruiter_claims.py
+python3 scripts/verify_resume_pdfs.py
 python3 -m pip install ruff==0.8.4
 python3 -m ruff check scripts
 python3 -m ruff format --check scripts
@@ -65,13 +77,13 @@ Never commit tokens, cloud access keys, private keys, or populated credential fi
 External links opened in a new tab use restrictive relationship attributes. A meta Content Security Policy provides the restrictions supported by this static host; response headers and platform-level controls are governed by GitHub Pages. Dependabot checks npm and GitHub Actions dependencies. Dependency advisories and workflow results should be reviewed for the current commit, rather than inferred from historical audit notes.
 
 
-## Historical evidence — October 14 records (superseded for display), 2026 UTC
+## Historical evidence: October 14, 2026 records (superseded for display)
 
 The October resume/portfolio source cited MCP Gateway **782 passing Python 3.12 CI tests at 81.93% coverage from the same October 10, 2026 UTC run**, AWS Agent Identity Guard **247 collected / 244 passed / 3 skipped**, and HF Model Provenance Scanner **260 passed / 1 skipped at 75.67% coverage**. Those results are historical; the active résumé and project descriptions use the November 18 evidence pins above. These are bounded repository verification results, not customer-deployment or universal security-effectiveness claims.
 
 The three October PNGs were historically synchronized from immutable source snapshots. They have been retired from the active website. The four November candidate SVG panels are verified against the [current source manifest](docs/poster_sources.json) by read-only `Poster Source Sync` CI.
 
-The four active two-page PDFs are the owner-selected December 1 leadership resumes with the employer name anonymized on December 12, 2026. The read-only workflow checks SHA-256 byte identity, extracted text, employment history, clickable evidence links, page count, margins and November candidate metrics. The former generator is now a read-only hash verifier, so it cannot replace approved PDFs. Employment outcome figures are owner-reported, not independently audited. Older LaTeX sources remain archival records; only the four approved PDFs are deployed.
+Between December 1 and December 25, 2026 four leadership PDFs were published; two of them were retired on December 25 (see Resumes). Older LaTeX sources remain archival records; only the two approved PDFs are deployed.
 
 
 ## Recruiter evidence paths
@@ -84,7 +96,7 @@ The four active two-page PDFs are the owner-selected December 1 leadership resum
 These are owner-authorized, repository-backed assessments and demo instructions. The 60-second demo guide is Markdown text, not a recorded video. They are not presented as independent third-party penetration tests.
 
 
-The portfolio presents this ASU Generative AI learning-assistant initiative as academic/student participation, explicitly separate from employment, internship, and research-service appointments.
+The ASU Generative AI learning-assistant initiative is presented as student participation, separate from employment and research appointments.
 
 ## Recruiting evidence audit (2026-10-09)
 

@@ -1,58 +1,67 @@
 [
   {
+    "filename": "Pooja_Kiran_Product_Manager_Resume.pdf",
+    "role": "primary",
+    "title": "Technical Program Manager | Product Management, AI Security & Partner Enablement",
+    "pages": 2,
+    "git_blob": "678061cebc1081c6dd509e1f535f78cfe6c55618",
+    "sha256": "9e3165e509382b72d7c958e15bcf3546e27d6cda6d8d0273b666c584e98e2833",
+    "source": "Owner-supplied Product Manager resume, December 25, 2026; degree title, education dates and headline corrected December 25, 2026 (resume-work/correct_pm_resume.py, private workspace)",
+    "required_phrases": [
+      "Private Company (Confidential Employer)",
+      "Master of Science in Information Technology",
+      "Aug 2024",
+      "May 2026",
+      "Cloud Security Foundations",
+      "Student Worker III",
+      "Cerberus",
+      "AI Security & Governance (Contributor)",
+      "Business & Compliance Lead",
+      "$120,000 proposed first-year implementation plan",
+      "3+ years of industry experience",
+      "over 92% of milestones on time",
+      "30%"
+    ],
+    "required_urls": [
+      "https://www.linkedin.com/in/poojakiran/",
+      "https://github.com/poojakira",
+      "https://poojakira.github.io/Pooja_Kiran_Portfolio_Website/",
+      "https://orcid.org/0009-0004-2010-9350"
+    ],
+    "metrics_scope": "Employment and externship outcomes are candidate-reported; Cerberus results are partner-verified."
+  },
+  {
     "filename": "Pooja_Kiran_TPM_Resume.pdf",
+    "role": "secondary",
     "title": "TECHNICAL PROGRAM MANAGER | ENGINEERING & TECHNOLOGY",
     "pages": 2,
-    "git_blob": "bc9b3410988bb204be4728884fe236852b4c674f",
-    "sha256": "57947a63c0ef6db1e41fa2ce7560a640a74ebd2e3bb29cefd5931c878f534794",
-    "source": "Owner-selected leadership resume PDF, December 1, 2026; employer label anonymized December 12, 2026; squad count removed December 23, 2026",
-    "experience": "5+ years of combined experience; 3+ years full-time",
-    "employers": [
+    "git_blob": "0f982b4e09f6787dfe71c094080170204e990332",
+    "sha256": "b186cb3eeb4169ca7c0acb438eca26dbbc04f56b74dcb802aad665188490f3b8",
+    "source": "Owner-selected leadership resume PDF, December 1, 2026; employer label anonymized December 12, 2026; squad count removed December 23, 2026; official degree title and dates December 25, 2026",
+    "required_phrases": [
       "Private Company (Confidential Employer)",
-      "Arizona State University"
+      "Master of Science in Information Technology",
+      "Aug 2024",
+      "May 2026",
+      "Cloud Security Foundations",
+      "Student Worker III",
+      "Cerberus",
+      "5+ years of combined",
+      "3+ years full-time",
+      ">92%",
+      "30%",
+      "PARTIAL",
+      "Nov 18, 2026",
+      "No production-release claim",
+      "independent closure blocked"
     ],
-    "metrics_scope": "Employment outcome metrics are owner-reported; engineering verification is candidate-scoped."
-  },
-  {
-    "filename": "Pooja_Kiran_Security_TPM_Resume.pdf",
-    "title": "SECURITY TECHNICAL PROGRAM MANAGER | AI & CYBERSECURITY",
-    "pages": 2,
-    "git_blob": "a948f5df1b8b4e4a0f0e1d6862e548012147797a",
-    "sha256": "c1ffead9fe605a6d28ece7076f32c5179e772da6fd5351799466f52270e04962",
-    "source": "Owner-selected leadership resume PDF, December 1, 2026; employer label anonymized December 12, 2026; squad count removed December 23, 2026",
-    "experience": "5+ years of combined experience; 3+ years full-time",
-    "employers": [
-      "Private Company (Confidential Employer)",
-      "Arizona State University"
+    "required_urls": [
+      "https://www.linkedin.com/in/poojakiran/",
+      "https://github.com/poojakira",
+      "https://poojakira.github.io/Pooja_Kiran_Portfolio_Website/",
+      "https://orcid.org/0009-0004-2010-9350"
     ],
-    "metrics_scope": "Employment outcome metrics are owner-reported; engineering verification is candidate-scoped."
-  },
-  {
-    "filename": "Pooja_Kiran_Research_Program_Manager_Resume.pdf",
-    "title": "RESEARCH PROGRAM MANAGER | AI SAFETY & RESEARCH OPERATIONS",
-    "pages": 2,
-    "git_blob": "68769ad59b745657358133c4c8ffeec051f96626",
-    "sha256": "72e9281d9d1e5f8567993daae6a26647864e86bac78078faeb6da51e11b15c72",
-    "source": "Owner-selected leadership resume PDF, December 1, 2026; employer label anonymized December 12, 2026; squad count removed December 23, 2026",
-    "experience": "5+ years of combined experience; 3+ years full-time",
-    "employers": [
-      "Private Company (Confidential Employer)",
-      "Arizona State University"
-    ],
-    "metrics_scope": "Employment outcome metrics are owner-reported; engineering verification is candidate-scoped."
-  },
-  {
-    "filename": "Pooja_Kiran_TPM_Expanded_Resume.pdf",
-    "title": "TECHNICAL PROGRAM MANAGER | AI GOVERNANCE & PRODUCT DELIVERY",
-    "pages": 2,
-    "git_blob": "ae21495667e7ae01b525e637641a7fb5427d7cba",
-    "sha256": "0d6fc2614eb50d5b73bc598bfec3092e472ff27a6719c7db08af9939a75ee027",
-    "source": "Owner-selected leadership resume PDF, December 1, 2026; employer label anonymized December 12, 2026; squad count removed December 23, 2026",
-    "experience": "5+ years of combined experience; 3+ years full-time",
-    "employers": [
-      "Private Company (Confidential Employer)",
-      "Arizona State University"
-    ],
-    "metrics_scope": "Employment outcome metrics are owner-reported; engineering verification is candidate-scoped."
+    "required_project_pins": true,
+    "metrics_scope": "Employment outcome metrics are candidate-reported; engineering verification is candidate-scoped."
   }
 ]
