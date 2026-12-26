@@ -1,5 +1,6 @@
 """Browser acceptance for a source-pinned static preview or deployed public site."""
 import hashlib
+import re
 import json
 import subprocess
 import os
@@ -48,7 +49,7 @@ with sync_playwright() as pw:
         page = context.new_page()
         errors = []
         page.on("pageerror", lambda error: print("Page error:", error.name))
-        page.on("requestfailed", lambda r: print("Failed resource:", r.resource_type))
+        page.on("requestfailed", lambda r: print("Failed resource:", r.resource_type, r.failure))
         page.on("pageerror", lambda error: errors.append(str(error)))
         response = page.goto(BASE, wait_until="networkidle", timeout=60000)
         require(response is not None and response.ok, f"{width}: homepage HTTP failed")
@@ -96,7 +97,7 @@ with sync_playwright() as pw:
             require(not page.locator(".mobile-navigation").get_attribute("open"), f"{width}: Escape failed")
             menu.click()
             page.get_by_role("navigation", name="Mobile navigation").get_by_role("link", name="Experience", exact=True).click()
-            page.wait_for_function("location.hash === '#experience'")
+            expect(page).to_have_url(urljoin(BASE, "#experience"))
             require(page.locator(".mobile-navigation").get_attribute("open") is None, f"{width}: menu did not close")
         else:
             require(page.get_by_role("navigation", name="Primary navigation").is_visible(),
@@ -107,7 +108,7 @@ with sync_playwright() as pw:
                     f"{width}: primary navigation items")
         require(page.locator("main").get_by_text("Private Company (Confidential Employer)", exact=False).count()>0,
                 f"{width}: Private Company (Confidential Employer) missing")
-        expect(page.locator(".brand")).to_have_accessible_name("Pooja Kiran Product · AI Security · Partners, home")
+        expect(page.locator(".brand")).to_have_accessible_name(re.compile(r"POOJA KIRAN\s*PRODUCT · AI SECURITY · PARTNERS", re.I))
         expect(page.locator(".role-option-action")).to_have_accessible_name("View Resume PDF, " + page.locator(".role-option h3").inner_text() + " (opens in a new tab)")
         require(page.locator(".role-option-action").count()==len(roles), f"{width}: resume count")
         require(page.locator(".role-option-action:visible").count()==1, f"{width}: primary resume not isolated")
@@ -123,7 +124,7 @@ with sync_playwright() as pw:
                 urljoin(BASE, primary_resume.get_attribute("href") or "") == urljoin(BASE, roles[0]["filename"]),
                 f"{width}: primary resume link failed")
         page.locator(".hero-role-links").get_by_role("link", name="Partner co-development", exact=True).click()
-        page.wait_for_function("location.hash === '#case-partner'")
+        expect(page).to_have_url(urljoin(BASE, "#case-partner"))
         page.locator("#resume").scroll_into_view_if_needed()
         require(page.locator("#resume").is_visible(), f"{width}: resume navigation failed")
         page.screenshot(path=str(OUT/f"resumes-{width}.png"), animations="disabled")
@@ -163,7 +164,9 @@ with sync_playwright() as pw:
             require(not disclosure.evaluate("(e) => e.parentElement.open"), f"{width}: project details failed to close")
         page.locator("#additional-projects > summary").click()
         page.locator("main img").evaluate_all("(imgs) => imgs.forEach(i => i.loading = 'eager')")
-        page.wait_for_function("Array.from(document.querySelectorAll('main img')).every(i=>i.complete && i.naturalWidth>0)")
+        for image in page.locator("main img").all():
+            expect(image).to_have_js_property("complete", True)
+            require(image.evaluate("(i) => i.naturalWidth > 0"), f"{width}: image decode failed")
         page.evaluate("window.scrollTo(0,0)")
         page.screenshot(path=str(OUT/f"full-{width}.png"), full_page=True, animations="disabled")
         page.screenshot(path=str(OUT/f"hero-{width}.png"), animations="disabled")

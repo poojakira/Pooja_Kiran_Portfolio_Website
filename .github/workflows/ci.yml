@@ -82,9 +82,22 @@ jobs:
             sleep 1
           done
           curl --fail --silent "$PORTFOLIO_BASE_URL" > /dev/null
-          for engine in chromium firefox webkit; do
+          for engine in chromium firefox; do
             PORTFOLIO_BROWSER="$engine" PORTFOLIO_EVIDENCE="audit/live-evidence/$engine" python audit/live_portfolio.py
           done
+          # WebKit applies upgrade-insecure-requests to loopback subresources.
+          # Serve the identical output through a short-lived HTTPS listener.
+          openssl req -x509 -newkey rsa:2048 -nodes -days 1 -subj /CN=127.0.0.1 \
+            -addext "subjectAltName=IP:127.0.0.1" -keyout "$RUNNER_TEMP/key.pem" -out "$RUNNER_TEMP/preview.crt"
+          sudo install -m644 "$RUNNER_TEMP/preview.crt" /usr/local/share/ca-certificates/portfolio-preview.crt
+          sudo update-ca-certificates
+          python audit/https_preview.py &
+          tls_pid=$!
+          trap 'kill "$server_pid" "$tls_pid"' EXIT
+          export PORTFOLIO_BASE_URL=https://127.0.0.1:8766/Pooja_Kiran_Portfolio_Website/
+          export NODE_EXTRA_CA_CERTS="$RUNNER_TEMP/preview.crt"
+          curl --retry 5 --retry-connrefused --fail --silent "$PORTFOLIO_BASE_URL" >/dev/null
+          PORTFOLIO_BROWSER=webkit PORTFOLIO_EVIDENCE=audit/live-evidence/webkit python audit/live_portfolio.py
       - name: Upload preview browser evidence
         if: always()
         uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808

@@ -23,7 +23,7 @@ const navigation = [
 function Header() {
   return (
     <header className="site-header hero-header leadership-header">
-      <a className="brand" href="#home" aria-label="Pooja Kiran Product · AI Security · Partners, home">
+      <a className="brand" href="#home">
         <span className="brand-mark" aria-hidden="true">PK</span>
         <span><strong>POOJA KIRAN</strong><small>PRODUCT · AI SECURITY · PARTNERS</small></span>
       </a>
