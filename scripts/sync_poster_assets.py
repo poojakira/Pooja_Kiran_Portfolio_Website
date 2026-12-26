@@ -9,7 +9,9 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import time
 from pathlib import Path
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,6 +22,19 @@ SVG_MAGIC = b"<svg "
 def git_blob_sha(data: bytes) -> str:
     header = b"blob " + str(len(data)).encode("ascii") + b"\x00"
     return hashlib.sha1(header + data).hexdigest()  # noqa: S324 (Git object ID)
+
+
+def fetch_image(req: Request) -> bytes:
+    # Retry transient upstream failures only. Verification still uses the exact pinned bytes.
+    for attempt in range(3):
+        try:
+            with urlopen(req, timeout=45) as response:
+                return response.read(15_000_001)
+        except HTTPError as error:
+            if attempt == 2 or error.code not in (429, 500, 502, 503, 504):
+                raise
+            time.sleep(2**attempt)
+    raise RuntimeError("Source verification exhausted")
 
 
 def main() -> None:
@@ -53,8 +68,7 @@ def main() -> None:
                 f"{repository}/{commit}/poster/reviewed-candidate-evidence.svg"
             )
             req = Request(url, headers={"User-Agent": "poster-evidence-sync/1.0"})
-            with urlopen(req, timeout=45) as response:
-                image = response.read(15_000_001)
+            image = fetch_image(req)
             if len(image) > 15_000_000 or not image.startswith(SVG_MAGIC):
                 raise SystemExit(f"Invalid SVG or oversized image for {name}")
             if git_blob_sha(image) != expected:

@@ -10,11 +10,12 @@ The public headline is **Technical Program Manager | Product Management, AI Secu
 
 All professional claims live in `src/data/resume.ts`, and the page, metadata and checks read from that file. The homepage leads with six outcomes, each labeled by its source. One outcome is partner-verified: the Cerberus founder confirmed it in writing. Five are candidate-reported and have no published records behind them. Test counts are kept with each product's evidence and are not presented as professional outcomes.
 
-There are four case studies:
+Five case studies distinguish professional delivery, independent engineering, academic work and research.
 
 | Case study | Evidence status |
 | --- | --- |
 | Partner co-development: Cerberus × MCP Agent Security Gateway | Partner-verified identity attribution and replay results; detector effectiveness and production use not assessed |
+| AI agent security gateway | Local simulation with synthetic identities and connector receipts. No tenant or production deployment |
 | Customer discovery: Honeywell Aerospace × ASU externship | Candidate-reported; course structure matches the syllabus; the $120,000 figure is a proposal only |
 | Security governance: EPS Research | Role is public; research is unpublished and not described |
 | Delivery: Private Company (Confidential Employer) | Candidate-reported; employer kept confidential |
@@ -26,9 +27,8 @@ The degree is shown as **Master of Science in Information Technology**, Arizona 
 | Resume | Role |
 | --- | --- |
 | [Product Management, AI Security & Partner Enablement](https://poojakira.github.io/Pooja_Kiran_Portfolio_Website/Pooja_Kiran_Product_Manager_Resume.pdf) | Primary |
-| [Technical Program Manager](https://poojakira.github.io/Pooja_Kiran_Portfolio_Website/Pooja_Kiran_TPM_Resume.pdf) | Secondary |
 
-The Security TPM, Research Program Manager and Detailed TPM PDFs were retired on December 25, 2026 to cut overlapping versions; Git history keeps them. `resume/public-resumes.json` pins each approved PDF by SHA-256 and lists the phrases and links it must contain. `scripts/verify_resume_pdfs.py` rejects a security-specialization degree title, an abbreviated degree, the retired squad count, a cost figure without proposal context, budget/revenue/savings wording, and (through the `CONFIDENTIAL_TERMS` repository secret) the confidential employer name.
+The manifest selects one current two-page PDF. Historical resumes remain in Git history. `resume/public-resumes.json` pins each approved PDF by SHA-256 and lists the phrases and links it must contain. `scripts/verify_resume_pdfs.py` rejects a security-specialization degree title, an abbreviated degree, the retired squad count, a cost figure without proposal context, budget/revenue/savings wording, and (through the `CONFIDENTIAL_TERMS` repository secret) the confidential employer name.
 
 ## Security products
 
@@ -83,7 +83,7 @@ The October resume/portfolio source cited MCP Gateway **782 passing Python 3.12 
 
 The three October PNGs were historically synchronized from immutable source snapshots. They have been retired from the active website. The four November candidate SVG panels are verified against the [current source manifest](docs/poster_sources.json) by read-only `Poster Source Sync` CI.
 
-Between December 1 and December 25, 2026 four leadership PDFs were published; two of them were retired on December 25 (see Resumes). Older LaTeX sources remain archival records; only the two approved PDFs are deployed.
+The primary resume is the only PDF in the active deployment. Historical engineering figures remain attached to the cited candidate commits.
 
 
 ## Recruiter evidence paths
