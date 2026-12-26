@@ -99,13 +99,16 @@ jobs:
       - name: Install browser and PDF verification tools
         run: |
           python -m pip install playwright==1.65.2
-          python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps chromium firefox webkit
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends poppler-utils
       - name: Verify deployed version, seven viewports and exact PDF bytes
         env:
           EXPECTED_SOURCE_COMMIT: ${{ github.sha }}
-        run: python audit/live_portfolio.py
+        run: |
+          for engine in chromium firefox webkit; do
+            PORTFOLIO_BROWSER="$engine" PORTFOLIO_EVIDENCE="audit/live-evidence/$engine" python audit/live_portfolio.py
+          done
       - name: Upload browser evidence
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02

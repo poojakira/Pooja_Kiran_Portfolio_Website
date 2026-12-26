@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = os.environ.get("PORTFOLIO_BASE_URL", "https://poojakira.github.io/Pooja_Kiran_Portfolio_Website/")
-OUT = ROOT / "audit/live-evidence"
+OUT = Path(os.environ.get("PORTFOLIO_EVIDENCE", ROOT / "audit/live-evidence"))
 OUT.mkdir(parents=True, exist_ok=True)
 report = {"url": BASE, "viewports": [], "downloads": [], "findings": []}
 roles = json.loads((ROOT / "resume/public-resumes.json").read_text())
@@ -37,11 +37,14 @@ with sync_playwright() as pw:
             time.sleep(10)
         else:
             raise SystemExit("Live deployment does not match the expected commit")
-    browser = pw.chromium.launch()
+    engine = os.environ.get("PORTFOLIO_BROWSER", "chromium")
+    browser = {"chromium": pw.chromium, "firefox": pw.firefox, "webkit": pw.webkit}[engine].launch()
+    report["browser"] = engine
+    report["version"] = browser.version
     for width, height in [(1920, 1080), (1440, 900), (1280, 800), (768, 1024), (390, 844), (375, 667), (320, 568)]:
         context = browser.new_context(viewport={"width": width, "height": height},
                                       device_scale_factor=1, reduced_motion="reduce",
-                                      is_mobile=width<500, has_touch=width<500)
+                                      is_mobile=width<500 and engine!="firefox", has_touch=width<500)
         page = context.new_page()
         errors = []
         page.on("pageerror", lambda error: errors.append(str(error)))

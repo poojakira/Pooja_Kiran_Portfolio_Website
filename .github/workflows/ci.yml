@@ -64,7 +64,7 @@ jobs:
       - name: Install browser and PDF inspection tools
         run: |
           python -m pip install playwright==1.65.2
-          python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps chromium firefox webkit
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends poppler-utils
       - name: Verify production export on seven desktop and mobile viewports
@@ -82,7 +82,9 @@ jobs:
             sleep 1
           done
           curl --fail --silent "$PORTFOLIO_BASE_URL" > /dev/null
-          python audit/live_portfolio.py
+          for engine in chromium firefox webkit; do
+            PORTFOLIO_BROWSER="$engine" PORTFOLIO_EVIDENCE="audit/live-evidence/$engine" python audit/live_portfolio.py
+          done
       - name: Upload preview browser evidence
         if: always()
         uses: actions/upload-artifact@65462800fd760344b1a7b4382951275a0abb4808
