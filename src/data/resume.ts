@@ -95,7 +95,7 @@ export const caseStudies: CaseStudy[] = [
     organization: "Private Company (Confidential Employer)",
     role: "Technical Program Manager · Associate Technical Project Coordinator & Software Engineer",
     dates: "Jan 2021 – Jul 2024",
-    summary: "Over three and a half years at one company, I moved from writing Python and SQL for client APIs to running delivery for client-facing web, cloud and API applications. As Technical Program Manager, I managed roadmap priorities, scope and release schedules with U.S. and India stakeholders across 12+ engineering, QA and design professionals. I report that over 92% of milestones shipped on time and post-release defects fell by 30%.",
+    summary: "Over three and a half years at one company, I moved from writing Python and SQL for client APIs to running delivery for client-facing web, cloud and API applications. As Technical Program Manager, I managed roadmap priorities, scope and release schedules with U.S. and India stakeholders across an estimated 12+ engineering, QA and design professionals. I report that over 92% of milestones shipped on time and post-release defects fell by 30%. The team size and delivery metrics are candidate-reported.",
     evidenceStatus: "Candidate-reported. The employer is confidential and no internal records are published. Employment verification is available during an authorized background check.",
     sections: [
       ["Context", "A services company building web, cloud and API applications for clients. I worked there full-time from January 2021 to July 2024, first as Associate Technical Project Coordinator & Software Engineer, then as Technical Program Manager."],

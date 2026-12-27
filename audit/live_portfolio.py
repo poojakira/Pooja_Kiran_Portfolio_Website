@@ -103,7 +103,7 @@ with sync_playwright() as pw:
                     f"{width}: desktop navigation missing")
             nav_links = page.get_by_role("navigation", name="Primary navigation").get_by_role("link")
             require([nav_links.nth(i).inner_text() for i in range(nav_links.count()) if nav_links.nth(i).is_visible()]
-                    == ["Case Studies", "Security Products", "Experience", "Research", "Resume", "Contact"],
+                    == ["Case Studies", "Experience", "Security Products", "Research", "Resume", "Contact"],
                     f"{width}: primary navigation items")
         require(page.locator("main").get_by_text("Private Company (Confidential Employer)", exact=False).count()>0,
                 f"{width}: Private Company (Confidential Employer) missing")
@@ -130,7 +130,9 @@ with sync_playwright() as pw:
         page.locator("#resume").scroll_into_view_if_needed()
         require(page.locator("#resume").is_visible(), f"{width}: resume navigation failed")
         page.screenshot(path=str(OUT/f"resumes-{width}.png"), animations="disabled")
-        for section in ["#outcomes","#case-studies","#work","#experience","#research","#resume","#contact"]:
+        section_ids = page.locator("main > section[id]").evaluate_all("(nodes) => nodes.map(node => node.id)")
+        require(section_ids.index("outcomes") < section_ids.index("case-studies") < section_ids.index("experience") < section_ids.index("work"), f"{width}: recruiter-first section hierarchy")
+        for section in ["#outcomes","#case-studies","#experience","#work","#research","#resume","#contact"]:
             locator=page.locator(section)
             require(locator.count()==1, f"{width}: section missing {section}")
             if locator.count()==1:
