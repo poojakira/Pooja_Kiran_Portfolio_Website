@@ -16,7 +16,7 @@ function ArrowIcon() {
 }
 
 const navigation = [
-  ["#case-studies", "Case Studies"], ["#work", "Security Products"], ["#experience", "Experience"],
+  ["#case-studies", "Case Studies"], ["#experience", "Experience"], ["#work", "Security Products"],
   ["#research", "Research"], ["#resume", "Resume"], ["#contact", "Contact"]
 ] as const;
 
@@ -421,9 +421,9 @@ export default function Portfolio() {
         <Hero />
         <OutcomesSection />
         <CaseStudiesSection />
+        <ExperienceSection />
         <WorkSection />
         <div className="technical-deep-dives"><details><summary>Two detailed technical walkthroughs and my security review framework</summary><InvestigationCaseStudy /><SecurityReviewCaseStudy /><DecisionPath /></details></div>
-        <ExperienceSection />
         <EducationSection />
         <ResearchSection />
         <ResumeSection />

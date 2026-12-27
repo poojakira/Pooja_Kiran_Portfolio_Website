@@ -64,7 +64,7 @@ On Windows, `py scripts/security_scan.py` is an alternative if Python is install
 
 `npm run build` produces `out/` with the production base path `/Pooja_Kiran_Portfolio_Website`. Preview the exported files at that path when checking production URLs; serving them only at `/` will not reproduce the deployed asset paths.
 
-`.github/workflows/deploy-pages.yml` builds and deploys pushes to `main` through GitHub Pages. CI, Security Hygiene, and Documentation Integrity run independently. The deployment workflow does not wait for every independent workflow, so check the actual run results for the commit before describing a release as verified. Repository Actions and the published URL provide the current deployment state.
+`.github/workflows/deploy-pages.yml` builds and deploys pushes to `main` through GitHub Pages. The deployment workflow requires its own Security Hygiene, resume verification, Documentation Integrity and poster parity jobs before the build. After deployment, live acceptance verifies the deployed source, all three browser engines, seven viewport sizes and the approved PDF bytes. Separately triggered workflows are additional evidence; consult exact-commit results before describing a release as verified. Repository Actions and the published URL provide the current deployment state.
 
 ## Security and configuration
 
