@@ -6,7 +6,7 @@ Pooja Kiran's professional portfolio, built with Next.js, React and TypeScript a
 
 ## Content and identity
 
-The public headline is **Technical Program Manager | Product Management, AI Security & Partner Enablement**. It describes competencies; the employment titles shown are the ones actually held, and none is a Product Manager title.
+The public headline is **Security Product Management | AI Security, Identity & Access Management (IAM) | Architecture & Product Decisions**. It describes professional focus, not a current or previously held Product Manager title. Employment titles remain unchanged. The approved primary PDF retains its original headline and bytes until the owner approves a replacement.
 
 All professional claims live in `src/data/resume.ts`, and the page, metadata and checks read from that file. The homepage leads with six outcomes, each labeled by its source. One outcome is partner-verified: the Cerberus founder confirmed it in writing. Five are candidate-reported and have no published records behind them. Test counts are kept with each product's evidence and are not presented as professional outcomes.
 
