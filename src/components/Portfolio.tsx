@@ -25,7 +25,7 @@ function Header() {
     <header className="site-header hero-header leadership-header">
       <a className="brand" href="#home">
         <span className="brand-mark" aria-hidden="true">PK</span>
-        <span><strong>POOJA KIRAN</strong><small>PRODUCT · AI SECURITY · PARTNERS</small></span>
+        <span><strong>POOJA KIRAN</strong><small>SECURITY PRODUCT MANAGEMENT</small></span>
       </a>
       <nav className="site-nav" aria-label="Primary navigation">
         {navigation.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
@@ -55,8 +55,8 @@ function Hero() {
     <section className="hero hero-reference leadership-hero" id="home" tabIndex={-1}>
       <div className="hero-copy-reference">
         <p className="hero-overline">POOJA KIRAN · TEMPE, ARIZONA</p>
-        <h1 className="hero-dual-heading">Technical Program Manager</h1>
-        <p className="hero-role-line">Product Management · AI Security · Partner Enablement</p>
+        <h1 className="hero-dual-heading">{resume.headline.split(" | ")[0]}</h1>
+        <p className="hero-role-line">{resume.headline.split(" | ").slice(1).join(" · ")}</p>
         <p className="hero-reference-subtitle">{resume.intro}</p>
         <div className="hero-reference-actions">
           <a className="hero-primary" href={primaryResumeUrl} target="_blank" rel="noopener noreferrer">View primary resume <ArrowIcon /></a>
