@@ -17,6 +17,11 @@ projects = json.JSONDecoder().raw_decode(data.split("projects: ", 1)[1])[0]
 experience = json.JSONDecoder().raw_decode(data.split("experience: ", 1)[1])[0]
 resumes = json.loads((ROOT / "resume/public-resumes.json").read_text())
 HEADLINE = (
+    "Security Product Management | AI Security, Identity & Access Management (IAM) | "
+    "Architecture & Product Decisions"
+)
+# The approved PDF remains immutable until the owner authorizes a replacement.
+APPROVED_RESUME_HEADLINE = (
     "Technical Program Manager | Product Management, AI Security & Partner Enablement"
 )
 
@@ -135,8 +140,8 @@ if sum(pin["passed"] for pin in evidence["projects"]) != 1755:
 
 if [r["role"] for r in resumes] != ["primary"]:
     fail("Expected only the approved primary resume")
-if resumes[0]["title"] != HEADLINE:
-    fail("Primary resume headline differs from site identity")
+if resumes[0]["title"] != APPROVED_RESUME_HEADLINE:
+    fail("Approved primary resume headline drift")
 if "resumeDownloads[0].filename" not in ui:
     fail("Primary resume link must use the first approved download")
 downloads = re.findall(r'"filename": "([^"]+)"', data.split("resumeDownloads", 1)[1])
