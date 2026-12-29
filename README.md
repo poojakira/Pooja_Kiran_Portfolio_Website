@@ -64,7 +64,11 @@ On Windows, `py scripts/security_scan.py` is an alternative if Python is install
 
 `npm run build` produces `out/` with the production base path `/Pooja_Kiran_Portfolio_Website`. Preview the exported files at that path when checking production URLs; serving them only at `/` will not reproduce the deployed asset paths.
 
-`.github/workflows/deploy-pages.yml` builds and deploys pushes to `main` through GitHub Pages. CI, Security Hygiene, and Documentation Integrity run independently. The deployment workflow does not wait for every independent workflow, so check the actual run results for the commit before describing a release as verified. Repository Actions and the published URL provide the current deployment state.
+[Deploy portfolio to GitHub Pages](.github/workflows/deploy-pages.yml) runs on pushes to `main` and supports manual dispatch on that branch. Its build waits for Security Hygiene, resume verification, documentation integrity and poster synchronization. It runs `npm ci`, audits dependencies at moderate severity, verifies claims, type-checks and builds. It records the triggering SHA in [build provenance](https://poojakira.github.io/Pooja_Kiran_Portfolio_Website/build-provenance.json) and compares the entire exported PDF set against the approved manifest before uploading.
+
+Deployment precedes browser acceptance. Check the live SHA first, then inspect the Chromium, Firefox and WebKit results across eight widths in [live acceptance](audit/live_portfolio.py). A failed check can leave the new site live. Compare the deployed SHA with the last accepted revision and revert through a reviewed change if needed. Standalone CI runs separately.
+
+The case study navigation draws directly from [the claim source](src/data/resume.ts). Follow each question to see the role, decision, result and limitations. The approved PDF stays unchanged pending review of its earlier headline and publication credit.
 
 ## Security and configuration
 

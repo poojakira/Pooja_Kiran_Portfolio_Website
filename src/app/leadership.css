@@ -727,3 +727,20 @@ h2.delivery-case-heading,
 .capabilities li p { margin: 0; line-height: 1.55; color: var(--lead-ink); }
 .outcome-group { color: var(--lead-muted); font-size: .82rem; font-weight: 650; }
 @media (max-width: 900px) { .capabilities .outcomes-grid { grid-template-columns: 1fr; } }
+
+.decision-map {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: 1.25rem;
+  list-style: none;
+  padding: 0;
+  margin: 2rem 0;
+}
+.decision-map a {
+  display: grid;
+  gap: .6rem;
+  padding: 1rem 0;
+  border-top: 2px solid currentColor;
+  line-height: 1.5;
+}
+.decision-map a:is(:hover, :focus-visible) strong { text-decoration: underline; }

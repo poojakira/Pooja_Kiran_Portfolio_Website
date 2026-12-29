@@ -117,6 +117,17 @@ function CaseStudiesSection() {
         <h2 id="case-studies-heading">Product case studies</h2>
         <p className="outcomes-intro">Each case explains what I decided, how I checked the result and what still needs testing.</p>
       </div>
+      <nav aria-label="Case study questions">
+        <ol className="decision-map">
+          {(["discovery", "gateway", "delivery", "partner", "governance"] as const).map((id) => {
+            const study = caseStudies.find((item) => item.id === id)!;
+            return <li key={id}><a href={`#case-${id}`}>
+              <strong>{study.label}</strong>
+              <span>{study.question}</span>
+            </a></li>;
+          })}
+        </ol>
+      </nav>
       {caseStudies.map((study) => (
         <article className="delivery-case-layout case-study" id={`case-${study.id}`} key={study.id} tabIndex={-1} aria-labelledby={`case-${study.id}-title`}>
           <dl className="delivery-case-facts">
@@ -436,8 +447,8 @@ export default function Portfolio() {
       <Header />
       <main id="main" tabIndex={-1}>
         <Hero />
-        <Capabilities />
         <OutcomesSection />
+        <Capabilities />
         <CaseStudiesSection />
         <WorkSection />
         <div className="technical-deep-dives"><details><summary>Two detailed technical walkthroughs and my security review framework</summary><InvestigationCaseStudy /><SecurityReviewCaseStudy /><DecisionPath /></details></div>

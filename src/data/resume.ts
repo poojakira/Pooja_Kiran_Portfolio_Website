@@ -21,6 +21,7 @@ export type Outcome = {
 
 export type CaseStudy = {
   id: "partner" | "discovery" | "governance" | "delivery" | "gateway";
+  question: string;
   label: string;
   title: string;
   organization: string;
@@ -61,6 +62,7 @@ const gateway = "https://github.com/poojakira/mcp-agent-security-gateway";
 export const caseStudies: CaseStudy[] = [
   {
     id: "partner",
+    question: "What happens when the partner receives a retry?",
     label: "Partner co-development",
     title: "Connecting an AI agent gateway to a partner's detection service",
     organization: "Cerberus × MCP Agent Security Gateway",
@@ -90,6 +92,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "delivery",
+    question: "Which dependencies change release order?",
     label: "Product execution and delivery",
     title: "Shipping client web and API releases on schedule",
     organization: "Private Company (Confidential Employer)",
@@ -113,6 +116,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "gateway",
+    question: "Who decides whether a tool call can proceed?",
     label: "AI agent security",
     title: "Can an integration team prove a blocked action never ran?",
     organization: "Independent product and simulated integration",
@@ -136,6 +140,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "discovery",
+    question: "Which requirements should guide the platform comparison?",
     label: "Customer discovery and product strategy",
     title: "Turning aviation security interviews into a proposed product plan",
     organization: "Honeywell Aerospace × Arizona State University",
@@ -162,6 +167,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "governance",
+    question: "How could a team test a governance requirement?",
     label: "Product direction and security governance",
     title: "Writing acceptance criteria for AI agent governance research",
     organization: "EPS Research",
@@ -241,7 +247,7 @@ export const resume = {
     "bullets": [
       "Led delivery of client-facing web, cloud and API applications. Coordinated roadmap priorities, scope and release schedules with U.S. and India stakeholders, with **over 92% of milestones on time** by my estimate.",
       "Negotiated phased rollouts when customer requests competed with planned work. Used engineering capacity, integration dependencies and security risks to recommend what to ship first.",
-      "Reduced reported post-release defects by **30%** through API security reviews, root-cause analysis and CI/CD release gates; worked with QA and engineering on release readiness."
+      "Worked with QA and engineering on API security reviews, root-cause analysis and CI/CD release gates. I observed **30%** fewer reported post-release defects during this period."
     ]
   },
   {

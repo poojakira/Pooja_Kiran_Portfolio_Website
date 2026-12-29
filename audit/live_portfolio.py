@@ -75,6 +75,8 @@ with sync_playwright() as pw:
         for sid in ["partner", "delivery", "gateway", "discovery", "governance"]:
             card = page.locator(f"#case-{sid}")
             require(card.count()==1 and card.locator(".delivery-case-note").is_visible(), f"{width}: case {sid} evidence status")
+            link = page.locator(f'.decision-map a[href="#case-{sid}"]')
+            require(link.count()==1 and link.is_visible(), f"{width}: missing decision link {sid}")
             disclosure = card.locator(".case-study-details > summary")
             disclosure.focus()
             disclosure.press("Enter")
