@@ -196,9 +196,9 @@ export const outcomes: Outcome[] = [
 
 export const resume = {
   name: "Pooja Kiran",
-  headline: "Technical Program Manager | Product Management, AI Security & Partner Enablement",
-  positioning: "Technical program manager with 3+ years of industry experience delivering client web, cloud and API applications, now focused on product and partner work for AI agent security.",
-  intro: "I translate customer needs into release priorities and work with engineering and QA to ship secure APIs. I have 3+ years of industry experience. In a startup collaboration, I helped verify that three agent identities stayed distinct when test events were replayed.",
+  headline: "Security Product Management | AI Security, Identity & Access Management (IAM) | Architecture & Product Decisions",
+  positioning: "Security product management focus, supported by 3+ years of industry experience in software engineering, project coordination and technical program management. I evaluate security requirements, architecture, delivery risks and validation evidence.",
+  intro: "I turn complex security problems into product decisions that balance customer protection, technical feasibility and delivery commitments. Explore my work in agent authorization, cloud identity, model supply chain security and threat detection, alongside evidence from technical program delivery.",
   location: "Tempe, AZ, USA",
   phone: "+1 480-776-7745",
   email: "poojakiranbhardwaj@gmail.com",
