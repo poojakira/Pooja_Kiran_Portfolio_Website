@@ -1,9 +1,9 @@
-﻿{
-  "name": "Pooja Kiran Portfolio",
+{
+  "name": "Pooja Kiran | Security Product Management",
   "short_name": "Pooja Kiran",
   "start_url": "/Pooja_Kiran_Portfolio_Website/",
   "display": "standalone",
-  "background_color": "#05080c",
-  "theme_color": "#05080c",
-  "icons": []
+  "background_color": "#f8f4ee",
+  "theme_color": "#f8f4ee",
+  "icons": [{"src": "favicon.svg", "type": "image/svg+xml", "sizes": "any"}]
 }

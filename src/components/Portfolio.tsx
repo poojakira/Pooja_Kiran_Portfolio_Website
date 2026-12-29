@@ -150,7 +150,7 @@ function ResumeSection() {
   const renderResume = ({ title, filename, className, description }: (typeof resumeDownloads)[number]) => (
     <article key={filename} className={`role-option ${className}`}>
       <h3>{title}</h3>
-      <p>{description}</p><p>The December PDF lists my earlier headline and credits me as a co-author on the IOSR paper. The publisher lists me as the sole author. <a href="#research">See the publication record</a>.</p><span className="resume-document-meta">2 pages · PDF · December 2026</span>
+      <p>{description}</p><p>The December PDF retains my earlier headline. The publisher lists me as the sole author of Smart Charge Pro, correcting the credit in this copy. <a href="#research">See the publication record</a>.</p><span className="resume-document-meta">2 pages · PDF · December 2026</span>
       <a className="role-option-action" href={asset(filename)} target="_blank" rel="noopener noreferrer"
          aria-label={`View Resume PDF, ${title} (opens in a new tab)`}>View Resume PDF <ArrowIcon /></a>
     </article>
@@ -300,10 +300,9 @@ function DecisionPath() {
     <section className="decision-section">
       <div className="decision-copy" data-reveal>
         <p className="eyebrow">How I think</p>
-        <h2>Security is a chain of decisions, not a decorative layer.</h2>
+        <h2>How I trace an action from request to evidence</h2>
         <p>
-          I review identity, authority, execution,
-          telemetry, and evidence.
+          I check who made the request, which tools they could reach, which action was authorized and what the system recorded.
         </p>
       </div>
       <div className="decision-track" data-reveal>
@@ -392,13 +391,13 @@ function ResearchSection() {
           <span className="panel-label">Sponsored undergraduate research</span>
           <h3>KSCST 46th Series · 2023</h3>
           <p>KSCST sanctioned ₹6,000 for team project 46S_BE_5506. I was one of three student contributors. I worked on adaptive learning software and coordinated research documentation under Dr. Jayahar Sivasubramanian.</p>
-          <a href="https://www.kscst.org.in/spp/46_series/46S_SPP_Sanctioned_Projects_Receipt_of_Report_and_UC_Status_30March2026.pdf#page=216" target="_blank" rel="noopener noreferrer">KSCST project record (PDF) ↗</a>
+          <a href="https://www.kscst.org.in/spp/46_series/07_46S_SPP_Sanctioned_Projects.pdf#page=111" target="_blank" rel="noopener noreferrer">KSCST project record (PDF) ↗</a>
         </div>
         <article className="academic-card">
           <span className="panel-label">IOSR-JCE · July–August 2023 · Author</span>
           <h3>Smart Charge Pro: Empowering Future Mobility With Advanced Safety And Efficiency In Electric Vehicle Charging Infrastructure</h3>
           <p>Pooja Kiran. Volume 25, issue 4, series I, pp. 1–8.</p>
-          <a href="https://doi.org/10.9790/0661-2504010108" target="_blank" rel="noopener noreferrer">Article DOI ↗</a>{" · "}
+          <p>DOI 10.9790/0661-2504010108</p>
           <a href="https://www.iosrjournals.org/iosr-jce/papers/Vol25-issue4/Ser-1/A2504010108.pdf" target="_blank" rel="noopener noreferrer">Publisher PDF ↗</a>
         </article>
       </div>

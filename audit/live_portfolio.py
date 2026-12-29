@@ -63,7 +63,7 @@ with sync_playwright() as pw:
         levels = page.locator("main h1, main h2, main h3, main h4").evaluate_all("(hs) => hs.filter(h => h.offsetParent !== null).map(h => Number(h.tagName[1]))")
         require(all(b - a <= 1 for a, b in zip(levels, levels[1:])), f"{width}: skipped heading level {levels}")
         require(page.locator(".capabilities h3").count()==3, f"{width}: capability groups missing")
-        require(page.locator('#research a[href="https://doi.org/10.9790/0661-2504010108"]').is_visible(), f"{width}: article DOI missing")
+        require(page.locator('#research a[href="https://www.iosrjournals.org/iosr-jce/papers/Vol25-issue4/Ser-1/A2504010108.pdf"]').is_visible(), f"{width}: publisher PDF missing")
         outcomes = page.locator("#outcomes .outcomes-grid > li")
         require(outcomes.count()==6, f"{width}: outcome count")
         require(page.locator("#outcomes .evidence-tag").get_by_text("Partner-verified", exact=True).count()==1, f"{width}: verified outcome label")
