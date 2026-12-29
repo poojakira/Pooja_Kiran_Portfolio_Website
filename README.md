@@ -6,9 +6,9 @@ Pooja Kiran's professional portfolio, built with Next.js, React and TypeScript a
 
 ## Content and identity
 
-The public headline is **Security Product Management | AI Security, Identity & Access Management (IAM) | Architecture & Product Decisions**. It describes professional focus, not a current or previously held Product Manager title. Employment titles remain unchanged. The approved primary PDF retains its original headline and bytes until the owner approves a replacement.
+The public headline is **Security Product Management | AI Security, Identity & Access Management (IAM) | Architecture & Product Decisions**. It describes professional focus, not a current or previously held Product Manager title. Employment titles remain unchanged. The approved primary PDF retains its original headline and bytes until the owner approves a replacement. The PDF also retains an earlier IOSR co-author label. The [publisher article](https://www.iosrjournals.org/iosr-jce/papers/Vol25-issue4/Ser-1/A2504010108.pdf) lists Pooja Kiran as sole author.
 
-All professional claims live in `src/data/resume.ts`, and the page, metadata and checks read from that file. The homepage leads with six outcomes, each labeled by its source. One outcome is partner-verified: the Cerberus founder confirmed it in writing. Five are candidate-reported and have no published records behind them. Test counts are kept with each product's evidence and are not presented as professional outcomes.
+Professional claims are in `src/data/resume.ts` and `src/components/Portfolio.tsx`. Three capability groups introduce six attributed outcomes. All four product decisions are visible before the technical disclosures. One outcome is partner-verified: the Cerberus founder confirmed it in writing. Five are candidate-reported and have no published records behind them. Test counts are kept with each product's evidence and are not presented as professional outcomes.
 
 Five case studies distinguish professional delivery, independent engineering, academic work and research.
 
@@ -22,7 +22,7 @@ Five case studies distinguish professional delivery, independent engineering, ac
 
 The degree is shown as **Master of Science in Information Technology**, Arizona State University, Aug 2024 – May 2026. Security coursework and credentials are listed separately from the degree title.
 
-## Resumes
+## Primary resume
 
 | Resume | Role |
 | --- | --- |

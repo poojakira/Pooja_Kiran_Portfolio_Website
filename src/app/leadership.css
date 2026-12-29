@@ -721,3 +721,9 @@ h2.delivery-case-heading,
 .security-review-outcome .panel-label { color: #6d3127; }
 .education-grid time { color: #5e554c; font-size: 11px; }
 .academic-card .panel-label { color: #7a3a2c; }
+
+.capabilities { padding-bottom: 0; }
+.capabilities h3 { color: var(--lead-brick); font-size: 1.12rem; line-height: 1.35; margin: 0; }
+.capabilities li p { margin: 0; line-height: 1.55; color: var(--lead-ink); }
+.outcome-group { color: var(--lead-muted); font-size: .82rem; font-weight: 650; }
+@media (max-width: 900px) { .capabilities .outcomes-grid { grid-template-columns: 1fr; } }

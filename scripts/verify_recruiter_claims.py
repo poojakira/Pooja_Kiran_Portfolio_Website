@@ -73,6 +73,11 @@ for phrase in (
     "hosted Colab execution remains unverified",
     "Dr. Jayahar Sivasubramanian",
     "Smart Charge Pro",
+    "IOSR-JCE · July–August 2023 · Author",
+    "https://doi.org/10.9790/0661-2504010108",
+    "₹6,000 for team project 46S_BE_5506",
+    "AWS Academy Graduate - Cloud Architecting - Training Badge",
+    "AWS Academy Graduate - Cloud Security Foundations - Training Badge",
     "<ArchitectureExplorer project={project} />",
 ):
     if phrase not in active:
