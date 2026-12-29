@@ -6,7 +6,7 @@ import { resume } from "@/data/resume";
 const siteUrl = "https://poojakira.github.io/Pooja_Kiran_Portfolio_Website";
 const socialImage = `${siteUrl}/pooja-portrait.webp`;
 const title = `Pooja Kiran | ${resume.headline}`;
-const description = "Technical Program Manager with 3+ years of industry experience in client software delivery. Case studies on partner integration, customer discovery, security governance and release delivery, plus AI agent security products.";
+const description = "Security product management portfolio with 3+ years of industry experience in software engineering and program delivery. Explore AI security, identity and access management, architectural decisions and documented validation.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${siteUrl}/`),
@@ -50,7 +50,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     email: `mailto:${resume.email}`,
     url: resume.links.portfolio,
     sameAs: [resume.links.linkedin, resume.links.github, resume.links.orcid],
-    jobTitle: resume.headline,
     knowsAbout: ["Technical Program Management", "Product Management", "Customer Discovery", "Partner Enablement", "AI Agent Security", "Identity and Access Management", "API Security", "Release Readiness"],
     alumniOf: resume.education.map(item => ({ "@type": "CollegeOrUniversity", name: item.school })),
     hasCredential: resume.education.map(item => ({ "@type": "EducationalOccupationalCredential", credentialCategory: "degree", name: item.degree, recognizedBy: { "@type": "CollegeOrUniversity", name: item.school } }))
