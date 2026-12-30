@@ -320,7 +320,7 @@ export const resume = {
               "Actual guarded/unguarded execution",
               "PARTIAL · reviewed candidate"
           ],
-          "testing": "November 18, 2026 verification: 834 passed, 0 skipped, 0 failures/errors; 81.80446084185813% local statement coverage at the unchanged 77% gate. Actual browser, installed-wheel and the hosted acceptance checks at the time checks passed for the linked candidate.",
+          "testing": "November 18, 2026 verification: 834 passed, 0 skipped, 0 failures/errors; 81.80% local statement coverage at the unchanged 77% gate. Browser and installed-wheel checks passed for the reviewed candidate.",
           "limitations": "Fixed first-party fixture execution is not OS isolation for arbitrary servers. Complete MCP conformance, credential lifecycle, response PII filtering and durable external-effect reconciliation remain missing or unverified. No production or public-service approval.",
           "repository": "https://github.com/poojakira/mcp-agent-security-gateway",
           "caseStudy": "https://github.com/poojakira/mcp-agent-security-gateway/blob/4f83f01a3ed8aca5639143fe2179afb0f864f46e/release-evidence/RELEASE_ASSESSMENT.md",
@@ -364,7 +364,7 @@ export const resume = {
               "24 static checks · SARIF 2.1.0",
               "PARTIAL · no AWS credentials"
           ],
-          "testing": "November 18, 2026 verification: 272 passed, 3 skipped, 0 failures/errors; 77.15% local statement coverage. The skips concern the absent legacy TestRulesModule, not credential-dependent AWS checks. Browser review, official SARIF validation and the hosted acceptance checks at the time passed for the linked candidate.",
+          "testing": "November 18, 2026 verification: 272 passed, 3 skipped, 0 failures/errors; 77.15% local statement coverage. The skips concern the absent legacy TestRulesModule, not credential-dependent AWS checks. The reviewed candidate passed browser and SARIF validation checks.",
           "limitations": "Static findings are review signals, not proven exploit paths or effective-permission decisions. Complete Deny/SCP/boundary/session/resource-policy evaluation, live AWS context and authenticated public hosting remain missing or unverified.",
           "repository": "https://github.com/poojakira/aws-agent-identity-guard",
           "caseStudy": "https://github.com/poojakira/aws-agent-identity-guard/blob/a396433a4070a0ddc68aa83f9b1093e87fc3224f/release-evidence/RELEASE_ASSESSMENT.md",
@@ -408,7 +408,7 @@ export const resume = {
               "76.08% statement coverage",
               "PARTIAL · independent closure BLOCKED"
           ],
-          "testing": "November 18, 2026 verification: 317 individual tests passed, 3 skipped, 0 failures/errors; 6 native subtests passed separately; 76.08% local statement coverage at the unchanged 75% gate. Actual binary-file browser comparison and the hosted acceptance checks at the time passed. Independent closing security review remains BLOCKED.",
+          "testing": "November 18, 2026 verification: 317 individual tests passed, 3 skipped, 0 failures/errors; 6 native subtests passed separately; 76.08% local statement coverage at the unchanged 75% gate. The reviewed candidate passed a binary-file comparison in the browser. Independent closing security review remains BLOCKED.",
           "limitations": "Static inspection does not establish publisher identity, training lineage, semantic equivalence, behavioral safety or absence of backdoors. Large artifacts, full GGUF payload validation and hostile public hosting remain unsupported or unverified. Independent closing security review is BLOCKED.",
           "repository": "https://github.com/poojakira/hf-model-provenance-scanner",
           "caseStudy": "https://github.com/poojakira/hf-model-provenance-scanner/blob/ed25d66b72e374f86e2975930b0ed83b9acf3c09/release-evidence/RELEASE_ASSESSMENT.md",
