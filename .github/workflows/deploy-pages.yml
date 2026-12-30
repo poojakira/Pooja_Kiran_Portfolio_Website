@@ -102,7 +102,7 @@ jobs:
           python -m playwright install --with-deps chromium firefox webkit
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends poppler-utils
-      - name: Verify deployed version, seven viewports and exact PDF bytes
+      - name: Verify deployed version, responsive layouts and exact PDF bytes
         env:
           EXPECTED_SOURCE_COMMIT: ${{ github.sha }}
         run: |
