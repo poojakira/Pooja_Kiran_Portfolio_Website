@@ -177,7 +177,7 @@ function ResumeSection() {
 const projectValue: Record<ProjectItem["id"], string> = {
   mcp: "Agent developers can block a denied call on the stdio route. In my local lab, I compared the policy decision with connector receipts and workspace changes. HTTP inspection alone cannot prevent an external call or confirm execution.",
   iam: "Cloud reviewers can decide which IAM grants to narrow before deployment. A controlled policy edit reduced static findings from 17 to zero. Effective access still depends on the AWS account and other policy layers.",
-  supply: "Model reviewers can hold a download before loading it. Static checks flag dangerous serialization, incomplete inspection and changes from a trusted baseline. A clean result cannot establish model behavior. Independent review remains blocked.",
+  supply: "Model reviewers can hold a download before loading it. Static checks flag dangerous serialization, incomplete inspection and changes from a trusted baseline. A clean result cannot establish model behavior. Release still depends on resolving gaps in format coverage and resource limits.",
   automotive: "Analysts can challenge a rule by rerunning the same 30 synthetic events. Raising the threshold from 25 to 40 removed the bulk-access finding. A higher threshold can also miss real incidents, so fewer alerts alone cannot justify the change."
 };
 
@@ -188,9 +188,9 @@ function ProjectScene({ project }: { project: ProjectItem }) {
         <div className="project-title-block">
           <h3>{project.name}</h3>
           <p className="project-value">{projectValue[project.id]}</p>
-          <p className="project-status">Independent product · not commercially released · PARTIAL release assessment</p>
+          <p className="project-status">Independent project · dated assessment PARTIAL · release pending</p>
           <div className="project-quick-links">
-            <a href={project.caseStudy} target="_blank" rel="noopener noreferrer">Verification report <ArrowIcon /></a>
+            <a href={project.caseStudy} target="_blank" rel="noopener noreferrer">Dated verification report <ArrowIcon /></a>
             <a href={project.repository} target="_blank" rel="noopener noreferrer">Repository <ArrowIcon /></a>
           </div>
         </div>
@@ -229,7 +229,7 @@ function WorkSection() {
     <section className="work-section" id="work" tabIndex={-1}>
       <div className="section-intro light" data-reveal>
         <h2>Security products</h2>
-        <p>Independent products I built for AI agent developers and security reviewers. None is commercially released or used by paying customers. Each release assessment remains PARTIAL, and the limitations are listed with the evidence.</p>
+        <p>I built these projects to help developers and reviewers decide when to stop an action, narrow access or request more evidence. The reports describe specific test revisions. They do not establish current release readiness, customer adoption or production effectiveness.</p>
 
       </div>
       <div className="project-list">

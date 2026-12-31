@@ -106,7 +106,7 @@ export const caseStudies: CaseStudy[] = [
       ["My responsibility", "Requirements, backlog coordination, schedules, dependency tracking, user acceptance testing and release readiness. In the earlier role I also wrote backend code."],
       ["Decisions", "When customer requests competed with planned work, I negotiated phased rollouts and recommended what to ship first using engineering capacity, integration dependencies and security risk. I recommended release order; I do not claim final approval authority over client priorities."],
       ["Quality", "I added API security reviews, root-cause analysis and CI/CD release gates, and worked with QA and engineering on release readiness."],
-      ["Results", "Over 92% of milestones delivered on time and a 30% reduction in reported post-release defects during my time as Technical Program Manager. Both figures are self-reported. The baseline and calculation records are not available for publication."],
+      ["Results", "Over 92% of milestones delivered on time and a 30% reduction in reported post-release defects during my time as Technical Program Manager. Both figures are self-reported team outcomes. They do not isolate my contribution. The baseline and calculation records are not available for publication."],
       ["Limitations", "No client names, contract values or internal reports can be shared. These outcomes should be discussed and verified in interview, not taken as independently established."],
       ["Retrospective recommendation", "For the next release I would compare deferring a request with splitting it into two milestones. I would ask engineering to estimate capacity and QA to identify release risks before recommending a date to the client."]
     ],
@@ -192,7 +192,7 @@ export const caseStudies: CaseStudy[] = [
 ];
 
 export const outcomes: Outcome[] = [
-  { value: "3", label: "Authenticated identities verified in a partner integration", evidence: "Partner-verified", note: "Confirmed in writing by the Cerberus founder. Zero additional records on exact replay.", caseStudy: "partner" },
+  { value: "3", label: "Authenticated identities verified in a partner integration", evidence: "Partner-verified", note: "I report written confirmation from the Cerberus founder. Zero additional records on exact replay. Correspondence is private.", caseStudy: "partner" },
   { value: ">92%", label: "Milestones delivered on time as TPM", evidence: "Candidate-reported", note: "Confidential employer, Aug 2023 – Jul 2024.", caseStudy: "delivery" },
   { value: "30%", label: "Fewer reported post-release defects", evidence: "Candidate-reported", note: "Technical Program Manager, Aug 2023 – Jul 2024.", caseStudy: "delivery" },
   { value: "4 of 12", label: "Industry participants I interviewed", evidence: "Candidate-reported", note: "Honeywell Aerospace × ASU externship.", caseStudy: "discovery" },
@@ -204,7 +204,7 @@ export const resume = {
   name: "Pooja Kiran",
   headline: "Security Product Management | AI Security, Identity & Access Management (IAM) | Architecture & Product Decisions",
   positioning: "Security product management focus, supported by 3+ years of industry experience in software engineering, project coordination and technical program management. I evaluate security requirements, architecture, delivery risks and validation evidence.",
-  intro: "I turn security requirements into decisions engineers can test. Can an agent run this tool? What should block the request? What evidence would confirm the action took place?",
+  intro: "I design controls for AI agents and define how to test them. My gateway checks whether a tool call is allowed. I compare that decision with a connector receipt to verify what ran in the lab.",
   location: "Tempe, AZ, USA",
   email: "poojakiranbhardwaj@gmail.com",
   links: {
