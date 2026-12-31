@@ -6,9 +6,9 @@ Pooja Kiran's professional portfolio, built with Next.js, React and TypeScript a
 
 ## Content and identity
 
-The public headline is **Technical Program Manager | Product Management, AI Security & Partner Enablement**. It describes competencies; the employment titles shown are the ones actually held, and none is a Product Manager title.
+The public headline is **Security Product Management | AI Security, Identity & Access Management (IAM) | Architecture & Product Decisions**. It describes professional focus, not a current or previously held Product Manager title. Employment titles remain unchanged. The approved primary PDF retains its original headline and bytes until the owner approves a replacement. The PDF also retains an earlier IOSR co-author label. The [publisher article](https://www.iosrjournals.org/iosr-jce/papers/Vol25-issue4/Ser-1/A2504010108.pdf) lists Pooja Kiran as sole author.
 
-All professional claims live in `src/data/resume.ts`, and the page, metadata and checks read from that file. The homepage leads with six outcomes, each labeled by its source. One outcome is partner-verified: the Cerberus founder confirmed it in writing. Five are candidate-reported and have no published records behind them. Test counts are kept with each product's evidence and are not presented as professional outcomes.
+Professional claims are in `src/data/resume.ts` and `src/components/Portfolio.tsx`. Six attributed outcomes precede three capability groups. All four product decisions are visible before the technical disclosures. One outcome is partner-verified: the Cerberus founder confirmed it in writing. Five are candidate-reported and have no published records behind them. Test counts are kept with each product's evidence and are not presented as professional outcomes.
 
 Five case studies distinguish professional delivery, independent engineering, academic work and research.
 
@@ -22,7 +22,7 @@ Five case studies distinguish professional delivery, independent engineering, ac
 
 The degree is shown as **Master of Science in Information Technology**, Arizona State University, Aug 2024 – May 2026. Security coursework and credentials are listed separately from the degree title.
 
-## Resumes
+## Primary resume
 
 | Resume | Role |
 | --- | --- |
@@ -64,7 +64,11 @@ On Windows, `py scripts/security_scan.py` is an alternative if Python is install
 
 `npm run build` produces `out/` with the production base path `/Pooja_Kiran_Portfolio_Website`. Preview the exported files at that path when checking production URLs; serving them only at `/` will not reproduce the deployed asset paths.
 
-`.github/workflows/deploy-pages.yml` builds and deploys pushes to `main` through GitHub Pages. CI, Security Hygiene, and Documentation Integrity run independently. The deployment workflow does not wait for every independent workflow, so check the actual run results for the commit before describing a release as verified. Repository Actions and the published URL provide the current deployment state.
+[Deploy portfolio to GitHub Pages](.github/workflows/deploy-pages.yml) runs on pushes to `main` and supports manual dispatch on that branch. Its build waits for Security Hygiene, resume verification, documentation integrity and poster synchronization. It runs `npm ci`, audits dependencies at moderate severity, verifies claims, type-checks and builds. It records the triggering SHA in [build provenance](https://poojakira.github.io/Pooja_Kiran_Portfolio_Website/build-provenance.json) and compares the entire exported PDF set against the approved manifest before uploading.
+
+Deployment precedes browser acceptance. Check the live SHA first, then inspect the Chromium, Firefox and WebKit results across eight widths in [live acceptance](audit/live_portfolio.py). A failed check can leave the new site live. Compare the deployed SHA with the last accepted revision and revert through a reviewed change if needed. Standalone CI runs separately.
+
+The case study navigation draws directly from [the claim source](src/data/resume.ts). Follow each question to see the role, decision, result and limitations. The approved PDF stays unchanged pending review of its earlier headline and publication credit.
 
 ## Security and configuration
 

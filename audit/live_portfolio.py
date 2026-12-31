@@ -41,7 +41,7 @@ with sync_playwright() as pw:
     browser = {"chromium": pw.chromium, "firefox": pw.firefox, "webkit": pw.webkit}[engine].launch()
     report["browser"] = engine
     report["version"] = browser.version
-    for width, height in [(1920, 1080), (1440, 900), (1280, 800), (768, 1024), (390, 844), (375, 667), (320, 568)]:
+    for width, height in [(1920, 1080), (1440, 900), (1280, 800), (1024, 768), (768, 1024), (390, 844), (375, 667), (320, 568)]:
         context = browser.new_context(viewport={"width": width, "height": height},
                                       device_scale_factor=1, reduced_motion="reduce",
                                       is_mobile=width<500 and engine!="firefox", has_touch=width<500)
@@ -50,16 +50,20 @@ with sync_playwright() as pw:
         page.on("pageerror", lambda error: print("Page error:", error.name))
         page.on("requestfailed", lambda r: print("Failed resource:", r.resource_type, r.failure))
         page.on("pageerror", lambda error: errors.append(str(error)))
+        page.on("console", lambda msg: errors.append(msg.text) if msg.type == "error" else None)
+        page.on("requestfailed", lambda r: errors.append(r.url + " failed"))
         response = page.goto(BASE, wait_until="networkidle", timeout=60000)
         require(response is not None and response.ok, f"{width}: homepage HTTP failed")
         page.locator("h1").wait_for()
         heading = page.locator("h1").inner_text()
-        require(heading.strip()=="Technical Program Manager", f"{width}: stale headline")
-        require(page.locator(".hero-role-line").inner_text().strip()=="Product Management · AI Security · Partner Enablement", f"{width}: stale role line")
-        require(page.title()=="Pooja Kiran | Technical Program Manager | Product Management, AI Security & Partner Enablement", f"{width}: title drift")
+        require(heading.strip()=="Security Product Management", f"{width}: stale headline")
+        require(page.locator(".hero-role-line").inner_text().strip()=="AI Security, Identity & Access Management (IAM) · Architecture & Product Decisions", f"{width}: stale role line")
+        require(page.title()=="Pooja Kiran | Security Product Management | AI Security, Identity & Access Management (IAM) | Architecture & Product Decisions", f"{width}: title drift")
         require(page.get_by_role("heading", level=1).count()==1, f"{width}: duplicate H1")
         levels = page.locator("main h1, main h2, main h3, main h4").evaluate_all("(hs) => hs.filter(h => h.offsetParent !== null).map(h => Number(h.tagName[1]))")
         require(all(b - a <= 1 for a, b in zip(levels, levels[1:])), f"{width}: skipped heading level {levels}")
+        require(page.locator(".capabilities h3").count()==3, f"{width}: capability groups missing")
+        require(page.locator('#research a[href="https://www.iosrjournals.org/iosr-jce/papers/Vol25-issue4/Ser-1/A2504010108.pdf"]').is_visible(), f"{width}: publisher PDF missing")
         outcomes = page.locator("#outcomes .outcomes-grid > li")
         require(outcomes.count()==6, f"{width}: outcome count")
         require(page.locator("#outcomes .evidence-tag").get_by_text("Partner-verified", exact=True).count()==1, f"{width}: verified outcome label")
@@ -71,6 +75,8 @@ with sync_playwright() as pw:
         for sid in ["partner", "delivery", "gateway", "discovery", "governance"]:
             card = page.locator(f"#case-{sid}")
             require(card.count()==1 and card.locator(".delivery-case-note").is_visible(), f"{width}: case {sid} evidence status")
+            link = page.locator(f'.decision-map a[href="#case-{sid}"]')
+            require(link.count()==1 and link.is_visible(), f"{width}: missing decision link {sid}")
             disclosure = card.locator(".case-study-details > summary")
             disclosure.focus()
             disclosure.press("Enter")
@@ -114,7 +120,7 @@ with sync_playwright() as pw:
         expect(page.locator(".role-option-action")).to_have_accessible_name("View Resume PDF, " + page.locator(".role-option h3").inner_text() + " (opens in a new tab)")
         require(page.locator(".role-option-action").count()==len(roles), f"{width}: resume count")
         require(page.locator(".role-option-action:visible").count()==1, f"{width}: primary resume not isolated")
-        require(page.locator("#work .leadership-project:visible").count()==3, f"{width}: featured project selection drift")
+        require(page.locator("#work .leadership-project:visible").count()==4, f"{width}: featured project selection drift")
         require(page.locator(".architecture-explorer:visible").count()==0, f"{width}: technical detail should start collapsed")
         anchors = page.locator('a[href^="#"]').evaluate_all(
             "(links) => links.map(a => a.getAttribute('href')).filter(h=>h.length>1)"

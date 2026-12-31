@@ -21,6 +21,7 @@ export type Outcome = {
 
 export type CaseStudy = {
   id: "partner" | "discovery" | "governance" | "delivery" | "gateway";
+  question: string;
   label: string;
   title: string;
   organization: string;
@@ -61,12 +62,13 @@ const gateway = "https://github.com/poojakira/mcp-agent-security-gateway";
 export const caseStudies: CaseStudy[] = [
   {
     id: "partner",
+    question: "What happens when the partner receives a retry?",
     label: "Partner co-development",
     title: "Connecting an AI agent gateway to a partner's detection service",
     organization: "Cerberus × MCP Agent Security Gateway",
     role: "Technical Collaborator",
     dates: "Sep 29 – Oct 9, 2026",
-    summary: "A security startup wanted per-identity telemetry from AI agent traffic without receiving raw API keys or IP addresses. I mapped the gateway's events to the partner's schema, fixed the issues that blocked delivery, and tested that each event was attributed to the right identity and that resending a batch did not create duplicates. The founder confirmed these results in writing. The work did not test whether the partner's detector finds real attacks.",
+    summary: "Cerberus confirmed three distinct authenticated identities and zero additional records when I replayed the exact batch. I fixed delivery failures and a salt-encoding mismatch so the gateway and partner could match fingerprints without sharing raw credentials. We did not test whether the partner's detector finds real attacks.",
     evidenceStatus: "Partner-verified: identity attribution, replay behavior and setup. Not assessed: detector effectiveness, production deployment.",
     sections: [
       ["Context", "Cerberus is an early-stage company that analyzes how API credentials behave after they authenticate. The MCP Agent Security Gateway sits between AI agents and the tools they call. The founder and I tested whether the gateway could act as a telemetry source for Cerberus."],
@@ -90,12 +92,13 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "delivery",
+    question: "Which dependencies change release order?",
     label: "Product execution and delivery",
     title: "Shipping client web and API releases on schedule",
     organization: "Private Company (Confidential Employer)",
     role: "Technical Program Manager · Associate Technical Project Coordinator & Software Engineer",
     dates: "Jan 2021 – Jul 2024",
-    summary: "Over three and a half years at one company, I moved from writing Python and SQL for client APIs to running delivery for client-facing web, cloud and API applications. As Technical Program Manager, I managed roadmap priorities, scope and release schedules with U.S. and India stakeholders across 12+ engineering, QA and design professionals. I report that over 92% of milestones shipped on time and post-release defects fell by 30%.",
+    summary: "As Technical Program Manager, I report over 92% of milestones delivered on time and 30% fewer reported post-release defects. When requests competed for the same engineering capacity, I recommended phased releases and worked with QA to check API security before launch.",
     evidenceStatus: "Candidate-reported. The employer is confidential and no internal records are published. Employment verification is available during an authorized background check.",
     sections: [
       ["Context", "A services company building web, cloud and API applications for clients. I worked there full-time from January 2021 to July 2024, first as Associate Technical Project Coordinator & Software Engineer, then as Technical Program Manager."],
@@ -103,7 +106,7 @@ export const caseStudies: CaseStudy[] = [
       ["My responsibility", "Requirements, backlog coordination, schedules, dependency tracking, user acceptance testing and release readiness. In the earlier role I also wrote backend code."],
       ["Decisions", "When customer requests competed with planned work, I negotiated phased rollouts and recommended what to ship first using engineering capacity, integration dependencies and security risk. I recommended release order; I do not claim final approval authority over client priorities."],
       ["Quality", "I added API security reviews, root-cause analysis and CI/CD release gates, and worked with QA and engineering on release readiness."],
-      ["Results", "Over 92% of milestones delivered on time and a 30% reduction in reported post-release defects during my time as Technical Program Manager. Both figures are self-reported. The baseline and calculation records are not available for publication."],
+      ["Results", "Over 92% of milestones delivered on time and a 30% reduction in reported post-release defects during my time as Technical Program Manager. Both figures are self-reported team outcomes. They do not isolate my contribution. The baseline and calculation records are not available for publication."],
       ["Limitations", "No client names, contract values or internal reports can be shared. These outcomes should be discussed and verified in interview, not taken as independently established."],
       ["Retrospective recommendation", "For the next release I would compare deferring a request with splitting it into two milestones. I would ask engineering to estimate capacity and QA to identify release risks before recommending a date to the client."]
     ],
@@ -113,12 +116,13 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "gateway",
+    question: "Who decides whether a tool call can proceed?",
     label: "AI agent security",
     title: "Can an integration team prove a blocked action never ran?",
     organization: "Independent product and simulated integration",
     role: "Developer of MCP Agent Security Gateway",
     dates: "December 2026",
-    summary: "An agent can discover a sensitive tool without permission to use it. I built a local gateway and a simulated connector so an engineer can test a permitted lookup, a denied action and an approved retry against the connector’s own records.",
+    summary: "An agent can discover a tool without permission to run it. I tested a permitted lookup, a denied action and an approved retry against a simulated connector’s receipts. A policy decision alone cannot tell us what changed downstream.",
     evidenceStatus: "Synthetic demonstration only. No Microsoft affiliation, tenant deployment, endorsement or production approval.",
     sections: [
       ["Intended users", "Integration engineers need to distinguish a denied request from a failed connector and decide who owns the fix."],
@@ -136,12 +140,13 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "discovery",
+    question: "Which requirements should guide the platform comparison?",
     label: "Customer discovery and product strategy",
     title: "Turning aviation security interviews into a proposed product plan",
     organization: "Honeywell Aerospace × Arizona State University",
     role: "Business & Compliance Lead",
     dates: "Aug 2025 – Dec 2025",
-    summary: "In an ASU Technology Innovation Lab externship with Honeywell Aerospace as the industry client, my four-person team worked on protecting connected aviation systems from outside attackers. I interviewed four of the twelve industry participants, turned their concerns into proposed requirements, compared four commercial platforms, and built a $120,000 proposed first-year implementation plan. We presented to industry evaluators three times. This was a proposal; nothing was implemented or funded.",
+    summary: "I proposed a phased aviation security plan after comparing four platforms against requirements from my interviews with four of twelve industry participants. My $120,000 proposed first-year plan was an academic estimate. It received no funding and was never deployed.",
     evidenceStatus: "Candidate-reported: interviews, platform comparison, cost plan. Course structure (four-person teams, three presentations) matches the course syllabus. Original decks and models not yet located.",
     sections: [
       ["Context", "The externship ran as a semester course with Honeywell Aerospace acting as the client. Teams chose a problem statement from the client. Ours was cybersecurity for connected commercial aviation: booking systems, mobile apps, in-flight connectivity and ground-to-air links."],
@@ -162,12 +167,13 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     id: "governance",
+    question: "How could a team test a governance requirement?",
     label: "Product direction and security governance",
     title: "Writing acceptance criteria for AI agent governance research",
     organization: "EPS Research",
     role: "AI Security & Governance (Contributor)",
     dates: "Nov 2026 – Present",
-    summary: "EPS Research is an independent research group. As a contributor, I turn AI agent governance requirements into security features and acceptance criteria, recommend which implementation issues to address first based on risk and feasibility, and report test results and unresolved risks to the principal investigator. The research itself is unpublished, so this summary describes my role and method only.",
+    summary: "I turn governance requirements into acceptance criteria for AI agents at EPS Research. I recommend which risks to address first and report open questions to the principal investigator. The research remains unpublished.",
     evidenceStatus: "Role listed publicly on the EPS Research site. Responsibilities candidate-reported. Results, methods and data are unpublished and not described.",
     sections: [
       ["Context", "EPS Research studies how AI agents can be governed and secured. I joined as a contributor in November 2026."],
@@ -186,9 +192,9 @@ export const caseStudies: CaseStudy[] = [
 ];
 
 export const outcomes: Outcome[] = [
-  { value: "3", label: "Authenticated identities verified in a partner integration", evidence: "Partner-verified", note: "Confirmed in writing by the Cerberus founder. No duplicate records on replay.", caseStudy: "partner" },
+  { value: "3", label: "Authenticated identities verified in a partner integration", evidence: "Partner-verified", note: "I report written confirmation from the Cerberus founder. Zero additional records on exact replay. Correspondence is private.", caseStudy: "partner" },
   { value: ">92%", label: "Milestones delivered on time as TPM", evidence: "Candidate-reported", note: "Confidential employer, Aug 2023 – Jul 2024.", caseStudy: "delivery" },
-  { value: "30%", label: "Fewer reported post-release defects", evidence: "Candidate-reported", note: "Same role and period.", caseStudy: "delivery" },
+  { value: "30%", label: "Fewer reported post-release defects", evidence: "Candidate-reported", note: "Technical Program Manager, Aug 2023 – Jul 2024.", caseStudy: "delivery" },
   { value: "4 of 12", label: "Industry participants I interviewed", evidence: "Candidate-reported", note: "Honeywell Aerospace × ASU externship.", caseStudy: "discovery" },
   { value: "4", label: "Commercial platforms compared", evidence: "Candidate-reported", note: "Against security, technical and cost requirements.", caseStudy: "discovery" },
   { value: "$120,000", label: "Proposed first-year implementation plan", evidence: "Candidate-reported", note: "A proposal only. Not a budget, spending, funding or savings.", caseStudy: "discovery" }
@@ -196,11 +202,10 @@ export const outcomes: Outcome[] = [
 
 export const resume = {
   name: "Pooja Kiran",
-  headline: "Technical Program Manager | Product Management, AI Security & Partner Enablement",
-  positioning: "Technical program manager with 3+ years of industry experience delivering client web, cloud and API applications, now focused on product and partner work for AI agent security.",
-  intro: "I translate customer needs into release priorities and work with engineering and QA to ship secure APIs. I have 3+ years of industry experience. In a startup collaboration, I helped verify that three agent identities stayed distinct when test events were replayed.",
+  headline: "Security Product Management | AI Security, Identity & Access Management (IAM) | Architecture & Product Decisions",
+  positioning: "Security product management focus, supported by 3+ years of industry experience in software engineering, project coordination and technical program management. I evaluate security requirements, architecture, delivery risks and validation evidence.",
+  intro: "I design controls for AI agents and define how to test them. My gateway checks whether a tool call is allowed. I compare that decision with a connector receipt to verify what ran in the lab.",
   location: "Tempe, AZ, USA",
-  phone: "+1 480-776-7745",
   email: "poojakiranbhardwaj@gmail.com",
   links: {
     linkedin: "https://www.linkedin.com/in/poojakiran",
@@ -242,7 +247,7 @@ export const resume = {
     "bullets": [
       "Led delivery of client-facing web, cloud and API applications. Coordinated roadmap priorities, scope and release schedules with U.S. and India stakeholders, with **over 92% of milestones on time** by my estimate.",
       "Negotiated phased rollouts when customer requests competed with planned work. Used engineering capacity, integration dependencies and security risks to recommend what to ship first.",
-      "Reduced reported post-release defects by **30%** through API security reviews, root-cause analysis and CI/CD release gates; worked with QA and engineering on release readiness."
+      "Worked with QA and engineering on API security reviews, root-cause analysis and CI/CD release gates. I observed **30%** fewer reported post-release defects during this period."
     ]
   },
   {
@@ -315,7 +320,7 @@ export const resume = {
               "Actual guarded/unguarded execution",
               "PARTIAL · reviewed candidate"
           ],
-          "testing": "November 18, 2026 verification: 834 passed, 0 skipped, 0 failures/errors; 81.80446084185813% local statement coverage at the unchanged 77% gate. Actual browser, installed-wheel and current hosted acceptance checks passed for the linked candidate.",
+          "testing": "November 18, 2026 verification: 834 passed, 0 skipped, 0 failures/errors; 81.80% local statement coverage at the unchanged 77% gate. Browser and installed-wheel checks passed for the reviewed candidate.",
           "limitations": "Fixed first-party fixture execution is not OS isolation for arbitrary servers. Complete MCP conformance, credential lifecycle, response PII filtering and durable external-effect reconciliation remain missing or unverified. No production or public-service approval.",
           "repository": "https://github.com/poojakira/mcp-agent-security-gateway",
           "caseStudy": "https://github.com/poojakira/mcp-agent-security-gateway/blob/4f83f01a3ed8aca5639143fe2179afb0f864f46e/release-evidence/RELEASE_ASSESSMENT.md",
@@ -359,7 +364,7 @@ export const resume = {
               "24 static checks · SARIF 2.1.0",
               "PARTIAL · no AWS credentials"
           ],
-          "testing": "November 18, 2026 verification: 272 passed, 3 skipped, 0 failures/errors; 77.14791851195749% local statement coverage. The skips concern the absent legacy TestRulesModule, not credential-dependent AWS checks. Browser review, official SARIF validation and current hosted acceptance passed for the linked candidate.",
+          "testing": "November 18, 2026 verification: 272 passed, 3 skipped, 0 failures/errors; 77.15% local statement coverage. The skips concern the absent legacy TestRulesModule, not credential-dependent AWS checks. The reviewed candidate passed browser and SARIF validation checks.",
           "limitations": "Static findings are review signals, not proven exploit paths or effective-permission decisions. Complete Deny/SCP/boundary/session/resource-policy evaluation, live AWS context and authenticated public hosting remain missing or unverified.",
           "repository": "https://github.com/poojakira/aws-agent-identity-guard",
           "caseStudy": "https://github.com/poojakira/aws-agent-identity-guard/blob/a396433a4070a0ddc68aa83f9b1093e87fc3224f/release-evidence/RELEASE_ASSESSMENT.md",
@@ -403,7 +408,7 @@ export const resume = {
               "76.08% statement coverage",
               "PARTIAL · independent closure BLOCKED"
           ],
-          "testing": "November 18, 2026 verification: 317 individual tests passed, 3 skipped, 0 failures/errors; 6 native subtests passed separately; 76.08318890814559% local statement coverage at the unchanged 75% gate. Actual binary-file browser comparison and current hosted acceptance passed. Independent closing security review remains BLOCKED.",
+          "testing": "November 18, 2026 verification: 317 individual tests passed, 3 skipped, 0 failures/errors; 6 native subtests passed separately; 76.08% local statement coverage at the unchanged 75% gate. The reviewed candidate passed a binary-file comparison in the browser. Independent closing security review remains BLOCKED.",
           "limitations": "Static inspection does not establish publisher identity, training lineage, semantic equivalence, behavioral safety or absence of backdoors. Large artifacts, full GGUF payload validation and hostile public hosting remain unsupported or unverified. Independent closing security review is BLOCKED.",
           "repository": "https://github.com/poojakira/hf-model-provenance-scanner",
           "caseStudy": "https://github.com/poojakira/hf-model-provenance-scanner/blob/ed25d66b72e374f86e2975930b0ed83b9acf3c09/release-evidence/RELEASE_ASSESSMENT.md",
@@ -447,7 +452,7 @@ export const resume = {
               "Persisted same-dataset rerun evidence",
               "PARTIAL · hosted regression passed Dec 1"
           ],
-          "testing": "November 18, 2026 verification: 332 passed, 0 skipped, 0 failures/errors; 82.47183565275017% local line coverage at the unchanged 53% gate. Nine browser observations and seven installed-wheel/restart checks passed separately. The original hosted run was unverified; the separate December 1 hosted regression reproduced 332 passing tests (82.47% coverage).",
+          "testing": "November 18, 2026 verification: 332 passed, 0 skipped, 0 failures/errors; 82.47% local line coverage at the unchanged 53% gate. Nine browser observations and seven installed-wheel/restart checks passed separately. The original hosted run was unverified; the separate December 1 hosted regression reproduced 332 passing tests (82.47% coverage).",
           "limitations": "Synthetic inputs only. This is offline batch investigation, not continuous monitoring, complete FHIR conformance, proof of malicious access or HIPAA approval. The December 1 hosted regression establishes test reproduction only. Hard parser/detector process isolation, production privacy, recovery and load approval remain incomplete.",
           "repository": "https://github.com/poojakira/attack-detection-engine",
           "caseStudy": "https://github.com/poojakira/attack-detection-engine/blob/875299dd6a7ed061df792d1150371c688383fc05/release-evidence/RELEASE_ASSESSMENT.md",
@@ -464,7 +469,7 @@ export const resume = {
     { school: "Arizona State University", location: "Tempe, AZ, USA", degree: "Master of Science in Information Technology", dates: "Aug 2024 – May 2026" },
     { school: "M. S. Ramaiah University of Applied Sciences", location: "Bengaluru, Karnataka, India", degree: "B.Tech., Computer Science & Engineering", dates: "Aug 2019 – Aug 2023" }
   ],
-  securityLearning: "Security-related academic work, listed separately from the degree title: AWS Academy Cloud Security Foundations; graduate cybersecurity grading at ASU; and the Honeywell Aerospace × ASU aviation cybersecurity externship.",
+  securityLearning: "My academic focus was security. I graded cybersecurity coursework at ASU and studied aviation security through the Honeywell Aerospace × ASU externship.",
   academicParticipation: {
     title: "Generative AI Learning Assistant Initiative",
     role: "Student Participant",
@@ -474,8 +479,8 @@ export const resume = {
     scope: "Educational participation; separate from professional employment, internship, and research-service appointments."
   },
   certifications: [
-    "AWS Academy Graduate - Cloud Architecting (Apr 2025)",
-    "AWS Academy Graduate - Cloud Security Foundations (Nov 2025)"
+    "AWS Academy Graduate - Cloud Architecting - Training Badge (Apr 2025)",
+    "AWS Academy Graduate - Cloud Security Foundations - Training Badge (Nov 2025)"
   ]
 } as const;
 

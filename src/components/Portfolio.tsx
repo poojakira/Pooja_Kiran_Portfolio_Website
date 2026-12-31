@@ -25,7 +25,7 @@ function Header() {
     <header className="site-header hero-header leadership-header">
       <a className="brand" href="#home">
         <span className="brand-mark" aria-hidden="true">PK</span>
-        <span><strong>POOJA KIRAN</strong><small>PRODUCT · AI SECURITY · PARTNERS</small></span>
+        <span><strong>POOJA KIRAN</strong><small>SECURITY PRODUCT MANAGEMENT</small></span>
       </a>
       <nav className="site-nav" aria-label="Primary navigation">
         {navigation.map(([href, label]) => <a key={href} href={href}>{label}</a>)}
@@ -55,8 +55,8 @@ function Hero() {
     <section className="hero hero-reference leadership-hero" id="home" tabIndex={-1}>
       <div className="hero-copy-reference">
         <p className="hero-overline">POOJA KIRAN · TEMPE, ARIZONA</p>
-        <h1 className="hero-dual-heading">Technical Program Manager</h1>
-        <p className="hero-role-line">Product Management · AI Security · Partner Enablement</p>
+        <h1 className="hero-dual-heading">{resume.headline.split(" | ")[0]}</h1>
+        <p className="hero-role-line">{resume.headline.split(" | ").slice(1).join(" · ")}</p>
         <p className="hero-reference-subtitle">{resume.intro}</p>
         <div className="hero-reference-actions">
           <a className="hero-primary" href={primaryResumeUrl} target="_blank" rel="noopener noreferrer">View primary resume <ArrowIcon /></a>
@@ -75,16 +75,30 @@ function Hero() {
   );
 }
 
+function Capabilities() {
+  return (
+    <section className="outcomes-section capabilities" aria-labelledby="capabilities-title">
+      <h2 id="capabilities-title">How I make security decisions</h2>
+      <ul className="outcomes-grid">
+        <li><h3>Customer and stakeholder requirements</h3><p>I translate interviews and partner constraints into testable requirements. Cerberus needed to recognize a returning credential without receiving its raw key.</p></li>
+        <li><h3>Security product decisions</h3><p>I identify which component can stop an action. My gateway can block a routed tool call, while an HTTP inspection only returns a decision.</p></li>
+        <li><h3>Execution and validation</h3><p>I weigh scope, dependencies and engineering capacity before recommending release order. I check the result against independent evidence where available.</p></li>
+      </ul>
+    </section>
+  );
+}
+
 function OutcomesSection() {
   return (
     <section className="outcomes-section" id="outcomes" tabIndex={-1} aria-labelledby="outcomes-heading">
       <div className="delivery-case-heading">
-        <h2 id="outcomes-heading">Outcomes and how they are supported</h2>
-        <p className="outcomes-intro">Each figure is labeled by its source. Only the partner result has outside confirmation. Engineering test results are listed with each product, not here.</p>
+        <h2 id="outcomes-heading">Partner validation, delivery and discovery</h2>
+        <p className="outcomes-intro">Cerberus confirmed the integration results. I reported the delivery and academic figures.</p>
       </div>
       <ul className="outcomes-grid">
         {outcomes.map((item) => (
           <li key={item.label}>
+            <span className="outcome-group">{{partner: "Partner validation", delivery: "Professional execution", discovery: "Customer discovery", gateway: "Agent security", governance: "Governance"}[item.caseStudy]}</span>
             <strong>{item.value}</strong>
             <span className="outcome-label">{item.label}</span>
             <span className={`evidence-tag evidence-${item.evidence === "Partner-verified" ? "verified" : "reported"}`}>{item.evidence}</span>
@@ -101,8 +115,19 @@ function CaseStudiesSection() {
     <section className="delivery-case case-studies" id="case-studies" tabIndex={-1} aria-labelledby="case-studies-heading">
       <div className="delivery-case-heading">
         <h2 id="case-studies-heading">Product case studies</h2>
-        <p className="outcomes-intro">Explore the customer problem, my role, the decisions and the evidence behind each result.</p>
+        <p className="outcomes-intro">Each case explains what I decided, how I checked the result and what still needs testing.</p>
       </div>
+      <nav aria-label="Case study questions">
+        <ol className="decision-map">
+          {(["discovery", "gateway", "delivery", "partner", "governance"] as const).map((id) => {
+            const study = caseStudies.find((item) => item.id === id)!;
+            return <li key={id}><a href={`#case-${id}`}>
+              <strong>{study.label}</strong>
+              <span>{study.question}</span>
+            </a></li>;
+          })}
+        </ol>
+      </nav>
       {caseStudies.map((study) => (
         <article className="delivery-case-layout case-study" id={`case-${study.id}`} key={study.id} tabIndex={-1} aria-labelledby={`case-${study.id}-title`}>
           <dl className="delivery-case-facts">
@@ -136,7 +161,7 @@ function ResumeSection() {
   const renderResume = ({ title, filename, className, description }: (typeof resumeDownloads)[number]) => (
     <article key={filename} className={`role-option ${className}`}>
       <h3>{title}</h3>
-      <p>{description}</p><span className="resume-document-meta">2 pages · PDF · December 2026</span>
+      <p>{description}</p><p>The December PDF retains my earlier headline. The publisher lists me as the sole author of Smart Charge Pro, correcting the credit in this copy. <a href="#research">See the publication record</a>.</p><span className="resume-document-meta">2 pages · PDF · December 2026</span>
       <a className="role-option-action" href={asset(filename)} target="_blank" rel="noopener noreferrer"
          aria-label={`View Resume PDF, ${title} (opens in a new tab)`}>View Resume PDF <ArrowIcon /></a>
     </article>
@@ -150,10 +175,10 @@ function ResumeSection() {
 }
 
 const projectValue: Record<ProjectItem["id"], string> = {
-  mcp: "Did the agent’s tool call actually run? The gateway lets a reviewer compare the policy decision, the tool’s receipt, and what changed in a test workspace.",
-  iam: "Help cloud teams review IAM changes and identify policy risks before granting broader access.",
-  supply: "Surface model artifact risks without executing the downloaded artifact.",
-  automotive: "Help investigators challenge a detection rule against the same retained synthetic dataset."
+  mcp: "Agent developers can block a denied call on the stdio route. In my local lab, I compared the policy decision with connector receipts and workspace changes. HTTP inspection alone cannot prevent an external call or confirm execution.",
+  iam: "Cloud reviewers can decide which IAM grants to narrow before deployment. A controlled policy edit reduced static findings from 17 to zero. Effective access still depends on the AWS account and other policy layers.",
+  supply: "Model reviewers can hold a download before loading it. Static checks flag dangerous serialization, incomplete inspection and changes from a trusted baseline. A clean result cannot establish model behavior. Release still depends on resolving gaps in format coverage and resource limits.",
+  automotive: "Analysts can challenge a rule by rerunning the same 30 synthetic events. Raising the threshold from 25 to 40 removed the bulk-access finding. A higher threshold can also miss real incidents, so fewer alerts alone cannot justify the change."
 };
 
 function ProjectScene({ project }: { project: ProjectItem }) {
@@ -163,9 +188,9 @@ function ProjectScene({ project }: { project: ProjectItem }) {
         <div className="project-title-block">
           <h3>{project.name}</h3>
           <p className="project-value">{projectValue[project.id]}</p>
-          <p className="project-status">Independent product · not commercially released · PARTIAL release assessment</p>
+          <p className="project-status">Independent project · dated assessment PARTIAL · release pending</p>
           <div className="project-quick-links">
-            <a href={project.caseStudy} target="_blank" rel="noopener noreferrer">Verification report <ArrowIcon /></a>
+            <a href={project.caseStudy} target="_blank" rel="noopener noreferrer">Dated verification report <ArrowIcon /></a>
             <a href={project.repository} target="_blank" rel="noopener noreferrer">Repository <ArrowIcon /></a>
           </div>
         </div>
@@ -204,18 +229,17 @@ function WorkSection() {
     <section className="work-section" id="work" tabIndex={-1}>
       <div className="section-intro light" data-reveal>
         <h2>Security products</h2>
-        <p>Independent products I built for AI agent developers and security reviewers. None is commercially released or used by paying customers. Each release assessment remains PARTIAL, and the limitations are listed with the evidence.</p>
+        <p>I built these projects to help developers and reviewers decide when to stop an action, narrow access or request more evidence. The reports describe specific test revisions. They do not establish current release readiness, customer adoption or production effectiveness.</p>
 
       </div>
       <div className="project-list">
-        {resume.projects.filter(project => project.id !== "automotive").map((project) => (
+        {resume.projects.map((project) => (
           <ProjectScene project={project} key={project.id} />
         ))}
       </div>
       <details className="secondary-resources" id="additional-projects">
-        <summary>Additional engineering work and verification evidence</summary>
-        <p className="work-proof"><strong>1,755 tests passed</strong> across four November 18, 2026 reviewed candidates; all four release assessments remain partial. <a href="https://github.com/poojakira/Pooja_Kiran_Portfolio_Website/blob/main/docs/ENGINEERING_EVIDENCE.md" target="_blank" rel="noopener noreferrer">Review the evidence register</a>.</p>
-        {resume.projects.filter(project => project.id === "automotive").map(project => <ProjectScene project={project} key={project.id} />)}
+        <summary>Dated verification evidence for all four products</summary>
+        <p className="work-proof">The November 18, 2026 record counts 1,755 individual passing tests across separate candidate suites. Each assessment remains partial. <a href="https://github.com/poojakira/Pooja_Kiran_Portfolio_Website/blob/main/docs/ENGINEERING_EVIDENCE.md" target="_blank" rel="noopener noreferrer">Review the evidence register</a>.</p>
       </details>
     </section>
   );
@@ -287,10 +311,9 @@ function DecisionPath() {
     <section className="decision-section">
       <div className="decision-copy" data-reveal>
         <p className="eyebrow">How I think</p>
-        <h2>Security is a chain of decisions, not a decorative layer.</h2>
+        <h2>How I trace an action from request to evidence</h2>
         <p>
-          Whether I am thinking as an engineer or as a builder, I keep the same spine: identity, authority, execution,
-          telemetry, and evidence.
+          I check who made the request, which tools they could reach, which action was authorized and what the system recorded.
         </p>
       </div>
       <div className="decision-track" data-reveal>
@@ -372,16 +395,22 @@ function ResearchSection() {
         <article className="academic-card" data-reveal>
           <span className="panel-label">IEEE INDICON 2023 · First-listed author</span>
           <h3>A Personalized E-Learning System Using Reinforcement Learning Through Satellite</h3>
-          <p>Adaptive mathematics learning using Q-learning, evaluated across three learner scenarios and ten episodes each.</p>
+          <p>Pooja Kiran, B K Swathi Prasad and Jayahar Sivasubramanian. 2023 IEEE 20th India Council International Conference (INDICON), pp. 800–805.</p>
           <a href="https://ieeexplore.ieee.org/document/10440852" target="_blank" rel="noopener noreferrer">IEEE publication ↗</a>
         </article>
         <div className="academic-credentials" data-reveal>
           <span className="panel-label">Sponsored undergraduate research</span>
           <h3>KSCST 46th Series · 2023</h3>
-          <p>Contributed adaptive learning software to Karnataka State Council for Science and Technology (KSCST) funded project 46S_BE_5506 and coordinated research documentation under Dr. Jayahar Sivasubramanian.</p>
-          <a href={resume.links.orcid} target="_blank" rel="noopener noreferrer">Research record on ORCID ↗</a>
+          <p>KSCST sanctioned ₹6,000 for team project 46S_BE_5506. I was one of three student contributors. I worked on adaptive learning software and coordinated research documentation under Dr. Jayahar Sivasubramanian.</p>
+          <a href="https://www.kscst.org.in/spp/46_series/07_46S_SPP_Sanctioned_Projects.pdf#page=111" target="_blank" rel="noopener noreferrer">KSCST project record (PDF) ↗</a>
         </div>
-        <article className="academic-card"><span className="panel-label">IOSR-JCE · 2023 · Co-author</span><h3>Smart Charge Pro</h3><p>Research on electric vehicle charging infrastructure.</p><a href={resume.links.orcid} target="_blank" rel="noopener noreferrer">Research profile on ORCID ↗</a></article>
+        <article className="academic-card">
+          <span className="panel-label">IOSR-JCE · July–August 2023 · Author</span>
+          <h3>Smart Charge Pro: Empowering Future Mobility With Advanced Safety And Efficiency In Electric Vehicle Charging Infrastructure</h3>
+          <p>Pooja Kiran. Volume 25, issue 4, series I, pp. 1–8.</p>
+          <p>DOI 10.9790/0661-2504010108</p>
+          <a href="https://www.iosrjournals.org/iosr-jce/papers/Vol25-issue4/Ser-1/A2504010108.pdf" target="_blank" rel="noopener noreferrer">Publisher PDF ↗</a>
+        </article>
       </div>
     </section>
   );
@@ -393,7 +422,7 @@ function ContactSection() {
       <div className="contact-copy recruiter-contact" data-reveal>
         <h2>Contact Pooja</h2>
         <p>
-          I&apos;m looking for full-time technical program and product management roles in security and AI, including partner-facing work. I&apos;m based in Arizona and open to relocating for on-site or hybrid roles.
+          I&apos;m looking for full-time security product management and related technical product roles in AI security and identity. I&apos;m based in Arizona and open to relocating for on-site or hybrid roles.
         </p>
       </div>
       <div className="contact-actions" data-reveal>
@@ -404,7 +433,6 @@ function ContactSection() {
         <a href={resume.links.orcid} target="_blank" rel="noopener noreferrer">ORCID ↗</a>
         <div>
           <span>{resume.email}</span>
-          <span>{resume.phone}</span>
           <span>{resume.location}</span>
         </div>
       </div>
@@ -420,6 +448,7 @@ export default function Portfolio() {
       <main id="main" tabIndex={-1}>
         <Hero />
         <OutcomesSection />
+        <Capabilities />
         <CaseStudiesSection />
         <WorkSection />
         <div className="technical-deep-dives"><details><summary>Two detailed technical walkthroughs and my security review framework</summary><InvestigationCaseStudy /><SecurityReviewCaseStudy /><DecisionPath /></details></div>
